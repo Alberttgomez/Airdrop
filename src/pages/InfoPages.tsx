@@ -154,8 +154,16 @@ export function InfoPage({ page, adSense, onNavigate }: InfoPageProps) {
             <h1 className="mt-1 font-display text-3xl font-medium text-white">Contact Us</h1>
             <p className="mt-2 text-sm text-[#9a9a9a]">
               Reach out for general inquiries, listing corrections, partnerships, advertising, or
-              security reports. Direct email placeholder:{' '}
-              <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>
+              security reports using the form below.
+              {APP_CONFIG.contactEmail &&
+                !APP_CONFIG.contactEmail.includes('yourdomain.com') &&
+                !APP_CONFIG.contactEmail.includes('example.com') && (
+                  <>
+                    {' '}
+                    Direct email:{' '}
+                    <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>
+                  </>
+                )}
             </p>
           </div>
 

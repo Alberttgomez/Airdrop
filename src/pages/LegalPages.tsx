@@ -149,9 +149,7 @@ export function LegalPage({
               5. Privacy Contact
             </h2>
             <p>
-              For privacy-related questions or requests, contact us at{' '}
-              <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span> or via
-              our{' '}
+              For privacy-related questions or requests, please reach out via our{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
@@ -159,6 +157,15 @@ export function LegalPage({
               >
                 Contact Page
               </button>
+              {APP_CONFIG.contactEmail &&
+                !APP_CONFIG.contactEmail.includes('yourdomain.com') &&
+                !APP_CONFIG.contactEmail.includes('example.com') && (
+                  <>
+                    {' '}
+                    or email{' '}
+                    <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>
+                  </>
+                )}
               .
             </p>
           </section>
@@ -297,8 +304,24 @@ export function LegalPage({
               5. Changes &amp; Contact
             </h2>
             <p>
-              We may update these Terms periodically. Questions may be directed to{' '}
-              <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>.
+              We may update these Terms periodically. Questions may be submitted via our{' '}
+              <button
+                type="button"
+                onClick={() => onNavigate('/contact')}
+                className="text-[#d3f372] underline"
+              >
+                Contact Page
+              </button>
+              {APP_CONFIG.contactEmail &&
+                !APP_CONFIG.contactEmail.includes('yourdomain.com') &&
+                !APP_CONFIG.contactEmail.includes('example.com') && (
+                  <>
+                    {' '}
+                    or at{' '}
+                    <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>
+                  </>
+                )}
+              .
             </p>
           </section>
         </article>

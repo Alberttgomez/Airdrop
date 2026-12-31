@@ -357,6 +357,33 @@ export function ProjectDetailPage({
               )}
             </div>
 
+            {project.officialSources && project.officialSources.length > 0 && (
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#9a9a9a]">
+                  Primary Verification Sources
+                </h3>
+                <ul className="mt-2 space-y-1.5">
+                  {project.officialSources.map((src) => (
+                    <li key={src} className="truncate text-[11px]">
+                      <a
+                        href={src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#93c4ce] hover:underline"
+                      >
+                        {src}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className="mt-4 rounded-xl border border-white/10 bg-[#141414] p-3 text-[11px] leading-relaxed text-[#9a9a9a]">
+              Dropty is an independent informational platform and is not officially affiliated with
+              or endorsed by {project.name}. Always verify links independently.
+            </p>
+
             <button
               type="button"
               onClick={() => onNavigate('/safety-guide')}

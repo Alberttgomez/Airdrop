@@ -64,6 +64,22 @@ export function App() {
     document.head.appendChild(script);
   }, []);
 
+  // Load Google AdSense script once when configured, consented, and on a public content route
+  useEffect(() => {
+    const clientId = adSense.clientId.trim();
+    const isPrivateOrError = currentPath === '/admin' || currentPath === '/404';
+    if (!clientId || !consent?.advertising || isPrivateOrError) return;
+    const src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+      clientId
+    )}`;
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  }, [adSense.clientId, consent?.advertising, currentPath]);
+
   // Load Google Analytics 4 (gtag.js) strictly when configured AND analytics consent is granted
   useEffect(() => {
     const gaId = APP_CONFIG.ga4MeasurementId;

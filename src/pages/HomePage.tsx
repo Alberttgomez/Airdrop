@@ -278,7 +278,7 @@ export function HomePage({
             </button>
             <span>•</span>
             <span className="font-mono text-[11px]">
-              SAMPLE &amp; VERIFIED LISTINGS • TRANSPARENT STATUSES
+              INDEPENDENTLY VERIFIED • TRANSPARENT STATUSES
             </span>
           </div>
         </div>
@@ -318,7 +318,7 @@ export function HomePage({
             </h2>
           </div>
           <span className="font-mono text-xs text-[#9a9a9a]">
-            Showing curated sample &amp; verified listings
+            Curated &amp; verified multi-chain listings
           </span>
         </div>
 

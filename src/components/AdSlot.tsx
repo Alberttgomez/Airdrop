@@ -10,7 +10,8 @@ interface AdSlotProps {
 
 /**
  * Non-intrusive, manually positioned Google AdSense container.
- * Strictly gated on user advertising consent and configurable Publisher/Slot IDs.
+ * Renders nothing (zero placeholder clutter) unless enabled, configured with
+ * real Publisher & Slot IDs, and explicitly consented to by the visitor.
  */
 export function AdSlot({ placementId, adSense, className = '' }: AdSlotProps) {
   const placement = adSense.placements.find((p) => p.id === placementId);
@@ -29,7 +30,7 @@ export function AdSlot({ placementId, adSense, className = '' }: AdSlotProps) {
     }
   }, [placement?.enabled, isConfigured, hasAdConsent]);
 
-  if (!placement || !placement.enabled) {
+  if (!placement || !placement.enabled || !isConfigured || !hasAdConsent) {
     return null;
   }
 
@@ -42,29 +43,16 @@ export function AdSlot({ placementId, adSense, className = '' }: AdSlotProps) {
         <span className="font-mono text-[10px] uppercase tracking-widest text-[#9a9a9a]">
           Advertisement
         </span>
-        {!isConfigured && (
-          <span className="font-mono text-[10px] text-[#9a9a9a]">
-            Reserved AdSense Slot ({placement.id})
-          </span>
-        )}
       </div>
 
-      {isConfigured && hasAdConsent ? (
-        <ins
-          className="adsbygoogle block"
-          style={{ display: 'block' }}
-          data-ad-client={adSense.clientId}
-          data-ad-slot={placement.slotId}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        />
-      ) : (
-        <div className="flex min-h-[72px] items-center justify-center rounded-xl border border-dashed border-white/10 bg-[#0b0c0b] px-4 text-center text-xs text-[#9a9a9a]">
-          {!isConfigured
-            ? 'Configurable Google AdSense placement — configure your Publisher ID & Slot ID in /admin.'
-            : 'Advertising slot paused until advertising cookie consent is granted.'}
-        </div>
-      )}
+      <ins
+        className="adsbygoogle block"
+        style={{ display: 'block' }}
+        data-ad-client={adSense.clientId}
+        data-ad-slot={placement.slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }

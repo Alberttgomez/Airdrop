@@ -142,6 +142,7 @@ export function AdminPage({
     title: 'Private Owner Dashboard',
     description: 'Private website owner administration and analytics overview.',
     canonicalPath: '/admin',
+    noIndex: true,
   });
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);

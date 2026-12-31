@@ -21,10 +21,11 @@ import type {
   PlatformUpdate,
 } from '../types';
 import { usePageMeta } from '../utils/seo';
-import { formatUtcDateTime, formatUtcTime } from '../utils/date';
+import { formatUtcDate, formatUtcDateTime, formatUtcTime, isPublishedNow } from '../utils/date';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 import { NewsletterBox } from '../components/NewsletterBox';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { ProjectCard } from '../components/ProjectCard';
 
 interface HomePageProps {
@@ -99,6 +100,7 @@ export function HomePage({
 
   const [globalQuery, setGlobalQuery] = useState('');
   const [heroEmail, setHeroEmail] = useState('');
+  const [nowTs] = useState(() => Date.now());
   const [heroSubState, setHeroSubState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [heroSubMsg, setHeroSubMsg] = useState('');
 
@@ -132,7 +134,7 @@ export function HomePage({
   const publishedArticles = useMemo(
     () =>
       articles
-        .filter((a) => a.status === 'published')
+        .filter((a) => a.status === 'published' && isPublishedNow(a.publishedAt))
         .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
     [articles]
   );
@@ -368,14 +370,17 @@ export function HomePage({
           <div className="space-y-4 lg:col-span-6">
             {featuredLead && (
               <article className="t-card-lime overflow-hidden rounded-2xl">
-                <AppLink href={`/news/${featuredLead.slug}`} onNavigate={onNavigate} className="block">
-                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
-                    <img
-                      src={featuredLead.featuredImageUrl}
-                      alt={featuredLead.featuredImageAlt}
-                      className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
-                    />
-                  </div>
+                <AppLink
+                  href={`/news/${featuredLead.slug}`}
+                  onNavigate={onNavigate}
+                  className="block border-b border-white/10"
+                >
+                  <OptimizedImage
+                    src={featuredLead.featuredImageUrl}
+                    alt={featuredLead.featuredImageAlt}
+                    priority
+                    className="transition duration-300 hover:scale-[1.02]"
+                  />
                 </AppLink>
                 <div className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#9a9a9a]">
@@ -526,14 +531,17 @@ export function HomePage({
                   className="t-card flex flex-col justify-between overflow-hidden rounded-2xl"
                 >
                   <div>
-                    <AppLink href={`/news/${story.slug}`} onNavigate={onNavigate} className="block">
-                      <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
-                        <img
-                          src={story.featuredImageUrl}
-                          alt={story.featuredImageAlt}
-                          className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
-                        />
-                      </div>
+                    <AppLink
+                      href={`/news/${story.slug}`}
+                      onNavigate={onNavigate}
+                      className="block border-b border-white/10"
+                    >
+                      <OptimizedImage
+                        src={story.featuredImageUrl}
+                        alt={story.featuredImageAlt}
+                        priority
+                        className="transition duration-300 hover:scale-[1.02]"
+                      />
                     </AppLink>
                     <div className="p-5 pb-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9a9a9a]">
@@ -633,7 +641,7 @@ export function HomePage({
 
       {/* 6. RESEARCH, GUIDES & ECOSYSTEM UPDATES */}
       <section className="mx-auto max-w-[1280px] border-t border-white/10 px-5 py-14 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center justify-between">
               <div>
@@ -651,9 +659,12 @@ export function HomePage({
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {EDITORIAL_GUIDES.slice(0, 4).map((guide) => (
+              {EDITORIAL_GUIDES.map((guide) => (
                 <article key={guide.slug} className="t-card rounded-2xl p-5">
-                  <span className="font-mono text-[10px] text-[#d3f372]">{guide.readTime}</span>
+                  <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
+                    <span className="text-[#d3f372]">{guide.readTime}</span>
+                    <span>Updated {formatUtcDate(guide.updatedAt)}</span>
+                  </div>
                   <h3 className="mt-1.5 font-display text-base font-medium text-white">
                     <AppLink
                       href={guide.path}
@@ -666,6 +677,21 @@ export function HomePage({
                   <p className="mt-1.5 line-clamp-2 text-xs text-[#9a9a9a]">{guide.description}</p>
                 </article>
               ))}
+              <article className="t-card-lime rounded-2xl p-5">
+                <span className="font-mono text-[10px] text-[#d3f372]">Interactive Lab</span>
+                <h3 className="mt-1.5 font-display text-base font-medium text-white">
+                  <AppLink
+                    href="/safety-guide"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
+                    Airdrop Safety &amp; Phishing Lab
+                  </AppLink>
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-xs text-[#cecece]">
+                  Compare read-only wallet connects against simulated malicious approvals.
+                </p>
+              </article>
             </div>
           </div>
 
@@ -681,28 +707,45 @@ export function HomePage({
             </div>
 
             <div className="mt-5 divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#0f100f]">
-              {updates.slice(0, 5).map((upd) => (
-                <div key={upd.id} className="p-4">
-                  <div className="flex items-center gap-2 font-mono text-[10px]">
-                    <span className="text-[#d3f372]">{upd.tag}</span>
-                    <span className="text-[#9a9a9a]">• {upd.date}</span>
+              {updates.slice(0, 5).map((upd) => {
+                const isDec31Deadline =
+                  upd.projectSlug === 'orbinum' || upd.projectSlug === 'cancore';
+                const deadlineActive =
+                  isDec31Deadline && nowTs < Date.parse('2026-12-31T23:59:00Z');
+                const titleText =
+                  isDec31Deadline && !deadlineActive
+                    ? upd.projectSlug === 'orbinum'
+                      ? 'Orbinum Continues With Monthly Reward Pools (Jan 2027)'
+                      : 'Cancore Genesis Drop Opens 1 Jan 2027 — Season 1 Continues'
+                    : upd.title.replace(/^URGENT:\s*/i, '');
+                return (
+                  <div key={upd.id} className="p-4">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                      {deadlineActive && (
+                        <span className="rounded border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-300">
+                          URGENT · 31 Dec 2026, 23:59 UTC
+                        </span>
+                      )}
+                      <span className="text-[#d3f372]">{upd.tag}</span>
+                      <span className="text-[#9a9a9a]">• {formatUtcDate(upd.date)}</span>
+                    </div>
+                    <h3 className="mt-1 text-sm font-medium text-white">
+                      {upd.projectSlug ? (
+                        <AppLink
+                          href={`/airdrop/${upd.projectSlug}`}
+                          onNavigate={onNavigate}
+                          className="hover:text-[#d3f372]"
+                        >
+                          {titleText}
+                        </AppLink>
+                      ) : (
+                        titleText
+                      )}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-[#9a9a9a]">{upd.summary}</p>
                   </div>
-                  <h3 className="mt-1 text-sm font-medium text-white">
-                    {upd.projectSlug ? (
-                      <AppLink
-                        href={`/airdrop/${upd.projectSlug}`}
-                        onNavigate={onNavigate}
-                        className="hover:text-[#d3f372]"
-                      >
-                        {upd.title}
-                      </AppLink>
-                    ) : (
-                      upd.title
-                    )}
-                  </h3>
-                  <p className="mt-0.5 line-clamp-2 text-xs text-[#9a9a9a]">{upd.summary}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

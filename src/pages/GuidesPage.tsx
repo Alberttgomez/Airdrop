@@ -4,6 +4,7 @@ import { APP_CONFIG } from '../config/env';
 import { EDITORIAL_GUIDES, type EditorialGuide } from '../data/guidesData';
 import type { AdSenseSettings, AirdropProject } from '../types';
 import { usePageMeta } from '../utils/seo';
+import { formatUtcDate } from '../utils/date';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 
@@ -33,7 +34,11 @@ export function GuidesIndexPage({ onNavigate }: GuidesIndexPageProps) {
         </p>
         <p className="mt-3 font-mono text-xs text-[#9a9a9a]">
           Edited by{' '}
-          <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+          <AppLink
+            href="/author/albert-gomez"
+            onNavigate={onNavigate}
+            className="text-white underline hover:text-[#d3f372]"
+          >
             {APP_CONFIG.editorName}
           </AppLink>
         </p>
@@ -41,29 +46,46 @@ export function GuidesIndexPage({ onNavigate }: GuidesIndexPageProps) {
 
       <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {EDITORIAL_GUIDES.map((guide) => (
-          <article key={guide.slug} className="t-card flex flex-col justify-between rounded-2xl p-6">
+          <article key={guide.slug} className="t-card flex flex-col justify-between overflow-hidden rounded-2xl">
             <div>
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#9a9a9a]">
-                <span className="text-[#d3f372]">{guide.readTime}</span>
-                <span>Updated {guide.updatedAt}</span>
+              <div className="flex aspect-[16/9] w-full flex-col justify-end border-b border-white/10 bg-gradient-to-br from-[#141a12] via-[#0e110d] to-[#192014] p-5">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#d3f372]">
+                  Dropty Research Guide
+                </span>
+                <span className="mt-1 font-display text-lg font-medium leading-snug text-white">
+                  {guide.shortTitle}
+                </span>
               </div>
-              <h2 className="mt-3 font-display text-xl font-medium text-white">
-                <AppLink
-                  href={guide.path}
-                  onNavigate={onNavigate}
-                  className="hover:text-[#d3f372]"
-                >
-                  {guide.title}
-                </AppLink>
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-[#cecece]">{guide.description}</p>
+              <div className="p-6 pb-3">
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#9a9a9a]">
+                  <span className="text-[#d3f372]">{guide.readTime}</span>
+                  <span>Updated {formatUtcDate(guide.updatedAt)}</span>
+                </div>
+                <h2 className="mt-3 font-display text-xl font-medium text-white">
+                  <AppLink
+                    href={guide.path}
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
+                    {guide.title}
+                  </AppLink>
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-[#cecece]">{guide.description}</p>
+              </div>
             </div>
 
-            <div className="mt-6 border-t border-white/10 pt-4">
+            <div className="flex items-center justify-between border-t border-white/10 px-6 py-4 text-xs">
+              <AppLink
+                href="/author/albert-gomez"
+                onNavigate={onNavigate}
+                className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372]"
+              >
+                By {guide.editor}
+              </AppLink>
               <AppLink
                 href={guide.path}
                 onNavigate={onNavigate}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d3f372] hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#d3f372] hover:underline"
               >
                 <span>Read Guide</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -213,9 +235,9 @@ export function GuideDetailPage({
               {guide.readTime}
             </span>
             <span>•</span>
-            <span>Published {guide.publishedAt}</span>
+            <span>Published {formatUtcDate(guide.publishedAt)}</span>
             <span>•</span>
-            <span>Updated {guide.updatedAt}</span>
+            <span>Updated {formatUtcDate(guide.updatedAt)}</span>
           </div>
 
           <h1 className="mt-3 font-display text-3xl font-medium leading-tight text-white sm:text-4xl">
@@ -223,8 +245,12 @@ export function GuideDetailPage({
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#cecece]">{guide.description}</p>
           <p className="mt-3 font-mono text-[11px] text-[#9a9a9a]">
-            Edited by{' '}
-            <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+            By{' '}
+            <AppLink
+              href="/author/albert-gomez"
+              onNavigate={onNavigate}
+              className="text-white underline hover:text-[#d3f372]"
+            >
               {guide.editor}
             </AppLink>
           </p>

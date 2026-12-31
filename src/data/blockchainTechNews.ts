@@ -34,15 +34,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Layer 1 Scaling',
     tags: ['Ethereum', 'Glamsterdam', 'Layer 1', 'Scaling', 'ePBS', 'Block-Level Access Lists', 'Validators', 'Layer 2'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T08:00:00Z',
+    publishedAt: '2026-12-31T16:17:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for upgrade design and testnet schedule from the Ethereum Foundation; Medium-High for the Jan 26, 2027 mainnet date pending the separate mainnet release announcement.',
     featuredImageUrl: '/news/blockchain-technology/ethereum-glamsterdam-l1-scaling-january-2027.webp',
-    featuredImageAlt:
-      'Illustration of an Ethereum block being built and validated in parallel, with layer 2 networks connected to the main chain.',
+    featuredImageAlt: 'Conceptual illustration of Ethereum base-layer scaling with connected Layer 2 networks.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Ethereum Foundation — Glamsterdam Hoodi Testnet Reschedule', url: 'https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule' },
@@ -89,15 +88,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Payments and Stablecoin Infrastructure',
     tags: ['stablecoins', 'payments', 'settlement', 'Visa', 'Stripe', 'USDC', 'blockchain infrastructure', 'GENIUS Act'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T09:00:00Z',
+    publishedAt: '2026-12-31T12:46:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for primary company announcements and GENIUS Act enactment; Medium for BCG/Allium real-activity estimates, which depend on methodology.',
     featuredImageUrl: '/news/blockchain-technology/stablecoin-rails-back-office-global-payments.webp',
-    featuredImageAlt:
-      'Illustration of a customer paying by card while banks settle the transaction through a digital network in the background.',
+    featuredImageAlt: 'Conceptual illustration of digital stablecoin settlement rails operating behind global payments.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Visa — Accelerates Stablecoin Momentum: Adding Five Blockchains (Apr 29, 2026)', url: 'https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22336.html' },
@@ -149,15 +147,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Privacy and Zero-Knowledge',
     tags: ['zero-knowledge proofs', 'ZK', 'privacy', 'Ethereum', 'BN254', 'cryptography', 'selective disclosure'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T10:00:00Z',
+    publishedAt: '2026-12-31T09:05:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for primary publications from the Ethereum Foundation, Google, and Zcash documentation.',
     featuredImageUrl: '/news/blockchain-technology/zero-knowledge-proofs-privacy-bn254-warning.webp',
-    featuredImageAlt:
-      'Illustration of a sealed envelope being verified by a scanner that displays only a check mark, representing proof without disclosure.',
+    featuredImageAlt: 'Conceptual illustration representing cryptographic zero-knowledge verification without exposing private data.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Ethereum Foundation — A security warning about the BN254 curve (6 Dec 2026)', url: 'https://blog.ethereum.org/2026/12/06/bn254-security-warning' },
@@ -205,15 +202,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Interoperability and Cross-Chain Infrastructure',
     tags: ['Chainlink', 'CCIP 2.0', 'Interoperability', 'Cross-Chain', 'Tokenization', 'Compliance', 'Bridges'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T11:00:00Z',
+    publishedAt: '2026-12-30T19:36:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for product features and launch timing from Chainlink announcements; Medium for Chainlink-reported adoption and value figures.',
     featuredImageUrl: '/news/blockchain-technology/chainlink-ccip-2-0-cross-chain-verifiers-compliance.webp',
-    featuredImageAlt:
-      'Diagram of a tokenized asset moving between two blockchains through independent verification and compliance checkpoints.',
+    featuredImageAlt: 'Conceptual illustration representing cross-chain asset transfers passing through verification and compliance layers.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Chainlink — Introducing CCIP 2.0: The Interoperability Standard for Institutions', url: 'https://chain.link/blog/introducing-ccip-2-0' },
@@ -261,15 +257,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Digital Identity',
     tags: ['digital identity', 'verifiable credentials', 'decentralized identifiers', 'EUDI Wallet', 'ENS', 'World ID', 'selective disclosure'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T11:30:00Z',
+    publishedAt: '2026-12-30T15:11:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for W3C, OpenID Foundation, and European Commission standards/mandates; Medium for individual EU member-state rollout availability at year-end 2026.',
     featuredImageUrl: '/news/blockchain-technology/digital-identity-verifiable-credentials-wallets.webp',
-    featuredImageAlt:
-      'Illustration of a digital wallet on a phone with separate credential cards, one selected to share and the others kept private.',
+    featuredImageAlt: 'Conceptual illustration representing modular digital identity credentials stored inside a mobile wallet.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'W3C — Publishes Verifiable Credentials 2.0 as a W3C Standard (15 May 2025)', url: 'https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/' },
@@ -320,15 +315,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Enterprise and Institutional Adoption',
     tags: ['tokenization', 'DTCC', 'enterprise blockchain', 'JPMorgan', 'Kinexys', 'Canton Network', 'collateral', 'institutional finance'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T13:00:00Z',
+    publishedAt: '2026-12-30T10:51:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for launch dates, participants, and SEC no-action letter terms; Medium for expected efficiency gains, which are attributed to operators.',
     featuredImageUrl: '/news/blockchain-technology/tokenization-institutions-hold-assets-dtcc-banks.webp',
-    featuredImageAlt:
-      'Diagram showing a custodied security represented by a digital token and transferred between financial institutions.',
+    featuredImageAlt: 'Conceptual illustration representing traditional financial assets represented as digital twin tokens onchain.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'DTCC — DTCC Tokenization Service Goes Live (Oct 28, 2026)', url: 'https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live' },
@@ -376,15 +370,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Layer 1 Infrastructure and Consensus',
     tags: ['Solana', 'Alpenglow', 'Consensus', 'Finality', 'Validators', 'Layer 1', 'Firedancer'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T14:00:00Z',
+    publishedAt: '2026-12-29T21:47:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for activation date, Votor design, and validator requirements from Solana Foundation materials; ~150ms finality is presented as the Foundation’s stated protocol target.',
     featuredImageUrl: '/news/blockchain-technology/solana-alpenglow-consensus-finality-150ms.webp',
-    featuredImageAlt:
-      'Illustration of Solana validators sending votes directly to each other and combining them into one finality certificate.',
+    featuredImageAlt: 'Conceptual illustration representing rapid validator consensus and sub-second network finality.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Solana Foundation — Alpenglow upgrade overview', url: 'https://solana.com/upgrades/alpenglow' },
@@ -433,15 +426,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'AI and Decentralized Infrastructure',
     tags: ['artificial intelligence', 'DePIN', 'decentralized compute', 'GPU', 'AI agents', 'x402', 'ERC-8004', 'Akash', 'Bittensor'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T15:00:00Z',
+    publishedAt: '2026-12-29T16:23:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for mechanism descriptions from Akash, Bittensor, Render RNP-021, Coinbase x402, and the ERC-8004 draft specification; unverified sector-wide revenue claims are omitted.',
     featuredImageUrl: '/news/blockchain-technology/ai-crypto-decentralized-compute-agents-depin.webp',
-    featuredImageAlt:
-      'Illustration of distributed GPU servers connected to an AI agent, with a small payment receipt representing pay-per-request services.',
+    featuredImageAlt: 'Conceptual illustration representing distributed compute nodes supporting autonomous AI agents and micro-payments.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Akash Network — Open marketplace for cloud compute', url: 'https://akash.network/' },
@@ -491,15 +483,14 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Government and Public Infrastructure',
     tags: ['CBDC', 'digital euro', 'ECB', 'BIS', 'tokenized bonds', 'Hong Kong', 'central banks', 'public infrastructure'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T17:00:00Z',
+    publishedAt: '2026-12-29T11:28:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for BIS survey results, ECB progress report, and HKMA bond disclosures; digital euro 2029 readiness remains explicitly conditional on legislation and an issuance decision.',
     featuredImageUrl: '/news/blockchain-technology/governments-digital-money-cbdc-tokenized-bonds.webp',
-    featuredImageAlt:
-      'Illustration comparing wholesale central bank settlement, a retail digital currency pilot and a tokenized government bond.',
+    featuredImageAlt: 'Conceptual illustration representing wholesale central bank settlement and tokenized sovereign bonds.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Bank for International Settlements — CPMI Brief No. 14 (Dec 18, 2026)', url: 'https://www.bis.org/publications/cpmi-brief-14-setting-foundation---results-2025-bis-survey-tokenisation--retail-central-bank-digital' },

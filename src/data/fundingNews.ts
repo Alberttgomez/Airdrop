@@ -28,15 +28,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Strategic Investment',
     tags: ['Circle', 'Variational', 'USDC', 'Arc', 'derivatives', 'strategic investment'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T13:00:00Z',
+    publishedAt: '2026-12-31T15:43:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'Structure, closing conditions, and undisclosed valuation terms come from Circle’s 22 December 2026 Form 8-K as reported.',
     featuredImageUrl: '/news/funding-investments/circle-commits-300-million-variational-omni-arc.webp',
-    featuredImageAlt:
-      "Diagram showing Circle's $300 million commitment to Variational, split between a Series B investment and a joint venture.",
+    featuredImageAlt: 'Glowing green energy sphere pouring streams of light onto a dark futuristic financial exchange platform with coins.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Risk Hub — Circle Form 8-K and joint release (22 Dec 2026)', url: 'https://riskhub.org/news/circle-commits-usd-300-million-to-variational-perpetuals-venue-moves-to-arc' },
@@ -76,15 +75,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'M&A',
     tags: ['Marex', 'Nomura', 'Laser Digital', 'M&A', 'prime brokerage', 'institutional'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T14:00:00Z',
+    publishedAt: '2026-12-31T12:08:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'Both buyer and seller announced the agreement on 28 Dec 2026; purchase price and unit financials remain undisclosed.',
     featuredImageUrl: '/news/funding-investments/marex-agrees-buy-nomura-laser-digital.webp',
-    featuredImageAlt:
-      'Diagram showing Nomura transferring Laser Digital to Marex, with closing expected in the first half of 2027.',
+    featuredImageAlt: 'Conceptual illustration representing institutional digital asset consolidation and prime brokerage acquisition.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Marex Group via GlobeNewswire (28 Dec 2026)', url: 'https://www.manilatimes.net/2026/12/28/tmt-newswire/globenewswire/marex-agrees-to-acquire-institutional-digital-asset-platform-laser-digital-to-expand-its-prime-services-offering/2498041/amp' },
@@ -123,14 +121,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Venture Capital / Payments',
     tags: ['Coinflow', 'HSG', 'stablecoin payments', 'venture capital', 'payments infrastructure'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T15:00:00Z',
+    publishedAt: '2026-12-31T08:23:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for round amount and investors via Business Wire; run-rate growth is company-reported and the >$500M valuation is attributed to Fortune.',
     featuredImageUrl: '/news/funding-investments/coinflow-raises-42-million-stablecoin-payments.webp',
-    featuredImageAlt: 'Diagram of a customer payment settling to a merchant through stablecoin infrastructure.',
+    featuredImageAlt: 'Conceptual illustration representing modern payment networks linked to stablecoin settlement infrastructure.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Coinflow via Business Wire (16 Dec 2026)', url: 'https://www.businesswire.com/news/home/20261216506929/en/Coinflow-Raises-%2442M-Strategic-Round-as-It-Expands-Global-Payments-Infrastructure' },
@@ -170,15 +168,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Venture Capital / Fintech',
     tags: ['Karta', 'Norwest', 'Galaxy Ventures', 'VanEck', 'fintech', 'venture capital'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T16:00:00Z',
+    publishedAt: '2026-12-30T18:52:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for round amount, stage, and backers; valuation is undisclosed and partner-count differences across materials are noted.',
     featuredImageUrl: '/news/funding-investments/karta-raises-50-million-series-b-norwest.webp',
-    featuredImageAlt:
-      "Illustration of a premium payment card over a world map marking Karta's expansion regions.",
+    featuredImageAlt: 'Conceptual illustration representing global cross-border card expansion and international fintech infrastructure.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: "FinTech Global — Karta's $50m Series B takes its card global (10 Dec 2026)", url: 'https://fintech.global/2026/12/10/kartas-50m-series-b-takes-its-card-for-the-1-global/' },
@@ -216,14 +213,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'M&A',
     tags: ['Arch Network', 'Velox', 'M&A', 'prime brokerage', 'quantitative trading'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T17:00:00Z',
+    publishedAt: '2026-12-30T14:26:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'Confirmed by Arch CEO Matt Mudano to The Block and company GlobeNewswire release; Arch Prime trading volumes are company-reported.',
     featuredImageUrl: '/news/funding-investments/arch-network-buys-velox-35-million.webp',
-    featuredImageAlt: 'Diagram of a blockchain connected to a trading desk and risk management system.',
+    featuredImageAlt: 'Conceptual illustration representing an onchain prime brokerage connected to an integrated quantitative risk engine.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'The Block — Arch Network acquires Velox for $35M (21 Dec 2026)', url: 'https://www.theblock.co/news/deals/2026-12-21-arch-network-acquires-crypto-quant-trading-firm-velox-35-million-deal-valuing-arch-200-million-456339' },
@@ -262,15 +259,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Venture Capital / Tokenization',
     tags: ['JusToken', 'Ripple', 'Visa', 'tokenization', 'real-world assets', 'Latin America'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T18:00:00Z',
+    publishedAt: '2026-12-30T10:08:00Z',
     featured: false,
     status: 'published',
     confidence: 'Medium-High',
     editorialNote:
       'Round amount and backers are consistent across Forbes Argentina and industry trackers; tokenized-asset totals and 2027 targets are company-reported.',
     featuredImageUrl: '/news/funding-investments/justoken-raises-10-million-ripple-visa.webp',
-    featuredImageAlt:
-      'Illustration of farmland and solar panels linked to a digital token representing real-world assets.',
+    featuredImageAlt: 'Conceptual illustration representing real-world agricultural and energy assets linked to digital tokens.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'CryptoRank — RWA firm JusToken raises $10M Series A (Forbes Argentina)', url: 'https://cryptorank.io/insights/deals/agrotoken-series-a-2026-12-01' },
@@ -308,14 +304,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Venture Capital / AI',
     tags: ['Sterling', 'Lightspeed', 'Ribbit Capital', 'artificial intelligence', 'retail investing'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T19:00:00Z',
+    publishedAt: '2026-12-29T20:33:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'High confidence for round amount and investors; $125M valuation is attributed to Axios reporting.',
     featuredImageUrl: '/news/funding-investments/sterling-raises-30-million-ai-portfolio-agents.webp',
-    featuredImageAlt: 'Illustration of an AI research dashboard next to a portfolio performance chart.',
+    featuredImageAlt: 'Conceptual illustration representing AI-assisted investment research and automated portfolio tools.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Dealroom — Sterling raises $30M seed for AI stock research', url: 'https://dealroom.co/news/183519-sterling-raises-30m-seed-for-ai-stock-research-aimed-at-retail-investors/' },
@@ -353,14 +349,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Funds / Institutional Products',
     tags: ['Metalpha', 'LSQ Capital', 'Bitcoin fund', 'ETFs', 'institutional investors', 'Hong Kong'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T20:00:00Z',
+    publishedAt: '2026-12-29T15:52:00Z',
     featured: false,
     status: 'published',
     confidence: 'High',
     editorialNote:
       'Launch details come from Metalpha’s 21 Dec 2026 PR Newswire announcement; $100M is explicitly framed as a fundraising target rather than raised capital.',
     featuredImageUrl: '/news/funding-investments/metalpha-launches-bitcoin-fund-100-million-target.webp',
-    featuredImageAlt: 'Diagram of a fund gaining Bitcoin exposure through ETFs, listed equities and derivatives.',
+    featuredImageAlt: 'Conceptual illustration representing indirect institutional Bitcoin exposure through regulated fund structures.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Metalpha via PR Newswire (21 Dec 2026)', url: 'https://www.wcia.com/business/press-releases/cision/20261221CN23961/metalpha-eyes-encore-success-with-launch-of-flagship-fund-ii-reaffirming-bitcoin-conviction/' },
@@ -398,14 +394,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'IPOs / Public Markets',
     tags: ['IPO', 'Kraken', 'Grayscale', 'BitGo', 'Consensys', 'Ledger', 'public markets'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T21:00:00Z',
+    publishedAt: '2026-12-29T10:11:00Z',
     featured: false,
     status: 'published',
     confidence: 'Medium-High',
     editorialNote:
       'SEC EDGAR filing statuses tracked through 31 Dec 2026; delay timelines and late-November aftermarket snapshots are attributed to named reporting and trackers.',
     featuredImageUrl: '/news/funding-investments/crypto-ipo-queue-kraken-grayscale-2027.webp',
-    featuredImageAlt: 'Illustration of crypto companies waiting in a queue outside a stock exchange.',
+    featuredImageAlt: 'Conceptual illustration representing crypto companies awaiting public-market listings outside an exchange.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Castle Labs — Crypto IPO List 2026 (updated 31 Dec 2026)', url: 'https://castlelabs.io/research/crypto-ipos' },
@@ -444,14 +440,14 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     subcategory: 'Venture Capital / Market Data',
     tags: ['venture capital', 'crypto funding', 'payments', 'prediction markets', 'market data', '2026 review'],
     author: 'Albert Gomez',
-    publishedAt: '2026-12-31T22:00:00Z',
+    publishedAt: '2026-12-29T08:17:00Z',
     featured: false,
     status: 'published',
     confidence: 'Medium',
     editorialNote:
       'Presents CryptoRank, Incrypted (to 26 Dec), and DWF Labs (to 19 Nov) totals side by side with their cutoffs and scope differences.',
     featuredImageUrl: '/news/funding-investments/crypto-venture-funding-2026-fewer-deals-bigger-checks.webp',
-    featuredImageAlt: 'Bar chart comparing 2026 crypto venture funding totals from three different trackers.',
+    featuredImageAlt: 'Conceptual illustration representing concentrated late-stage venture capital flowing into crypto infrastructure.',
     imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'KuCoin (CryptoRank data) — Crypto Fundraising in 2026 Drops 37% to $9.08B', url: 'https://www.kucoin.com/news/flash/crypto-fundraising-in-2026-drops-37-to-9-08-billion-fewer-venture-rounds' },

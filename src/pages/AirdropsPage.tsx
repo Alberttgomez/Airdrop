@@ -86,12 +86,6 @@ export function AirdropsPage({
 
   const activeProjects = useMemo(() => projects.filter((p) => !p.archived), [projects]);
 
-  const nonEndedCount = useMemo(
-    () => activeProjects.filter((p) => p.status !== 'ENDED').length,
-    [activeProjects]
-  );
-  const endedCount = activeProjects.length - nonEndedCount;
-
   const blockchains = useMemo(() => {
     const known = [
       'Ethereum',
@@ -205,17 +199,35 @@ export function AirdropsPage({
     onSetShowFavoritesOnly(false);
   };
 
+  const activeGridProjects = useMemo(
+    () =>
+      selectedStatus === 'ENDED'
+        ? []
+        : filteredProjects.filter((p) => p.status !== 'ENDED'),
+    [filteredProjects, selectedStatus]
+  );
+
+  const endedGridProjects = useMemo(
+    () => filteredProjects.filter((p) => p.status === 'ENDED'),
+    [filteredProjects]
+  );
+
   return (
     <main className="mx-auto max-w-[1280px] space-y-8 px-5 py-12 sm:px-8 lg:px-12 animate-fade-slide">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="t-eyebrow-lime">AIRDROP DISCOVERY</span>
+          <span className="t-eyebrow-lime">AIRDROP RESEARCH DIRECTORY</span>
           <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
-            Verified Crypto <span className="text-[#d3f372]">Airdrops &amp; Testnets.</span>
+            Crypto <span className="text-[#d3f372]">Airdrops, Testnets &amp; Points.</span>
           </h1>
+          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#cecece]">
+            Every listing is checked against official project documentation (<strong>listing verified</strong>),
+            but rewards are often unconfirmed or points-only—listing verification never guarantees a
+            token allocation or profit.
+          </p>
           <p className="mt-2 font-mono text-xs text-[#9a9a9a]">
-            Showing <strong className="text-white">{filteredProjects.length}</strong> listings ·{' '}
-            {nonEndedCount} active/upcoming · {endedCount} ended
+            Showing <strong className="text-white">{activeGridProjects.length}</strong> active/upcoming
+            listings · {endedGridProjects.length} ended archived below
           </p>
         </div>
 
@@ -354,9 +366,9 @@ export function AirdropsPage({
         </div>
       </div>
 
-      {filteredProjects.length > 0 ? (
+      {activeGridProjects.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
+          {activeGridProjects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -368,7 +380,7 @@ export function AirdropsPage({
             />
           ))}
         </div>
-      ) : (
+      ) : endedGridProjects.length === 0 ? (
         <div className="t-card flex flex-col items-center justify-center rounded-2xl py-14 text-center">
           <Filter className="h-8 w-8 text-[#9a9a9a]" />
           <p className="mt-3 font-display text-lg text-white">No listings match your filters.</p>
@@ -380,6 +392,34 @@ export function AirdropsPage({
             Reset All Filters
           </button>
         </div>
+      ) : null}
+
+      {endedGridProjects.length > 0 && (
+        <section className="space-y-5 border-t border-white/10 pt-10">
+          <div>
+            <span className="t-eyebrow">ARCHIVE</span>
+            <h2 className="mt-1 font-display text-2xl font-medium text-white">
+              Ended / Archived Campaigns ({endedGridProjects.length})
+            </h2>
+            <p className="mt-1 text-xs text-[#9a9a9a]">
+              Participation for these campaigns has closed. Do not connect wallets expecting past
+              rewards.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 opacity-85">
+            {endedGridProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isFavorite={favorites.includes(project.id)}
+                isCompared={compareIds.includes(project.id)}
+                onToggleFavorite={onToggleFavorite}
+                onToggleCompare={onToggleCompare}
+                onOpenProject={onOpenProject}
+              />
+            ))}
+          </div>
+        </section>
       )}
 
       <AdSlot placementId="home-after-cards" adSense={adSense} />

@@ -146,13 +146,31 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
 
           <section className="space-y-2">
             <h2 className="font-display text-xl font-medium text-white">
-              How Listings Are Selected &amp; Verified
+              What Dropty Covers
             </h2>
             <p>
-              We track active campaigns, testnets, points programs, retroactive opportunities, and
-              Layer 1/Layer 2 ecosystems. Each listing is reviewed against primary project websites,
-              documentation, and official announcements, with contradictions, geographic blocks,
-              and risk warnings called out explicitly. Read our full{' '}
+              Dropty publishes independent reporting and reference guides across four pillars:
+              crypto news (Bitcoin, Ethereum, DeFi, Security, Blockchain Technology, and Funding and
+              Investments), live USD market data powered by CoinGecko, curated email briefings, and
+              transparent airdrop research spanning testnets, points programs, and retroactive
+              opportunities.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-display text-xl font-medium text-white">
+              Verification &amp; Editorial Standards
+            </h2>
+            <p>
+              Every article separates confirmed facts, primary documents, company-reported figures,
+              and secondary press coverage. Where information is unconfirmed or a tracker uses a
+              distinct methodology, we state that explicitly and never upgrade proposals, staff
+              statements, or preliminary court orders into final rules. All reporting is strictly
+              informational—no financial advice, no price predictions presented as fact, and no
+              guaranteed-profit claims.
+            </p>
+            <p>
+              See our{' '}
               <AppLink
                 href="/editorial-policy"
                 onNavigate={onNavigate}
@@ -162,13 +180,33 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
               </AppLink>{' '}
               and{' '}
               <AppLink
+                href="/author/albert-gomez"
+                onNavigate={onNavigate}
+                className="text-[#d3f372] underline"
+              >
+                Albert Gomez’s Author Archive
+              </AppLink>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-display text-xl font-medium text-white">
+              How Airdrop Listings Are Evaluated
+            </h2>
+            <p>
+              We review every airdrop listing against official project websites, documentation, and
+              announcements, calling out costs, geographic restrictions, and risks. Crucially,
+              &ldquo;listing verified&rdquo; confirms the official links and stated rules—it never
+              implies a guaranteed token or payout. Review our{' '}
+              <AppLink
                 href="/listing-criteria"
                 onNavigate={onNavigate}
                 className="text-[#d3f372] underline"
               >
                 Listing Criteria
-              </AppLink>
-              .
+              </AppLink>{' '}
+              for full details.
             </p>
           </section>
 

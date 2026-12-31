@@ -55,3 +55,15 @@ export function formatUtcTime(input?: string): string {
   const ss = String(parsed.getUTCSeconds()).padStart(2, '0');
   return `${hh}:${mm}:${ss} UTC`;
 }
+
+/**
+ * Returns true only if the article's publication timestamp is at or before
+ * the current moment, preventing future-dated/scheduled articles from leaking publicly.
+ */
+export function isPublishedNow(dateStr?: string): boolean {
+  if (!dateStr) return false;
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return false;
+  return parsed.getTime() <= Date.now();
+}
+

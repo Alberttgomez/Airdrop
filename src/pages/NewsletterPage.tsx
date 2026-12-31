@@ -141,21 +141,21 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
       {/* Formats Overview */}
       <section className="grid gap-6 md:grid-cols-2">
         <div className="t-card rounded-2xl p-6">
-          <span className="t-eyebrow-lime">FORMAT 1 · MARKET BRIEFINGS</span>
+          <span className="t-eyebrow-lime">FORMAT 1 · BRIEFINGS</span>
           <h2 className="mt-2 font-display text-xl font-medium text-white">Dropty Briefings</h2>
           <p className="mt-2 text-xs leading-relaxed text-[#cecece]">
-            Concise briefings written by Albert Gomez (targeted at 14:00 UTC on active news days)
-            covering BTC, ETH, and SOL market moves, verified crypto headlines, and airdrop
-            deadlines.
+            Concise notes written by Albert Gomez when major verified news or deadlines warrant an
+            update (sent in UTC; not guaranteed on a fixed daily schedule) covering BTC, ETH, and
+            SOL moves, headlines, and safety alerts.
           </p>
         </div>
         <div className="t-card rounded-2xl p-6">
-          <span className="t-eyebrow">FORMAT 2 · SUNDAY DIGEST</span>
+          <span className="t-eyebrow">FORMAT 2 · WEEKLY DIGEST</span>
           <h2 className="mt-2 font-display text-xl font-medium text-white">Dropty Weekly</h2>
           <p className="mt-2 text-xs leading-relaxed text-[#cecece]">
-            A deeper weekly synthesis sent Sundays at 16:00 UTC featuring: Weekly Market Recap,
-            Major Regulatory &amp; Protocol Developments, Verified Airdrop Opportunities, and
-            Security Highlights.
+            A periodic synthesis covering market context, regulatory and protocol developments,
+            airdrop research updates, and security highlights—published cleanly to the public
+            archive below.
           </p>
         </div>
       </section>

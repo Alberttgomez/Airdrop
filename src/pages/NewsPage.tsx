@@ -14,10 +14,12 @@ import { APP_CONFIG } from '../config/env';
 import { NEWS_CATEGORIES } from '../data/newsData';
 import type { AdSenseSettings, NewsArticle } from '../types';
 import { usePageMeta } from '../utils/seo';
-import { formatUtcDateTime } from '../utils/date';
+import { formatUtcDateTime, isPublishedNow } from '../utils/date';
+import { sortSourcesPrimaryFirst } from '../utils/sources';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 import { NewsletterBox } from '../components/NewsletterBox';
+import { OptimizedImage } from '../components/OptimizedImage';
 
 interface NewsPageProps {
   slug?: string;
@@ -38,23 +40,29 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(12);
 
   const published = useMemo(
     () =>
       articles
-        .filter((a) => a.status === 'published')
+        .filter((a) => a.status === 'published' && isPublishedNow(a.publishedAt))
         .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
     [articles]
   );
 
-  // Only show categories that have at least 1 published article
-  const activeCategories = useMemo(() => {
+  // Only show categories that have at least 1 published article, with live counts
+  const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
     for (const a of published) {
       counts.set(a.category, (counts.get(a.category) || 0) + 1);
     }
-    return NEWS_CATEGORIES.filter((cat) => (counts.get(cat) || 0) > 0);
+    return counts;
   }, [published]);
+
+  const activeCategories = useMemo(
+    () => NEWS_CATEGORIES.filter((cat) => (categoryCounts.get(cat) || 0) > 0),
+    [categoryCounts]
+  );
 
   const article = useMemo(
     () => (slug ? published.find((a) => a.slug === slug) : undefined),
@@ -182,14 +190,12 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
 
         <article className="t-card overflow-hidden rounded-2xl break-words">
           {/* Hero Image + Credit */}
-          <figure className="border-b border-white/10 bg-[#0b0c0b]">
-            <div className="aspect-[16/9] w-full overflow-hidden">
-              <img
-                src={article.featuredImageUrl}
-                alt={article.featuredImageAlt}
-                className="h-full w-full object-cover"
-              />
-            </div>
+          <figure className="border-b border-white/10 bg-[#10130f]">
+            <OptimizedImage
+              src={article.featuredImageUrl}
+              alt={article.featuredImageAlt}
+              priority
+            />
             <figcaption className="flex flex-wrap items-center justify-between gap-2 px-6 py-2.5 text-[11px] text-[#9a9a9a]">
               <span>{article.featuredImageAlt}</span>
               <span>Credit: {article.imageCredit || 'Dropty / Albert Gomez'}</span>
@@ -305,15 +311,20 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
               </div>
             </div>
 
-            {/* Sources & References */}
+            {/* Sources & Further Reading */}
             {article.sources.length > 0 && (
               <section className="border-t border-white/10 pt-6">
                 <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
-                  Primary Sources &amp; References
+                  Sources &amp; Further Reading
                 </h2>
                 <ul className="mt-3 space-y-2">
-                  {article.sources.map((src) => (
-                    <li key={src.url} className="text-xs">
+                  {sortSourcesPrimaryFirst(article.sources).map((src) => (
+                    <li key={src.url} className="flex flex-wrap items-center gap-2 text-xs">
+                      {src.isPrimary && (
+                        <span className="rounded border border-[#d3f372]/35 bg-[#d3f372]/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#d3f372]">
+                          Primary
+                        </span>
+                      )}
                       <a
                         href={src.url}
                         target="_blank"
@@ -376,14 +387,11 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             <div className="grid gap-4 md:grid-cols-3">
               {related.map((rel) => (
                 <article key={rel.id} className="t-card overflow-hidden rounded-2xl">
-                  <AppLink href={`/news/${rel.slug}`} onNavigate={onNavigate} className="block">
-                    <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
-                      <img
-                        src={rel.featuredImageUrl}
-                        alt={rel.featuredImageAlt}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
+                  <AppLink href={`/news/${rel.slug}`} onNavigate={onNavigate} className="block border-b border-white/10">
+                    <OptimizedImage
+                      src={rel.featuredImageUrl}
+                      alt={rel.featuredImageAlt}
+                    />
                   </AppLink>
                   <div className="p-4">
                     <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
@@ -421,6 +429,9 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
     return true;
   });
 
+  const paginated = filtered.slice(0, visibleCount);
+  const hasMore = filtered.length > visibleCount;
+
   return (
     <main className="mx-auto max-w-[1280px] space-y-10 px-5 py-12 sm:px-8 lg:px-12 animate-fade-slide">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -433,8 +444,10 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             Latest Crypto <span className="text-[#d3f372]">News.</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#cecece]">
-            Source-verified reporting across Bitcoin, DeFi, Layer 2 ecosystems, regulation, security
-            incidents, and institutional flows.
+            Source-attributed reporting across Bitcoin, Ethereum, DeFi, Security, Blockchain
+            Technology, and Funding and Investments. Showing{' '}
+            <strong className="text-white">{paginated.length}</strong> of{' '}
+            <strong className="text-white">{filtered.length}</strong> published articles.
           </p>
         </div>
 
@@ -443,89 +456,113 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(12);
+            }}
             placeholder="Search news..."
             className="w-full rounded-full border border-white/15 bg-[#141414] py-2 pl-10 pr-4 text-xs text-white focus:border-[#d3f372] focus:outline-none"
           />
         </div>
       </header>
 
-      {/* Dynamic Category Filter Pills (only categories with >= 1 article) */}
+      {/* Dynamic Category Filter Pills with Per-Category Counts */}
       <div className="flex flex-wrap gap-2">
-        {['All', ...activeCategories].map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setSelectedCategory(cat)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-              selectedCategory === cat
-                ? 'bg-[#d3f372] text-[#09090a]'
-                : 'border border-white/15 bg-[#0f100f] text-[#cecece] hover:border-white/40'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+        {['All', ...activeCategories].map((cat) => {
+          const count = cat === 'All' ? published.length : categoryCounts.get(cat) || 0;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => {
+                setSelectedCategory(cat);
+                setVisibleCount(12);
+              }}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                selectedCategory === cat
+                  ? 'bg-[#d3f372] text-[#09090a]'
+                  : 'border border-white/15 bg-[#0f100f] text-[#cecece] hover:border-white/40'
+              }`}
+            >
+              {cat} <span className="ml-1 font-mono text-[10px] opacity-75">({count})</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Articles Grid */}
       {filtered.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => (
-            <article key={item.id} className="t-card flex flex-col justify-between overflow-hidden rounded-2xl">
-              <div>
-                <AppLink href={`/news/${item.slug}`} onNavigate={onNavigate} className="block">
-                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
-                    <img
+        <>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {paginated.map((item, idx) => (
+              <article key={item.id} className="t-card flex flex-col justify-between overflow-hidden rounded-2xl">
+                <div>
+                  <AppLink
+                    href={`/news/${item.slug}`}
+                    onNavigate={onNavigate}
+                    className="block border-b border-white/10"
+                  >
+                    <OptimizedImage
                       src={item.featuredImageUrl}
                       alt={item.featuredImageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                      priority={idx < 3}
+                      className="transition duration-300 hover:scale-[1.02]"
                     />
+                  </AppLink>
+                  <div className="p-6 pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9a9a9a]">
+                      <span className="text-[#d3f372]">
+                        {item.category}
+                        {item.subcategory ? ` · ${item.subcategory}` : ''}
+                      </span>
+                      <span>{formatUtcDateTime(item.publishedAt)}</span>
+                    </div>
+                    <h2 className="mt-3 font-display text-xl font-medium leading-snug text-white">
+                      <AppLink
+                        href={`/news/${item.slug}`}
+                        onNavigate={onNavigate}
+                        className="hover:text-[#d3f372]"
+                      >
+                        {item.headline}
+                      </AppLink>
+                    </h2>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#cecece]">{item.summary}</p>
                   </div>
-                </AppLink>
-                <div className="p-6 pb-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9a9a9a]">
-                    <span className="text-[#d3f372]">
-                      {item.category}
-                      {item.subcategory ? ` · ${item.subcategory}` : ''}
-                    </span>
-                    <span>{formatUtcDateTime(item.publishedAt)}</span>
-                  </div>
-                  <h2 className="mt-3 font-display text-xl font-medium leading-snug text-white">
-                    <AppLink
-                      href={`/news/${item.slug}`}
-                      onNavigate={onNavigate}
-                      className="hover:text-[#d3f372]"
-                    >
-                      {item.headline}
-                    </AppLink>
-                  </h2>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#cecece]">{item.summary}</p>
                 </div>
-              </div>
 
-              <div className="flex items-center justify-between border-t border-white/10 px-6 py-4 text-xs">
-                <AppLink
-                  href="/author/albert-gomez"
-                  onNavigate={onNavigate}
-                  className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372]"
-                >
-                  By {item.author}
-                </AppLink>
-                <AppLink
-                  href={`/news/${item.slug}`}
-                  onNavigate={onNavigate}
-                  className="inline-flex items-center gap-1 font-semibold text-[#d3f372] hover:underline"
-                >
-                  <span>Read</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </AppLink>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="flex items-center justify-between border-t border-white/10 px-6 py-4 text-xs">
+                  <AppLink
+                    href="/author/albert-gomez"
+                    onNavigate={onNavigate}
+                    className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372]"
+                  >
+                    By {item.author}
+                  </AppLink>
+                  <AppLink
+                    href={`/news/${item.slug}`}
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-1 font-semibold text-[#d3f372] hover:underline"
+                  >
+                    <span>Read</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </AppLink>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {hasMore && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 12)}
+                className="rounded-full border border-[#d3f372]/50 bg-[#d3f372]/10 px-6 py-2.5 text-xs font-semibold text-[#d3f372] transition hover:bg-[#d3f372] hover:text-[#09090a]"
+              >
+                Load More Articles ({filtered.length - paginated.length} remaining)
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="t-card rounded-2xl p-10 text-center text-sm text-[#9a9a9a]">
           No published articles match your filter.

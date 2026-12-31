@@ -1020,9 +1020,9 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
 export const SAMPLE_UPDATES: PlatformUpdate[] = [
   {
     id: 'upd-orbinum-deadline',
-    title: 'URGENT: Orbinum Genesis Pool Closes Dec 31, 2026 (23:59 UTC)',
+    title: 'Orbinum Genesis Pool Closes 31 Dec 2026, 23:59 UTC',
     summary:
-      'Complete Google, wallet, Discord, Telegram, and X verification plus quests before the Genesis cutoff; monthly pools begin Jan 1, 2027.',
+      'Complete Google, wallet, Discord, Telegram, and X verification plus quests before the Genesis cutoff; monthly pools begin 1 Jan 2027.',
     projectSlug: 'orbinum',
     projectName: 'Orbinum (ORB)',
     tag: 'Snapshot Alert',
@@ -1030,9 +1030,9 @@ export const SAMPLE_UPDATES: PlatformUpdate[] = [
   },
   {
     id: 'upd-cancore-deadline',
-    title: 'URGENT: Cancore 2x Canton Week Ends Dec 31, 2026 (23:59 UTC)',
+    title: 'Cancore 2x Canton Week Ends 31 Dec 2026, 23:59 UTC',
     summary:
-      'Genesis Season 1 (50M CNRX / 5% supply) continues with weekly Friday point drops; no claim is live yet.',
+      'Genesis Season 1 (50M CNRX / 5% supply) continues into January with a Genesis Drop on 1 Jan 2027 and weekly Friday point drops; no claim is live yet.',
     projectSlug: 'cancore',
     projectName: 'Cancore (CNRX)',
     tag: 'Snapshot Alert',

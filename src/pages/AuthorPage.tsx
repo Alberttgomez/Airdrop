@@ -2,8 +2,9 @@ import { ArrowRight, Calendar, Mail, ShieldCheck } from 'lucide-react';
 import { useMemo } from 'react';
 import type { NewsArticle } from '../types';
 import { usePageMeta } from '../utils/seo';
-import { formatUtcDateTime } from '../utils/date';
+import { formatUtcDateTime, isPublishedNow } from '../utils/date';
 import { APP_CONFIG } from '../config/env';
+import { OptimizedImage } from '../components/OptimizedImage';
 
 interface AuthorPageProps {
   articles: NewsArticle[];
@@ -14,10 +15,25 @@ export function AuthorPage({ articles, onNavigate }: AuthorPageProps) {
   const authorArticles = useMemo(
     () =>
       articles
-        .filter((a) => a.status === 'published' && a.author === 'Albert Gomez')
+        .filter(
+          (a) =>
+            a.status === 'published' &&
+            a.author === 'Albert Gomez' &&
+            isPublishedNow(a.publishedAt)
+        )
         .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
     [articles]
   );
+
+  const groupedByCategory = useMemo(() => {
+    const map = new Map<string, NewsArticle[]>();
+    for (const art of authorArticles) {
+      const existing = map.get(art.category) || [];
+      existing.push(art);
+      map.set(art.category, existing);
+    }
+    return Array.from(map.entries());
+  }, [authorArticles]);
 
   const structuredData = useMemo(
     () => ({
@@ -112,9 +128,9 @@ export function AuthorPage({ articles, onNavigate }: AuthorPageProps) {
         </div>
       </section>
 
-      {/* Published Articles Archive */}
-      <section className="mt-10">
-        <div className="mb-5 flex items-center justify-between">
+      {/* Published Articles Archive Grouped by Category */}
+      <section className="mt-10 space-y-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-xl font-medium text-white">
             Published Articles ({authorArticles.length})
           </h2>
@@ -127,49 +143,56 @@ export function AuthorPage({ articles, onNavigate }: AuthorPageProps) {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {authorArticles.map((article) => (
-            <article
-              key={article.id}
-              onClick={() => onNavigate(`/news/${article.slug}`)}
-              className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#141414] transition hover:border-[#d3f372]/40"
-            >
-              <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
-                <img
-                  src={article.featuredImageUrl}
-                  alt={article.featuredImageAlt}
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="p-5">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#d3f372]">
-                  <span>{article.category}</span>
-                  {article.subcategory && (
-                    <>
-                      <span className="text-[#52525b]">·</span>
-                      <span className="text-[#9a9a9a]">{article.subcategory}</span>
-                    </>
-                  )}
-                </div>
-                <h3 className="mt-2 font-display text-lg font-medium leading-snug text-white group-hover:text-[#d3f372]">
-                  {article.headline}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#9a9a9a]">
-                  {article.summary}
-                </p>
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-[#9a9a9a]">
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3 w-3" />
-                    {formatUtcDateTime(article.publishedAt)}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-medium text-[#d3f372]">
-                    Read <ArrowRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        {groupedByCategory.map(([cat, list]) => (
+          <div key={cat}>
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+              {cat} ({list.length})
+            </h3>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {list.map((article) => (
+                <article
+                  key={article.id}
+                  onClick={() => onNavigate(`/news/${article.slug}`)}
+                  className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#141414] transition hover:border-[#d3f372]/40"
+                >
+                  <div className="border-b border-white/10">
+                    <OptimizedImage
+                      src={article.featuredImageUrl}
+                      alt={article.featuredImageAlt}
+                      className="transition duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#d3f372]">
+                      <span>{article.category}</span>
+                      {article.subcategory && (
+                        <>
+                          <span className="text-[#52525b]">·</span>
+                          <span className="text-[#9a9a9a]">{article.subcategory}</span>
+                        </>
+                      )}
+                    </div>
+                    <h4 className="mt-2 font-display text-lg font-medium leading-snug text-white group-hover:text-[#d3f372]">
+                      {article.headline}
+                    </h4>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#9a9a9a]">
+                      {article.summary}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-[#9a9a9a]">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {formatUtcDateTime(article.publishedAt)}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-medium text-[#d3f372]">
+                        Read <ArrowRight className="h-3 w-3" />
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
     </main>
   );

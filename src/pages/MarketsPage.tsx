@@ -15,6 +15,7 @@ import { AppLink } from '../components/AppLink';
 
 function CoinIcon({ src, name, symbol, size = 'md' }: { src: string; name: string; symbol: string; size?: 'sm' | 'md' | 'lg' }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const dim = size === 'lg' ? 'h-12 w-12 text-sm' : size === 'sm' ? 'h-6 w-6 text-[10px]' : 'h-9 w-9 text-xs';
   if (!src || failed) {
     return (
@@ -27,13 +28,21 @@ function CoinIcon({ src, name, symbol, size = 'md' }: { src: string; name: strin
     );
   }
   return (
-    <img
-      src={src}
-      alt={`${name} icon`}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className={`shrink-0 rounded-full bg-[#1a1c1a] object-cover ${dim}`}
-    />
+    <span className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#191d17] ${dim}`}>
+      {!loaded && (
+        <span aria-hidden="true" className="font-mono font-semibold text-[#9a9a9a]">
+          {symbol.slice(0, 2)}
+        </span>
+      )}
+      <img
+        src={src}
+        alt={`${name} icon`}
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </span>
   );
 }
 
@@ -297,47 +306,44 @@ export function MarketsPage({
         </div>
       </header>
 
-      {/* Global Market Summary Strip */}
-      {marketData && (
-        <section
-          aria-label="Global crypto market summary"
-          className="grid gap-4 rounded-2xl border border-white/12 bg-[#0f100f] p-5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          <div>
-            <div className="t-eyebrow">TOTAL MARKET CAP</div>
-            <div className="mt-1 font-display text-xl font-medium text-white">
-              {marketData.globalMarketCapUsd
-                ? formatCompactUsd(marketData.globalMarketCapUsd)
-                : 'Unavailable'}
+      {/* Global Market Summary Strip (shown ONLY when real CoinGecko /global data is available) */}
+      {marketData &&
+        marketData.globalMarketCapUsd &&
+        marketData.btcDominancePct !== undefined &&
+        marketData.totalVolume24hUsd && (
+          <section
+            aria-label="Global crypto market summary"
+            className="grid gap-4 rounded-2xl border border-white/12 bg-[#0f100f] p-5 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <div>
+              <div className="t-eyebrow">TOTAL MARKET CAP</div>
+              <div className="mt-1 font-display text-xl font-medium text-white">
+                {formatCompactUsd(marketData.globalMarketCapUsd)}
+              </div>
             </div>
-          </div>
-          <div>
-            <div className="t-eyebrow">BTC DOMINANCE</div>
-            <div className="mt-1 font-display text-xl font-medium text-[#d3f372]">
-              {marketData.btcDominancePct !== undefined
-                ? `${marketData.btcDominancePct.toFixed(1)}%`
-                : 'Unavailable'}
+            <div>
+              <div className="t-eyebrow">BTC DOMINANCE</div>
+              <div className="mt-1 font-display text-xl font-medium text-[#d3f372]">
+                {marketData.btcDominancePct.toFixed(1)}%
+              </div>
             </div>
-          </div>
-          <div>
-            <div className="t-eyebrow">24H TOTAL VOLUME</div>
-            <div className="mt-1 font-display text-xl font-medium text-white">
-              {marketData.totalVolume24hUsd
-                ? formatCompactUsd(marketData.totalVolume24hUsd)
-                : 'Unavailable'}
+            <div>
+              <div className="t-eyebrow">24H TOTAL VOLUME</div>
+              <div className="mt-1 font-display text-xl font-medium text-white">
+                {formatCompactUsd(marketData.totalVolume24hUsd)}
+              </div>
             </div>
-          </div>
-          <div>
-            <div className="t-eyebrow">SOURCE &amp; CACHE</div>
-            <div className="mt-1 font-mono text-xs text-[#cecece]">
-              CoinGecko · Cached for {marketData.cacheTtlSeconds ?? 90}s
+            <div>
+              <div className="t-eyebrow">SOURCE &amp; CACHE</div>
+              <div className="mt-1 font-mono text-xs text-[#cecece]">
+                CoinGecko · Cached for {marketData.cacheTtlSeconds ?? 90}s
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-[#9a9a9a]">
+                Updated {formatUtcTime(marketData.lastUpdated)}
+              </div>
             </div>
-            <div className="mt-0.5 font-mono text-[11px] text-[#9a9a9a]">
-              Updated {formatUtcTime(marketData.lastUpdated)}
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
       {error && !marketData && (
         <div className="t-card-danger rounded-2xl p-6 text-sm text-rose-300">{error}</div>

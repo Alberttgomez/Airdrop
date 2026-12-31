@@ -1,4 +1,5 @@
 import { APP_CONFIG } from '../config/env';
+import { AppLink } from './AppLink';
 import { StarburstMark } from './Navbar';
 
 interface FooterProps {
@@ -9,7 +10,6 @@ interface FooterProps {
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
-  const currentYear = CURRENT_YEAR;
   const { x, discord, telegram } = APP_CONFIG.socialLinks;
   const hasSocials = Boolean(x || discord || telegram);
 
@@ -18,16 +18,16 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-10 border-b border-white/10 pb-12 lg:flex-row lg:items-start">
           <div className="max-w-sm">
-            <button
-              type="button"
-              onClick={() => onNavigate('/')}
-              className="flex items-center gap-2.5"
+            <AppLink
+              href="/"
+              onNavigate={onNavigate}
+              className="inline-flex items-center gap-2.5"
             >
               <StarburstMark className="h-5 w-5 text-white" />
               <span className="font-display text-lg font-bold text-white">
                 {APP_CONFIG.appName}
               </span>
-            </button>
+            </AppLink>
             <p className="mt-3 text-xs leading-relaxed text-[#9a9a9a]">
               Independent cryptocurrency airdrop discovery, verification, and Web3 security
               research platform. All content is informational only and does not guarantee rewards
@@ -72,32 +72,48 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <div>
-              <div className="t-eyebrow">PLATFORM</div>
+              <div className="t-eyebrow">GUIDES</div>
               <ul className="mt-3 space-y-2 text-xs text-[#cecece]">
                 <li>
-                  <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#d3f372]">
-                    Discover Airdrops
-                  </button>
+                  <AppLink href="/guides" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    All Guides
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/how-airdrops-work')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/how-airdrops-work"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     How Airdrops Work
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/safety-guide')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/safety-guide"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Airdrop Safety Guide
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/about')} className="hover:text-[#d3f372]">
-                    About Us
-                  </button>
+                  <AppLink
+                    href="/guides/spot-fake-airdrops-and-drainers"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
+                    Spot Fake Airdrops
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/contact')} className="hover:text-[#d3f372]">
-                    Contact Us
-                  </button>
+                  <AppLink
+                    href="/guides/wallet-safety-checklist"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
+                    Wallet Safety Checklist
+                  </AppLink>
                 </li>
               </ul>
             </div>
@@ -106,29 +122,59 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               <div className="t-eyebrow">TRANSPARENCY</div>
               <ul className="mt-3 space-y-2 text-xs text-[#cecece]">
                 <li>
-                  <button type="button" onClick={() => onNavigate('/editorial-policy')} className="hover:text-[#d3f372]">
+                  <AppLink href="/about" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    About Us
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink href="/contact" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    Contact Us
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink
+                    href="/editorial-policy"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Editorial Policy
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/listing-criteria')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/listing-criteria"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Listing Criteria
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/sponsored-content')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/sponsored-content"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Sponsored Content Policy
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/corrections-policy')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/corrections-policy"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Corrections Policy
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/affiliate-disclosure')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/affiliate-disclosure"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Affiliate Disclosure
-                  </button>
+                  </AppLink>
                 </li>
               </ul>
             </div>
@@ -137,24 +183,28 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               <div className="t-eyebrow">LEGAL</div>
               <ul className="mt-3 space-y-2 text-xs text-[#cecece]">
                 <li>
-                  <button type="button" onClick={() => onNavigate('/privacy')} className="hover:text-[#d3f372]">
+                  <AppLink href="/privacy" onNavigate={onNavigate} className="hover:text-[#d3f372]">
                     Privacy Policy
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/cookies')} className="hover:text-[#d3f372]">
+                  <AppLink href="/cookies" onNavigate={onNavigate} className="hover:text-[#d3f372]">
                     Cookie Policy
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/terms')} className="hover:text-[#d3f372]">
+                  <AppLink href="/terms" onNavigate={onNavigate} className="hover:text-[#d3f372]">
                     Terms of Service
-                  </button>
+                  </AppLink>
                 </li>
                 <li>
-                  <button type="button" onClick={() => onNavigate('/disclaimer')} className="hover:text-[#d3f372]">
+                  <AppLink
+                    href="/disclaimer"
+                    onNavigate={onNavigate}
+                    className="hover:text-[#d3f372]"
+                  >
                     Risk Disclaimer
-                  </button>
+                  </AppLink>
                 </li>
               </ul>
             </div>
@@ -180,18 +230,10 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-[#9a9a9a] sm:flex-row">
           <span>
-            © {currentYear} {APP_CONFIG.appName} — Independent Airdrop Discovery
+            © {CURRENT_YEAR} {APP_CONFIG.appName}
           </span>
           <span className="font-mono text-[11px] text-[#9a9a9a]">
-            INFORMATIONAL ONLY • NOT FINANCIAL ADVICE • DYOR{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('/admin')}
-              className="ml-2 text-[10px] text-[#525252] transition hover:text-[#9a9a9a]"
-              aria-label="Administrator Sign In"
-            >
-              ·
-            </button>
+            INFORMATIONAL ONLY • NOT FINANCIAL ADVICE • DYOR
           </span>
         </div>
       </div>

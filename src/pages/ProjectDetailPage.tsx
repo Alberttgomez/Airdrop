@@ -1,17 +1,22 @@
+import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
   Bookmark,
   Calendar,
+  Check,
   CheckCircle2,
   ExternalLink,
   Globe,
+  Share2,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
+import { APP_CONFIG } from '../config/env';
 import type { AdSenseSettings, AirdropProject } from '../types';
 import { usePageMeta } from '../utils/seo';
 import { AdSlot } from '../components/AdSlot';
+import { AppLink } from '../components/AppLink';
 import { StatusBadge } from '../components/StatusBadge';
 
 interface ProjectDetailPageProps {
@@ -31,22 +36,42 @@ export function ProjectDetailPage({
   onBack,
   onNavigate,
 }: ProjectDetailPageProps) {
+  const [copied, setCopied] = useState(false);
+  const baseUrl = APP_CONFIG.siteUrl.replace(/\/$/, '');
+
   usePageMeta({
     title: project ? `${project.name} Airdrop Guide & Status` : 'Project Not Found',
     description: project
-      ? `${project.shortDescription} Status: ${project.status}. Learn participation steps, requirements, and risk warnings.`
+      ? `${project.shortDescription} Status: ${project.status}. Participation steps, requirements, official sources, and risk warnings.`
       : 'Requested airdrop project could not be found.',
-    canonicalPath: project ? `/airdrop/${project.slug}` : '/not-found',
+    canonicalPath: project ? `/airdrop/${project.slug}` : '/404',
     ogType: 'article',
+    noIndex: !project,
     structuredData: project
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: `${project.name} — ${project.category}`,
-          dateModified: project.lastUpdated,
-          datePublished: project.publishedAt,
-          description: project.shortDescription,
-        }
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: `${project.name} — ${project.category}`,
+            dateModified: project.lastVerified,
+            datePublished: project.publishedAt,
+            description: project.shortDescription,
+            publisher: { '@type': 'Organization', name: APP_CONFIG.appName, url: baseUrl },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: project.name,
+                item: `${baseUrl}/airdrop/${project.slug}`,
+              },
+            ],
+          },
+        ]
       : undefined,
   });
 
@@ -70,20 +95,74 @@ export function ProjectDetailPage({
     );
   }
 
+  const isEnded = project.status === 'ENDED';
+  const externalRel = project.sponsored
+    ? 'nofollow sponsored noopener noreferrer'
+    : 'noopener noreferrer';
+
+  // Build structured deduplicated Sources list from existing official data
+  const sourceEntries: { label: string; url: string }[] = [];
+  const seenUrls = new Set<string>();
+  const addSource = (label: string, url?: string) => {
+    if (!url || seenUrls.has(url)) return;
+    seenUrls.add(url);
+    sourceEntries.push({ label, url });
+  };
+
+  addSource('Official Website', project.officialLinks.website);
+  addSource('Official Campaign / Portal', project.officialLinks.participationUrl);
+  addSource('Official Documentation', project.officialLinks.docs);
+  addSource('Official Blog / Announcement', project.officialLinks.blog);
+  addSource('Official X Account', project.officialLinks.twitter);
+  addSource('Official Discord', project.officialLinks.discord);
+  addSource('Official Telegram', project.officialLinks.telegram);
+  addSource('Official Explorer', project.officialLinks.explorer);
+  project.officialSources?.forEach((url, idx) => {
+    addSource(`Official Reference ${idx + 1}`, url);
+  });
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${baseUrl}/airdrop/${project.slug}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
   return (
     <main className="mx-auto max-w-[1280px] space-y-10 px-5 py-10 sm:px-8 lg:px-12 animate-fade-slide">
-      {/* Back Button */}
+      {/* Top Action Row */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={onBack}
+        <AppLink
+          href="/"
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-[#cecece] transition hover:border-white/50 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to All Airdrops</span>
-        </button>
+        </AppLink>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-[#cecece] transition hover:border-[#d3f372] hover:text-white"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[#d3f372]" />
+                <span>Link Copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5" />
+                <span>Share</span>
+              </>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() => onToggleFavorite(project.id)}
@@ -99,8 +178,20 @@ export function ProjectDetailPage({
         </div>
       </div>
 
+      {/* Closed Campaign Safety Banner for ENDED Status */}
+      {isEnded && (
+        <div className="t-card-danger flex items-start gap-3 rounded-2xl p-5">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+          <div className="text-xs leading-relaxed text-[#cecece]">
+            <strong className="text-rose-300">Campaign Ended — Participation Closed:</strong> This
+            round is no longer open to new participants. Do not connect your wallet to any site
+            expecting to farm or qualify for this ended reward, and ignore unsolicited claim links.
+          </div>
+        </div>
+      )}
+
       {/* Project Header Card */}
-      <section className="t-card-lime rounded-2xl p-6 sm:p-8">
+      <section className={`${isEnded ? 't-card' : 't-card-lime'} rounded-2xl p-6 sm:p-8`}>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div className="flex items-start gap-4">
             <img
@@ -116,11 +207,6 @@ export function ProjectDetailPage({
                     SPONSORED CAMPAIGN
                   </span>
                 )}
-                {project.isSampleData && (
-                  <span className="rounded-full border border-white/15 bg-[#141414] px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#9a9a9a]">
-                    SAMPLE LISTING
-                  </span>
-                )}
               </div>
 
               <h1 className="mt-3 font-display text-3xl font-medium text-white sm:text-4xl">
@@ -133,20 +219,33 @@ export function ProjectDetailPage({
             </div>
           </div>
 
-          <a
-            href={project.officialLinks.participationUrl || project.officialLinks.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#d3f372] px-6 py-3 text-sm font-semibold text-[#09090a] transition hover:bg-[#e1f99a]"
-          >
-            <Globe className="h-4 w-4" />
-            <span>
-              {project.officialLinks.participationUrl
-                ? 'Official Participation Link'
-                : 'Official Website'}
-            </span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          {isEnded ? (
+            <a
+              href={project.officialLinks.website}
+              target="_blank"
+              rel={externalRel}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-[#141414] px-5 py-3 text-xs font-medium text-[#cecece] transition hover:border-white/45 hover:text-white"
+            >
+              <Globe className="h-4 w-4 text-[#9a9a9a]" />
+              <span>Official source (campaign ended)</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <a
+              href={project.officialLinks.participationUrl || project.officialLinks.website}
+              target="_blank"
+              rel={externalRel}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#d3f372] px-6 py-3 text-sm font-semibold text-[#09090a] transition hover:bg-[#e1f99a]"
+            >
+              <Globe className="h-4 w-4" />
+              <span>
+                {project.officialLinks.participationUrl
+                  ? 'Official Participation Link'
+                  : 'Official Website'}
+              </span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
 
         {/* Key Metadata Grid */}
@@ -216,13 +315,15 @@ export function ProjectDetailPage({
         </div>
       )}
 
-      {/* Main Content Grid: How to Participate + Important Information */}
+      {/* Main Content Grid */}
       <div className="grid gap-8 lg:grid-cols-12">
         {/* How to Participate */}
         <section className="t-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
-          <span className="t-eyebrow-lime">STEP-BY-STEP GUIDE</span>
+          <span className="t-eyebrow-lime">
+            {isEnded ? 'ARCHIVED / POST-SNAPSHOT STEPS' : 'STEP-BY-STEP GUIDE'}
+          </span>
           <h2 className="mt-2 font-display text-2xl font-medium text-white">
-            How to Participate
+            {isEnded ? 'Status & Verification Steps' : 'How to Participate'}
           </h2>
 
           <div className="mt-6 space-y-5">
@@ -245,7 +346,7 @@ export function ProjectDetailPage({
           </div>
         </section>
 
-        {/* Important Information + Official Links */}
+        {/* Important Information + Structured Sources */}
         <aside className="space-y-6 lg:col-span-5">
           <section className="t-card rounded-2xl p-6">
             <span className="t-eyebrow">CONDITIONS &amp; RISKS</span>
@@ -303,99 +404,66 @@ export function ProjectDetailPage({
             </div>
           </section>
 
-          {/* Official Links */}
+          {/* Structured Sources Section */}
           <section className="t-card rounded-2xl p-6">
             <div className="flex items-center justify-between">
-              <span className="t-eyebrow-lime">VERIFIED RESOURCES</span>
+              <span className="t-eyebrow-lime">SOURCES</span>
               <ShieldCheck className="h-4 w-4 text-[#d3f372]" />
             </div>
             <h2 className="mt-2 font-display text-lg font-medium text-white">
-              Official Links &amp; Socials
+              Official Sources &amp; Verification
             </h2>
-            <p className="mt-1 text-[11px] text-[#9a9a9a]">
-              Always double-check URLs. Never trust unsolicited DMs or lookalike domains.
+            <p className="mt-1 font-mono text-[11px] text-[#9a9a9a]">
+              Last verified: {project.lastVerified}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              <a
-                href={project.officialLinks.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#141414] px-3.5 py-1.5 text-xs text-white hover:border-[#d3f372]"
-              >
-                Website <ExternalLink className="h-3 w-3" />
-              </a>
-              {project.officialLinks.twitter && (
-                <a
-                  href={project.officialLinks.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#141414] px-3.5 py-1.5 text-xs text-white hover:border-[#d3f372]"
+            <ul className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10 bg-[#141414]">
+              {sourceEntries.map((src) => (
+                <li
+                  key={src.url}
+                  className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
                 >
-                  X (Twitter) <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
-              {project.officialLinks.discord && (
-                <a
-                  href={project.officialLinks.discord}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#141414] px-3.5 py-1.5 text-xs text-white hover:border-[#d3f372]"
-                >
-                  Discord <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
-              {project.officialLinks.docs && (
-                <a
-                  href={project.officialLinks.docs}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#141414] px-3.5 py-1.5 text-xs text-white hover:border-[#d3f372]"
-                >
-                  Docs <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
-            </div>
-
-            {project.officialSources && project.officialSources.length > 0 && (
-              <div className="mt-5 border-t border-white/10 pt-4">
-                <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#9a9a9a]">
-                  Primary Verification Sources
-                </h3>
-                <ul className="mt-2 space-y-1.5">
-                  {project.officialSources.map((src) => (
-                    <li key={src} className="truncate text-[11px]">
-                      <a
-                        href={src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#93c4ce] hover:underline"
-                      >
-                        {src}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+                  <span className="shrink-0 font-medium text-white">{src.label}</span>
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel={externalRel}
+                    className="inline-flex min-w-0 items-center gap-1 truncate font-mono text-[11px] text-[#93c4ce] hover:text-[#d3f372] hover:underline"
+                  >
+                    <span className="truncate">{src.url.replace(/^https?:\/\//, '')}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
 
             <p className="mt-4 rounded-xl border border-white/10 bg-[#141414] p-3 text-[11px] leading-relaxed text-[#9a9a9a]">
               Dropty is an independent informational platform and is not officially affiliated with
-              or endorsed by {project.name}. Always verify links independently.
+              or endorsed by {project.name}. Always verify links independently before connecting a
+              wallet.
             </p>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('/safety-guide')}
-              className="mt-4 text-xs font-medium text-[#d3f372] hover:underline"
-            >
-              Read our Airdrop Safety Guide before participating →
-            </button>
+            <div className="mt-4 flex flex-wrap gap-3 text-xs">
+              <AppLink
+                href="/safety-guide"
+                onNavigate={onNavigate}
+                className="font-medium text-[#d3f372] hover:underline"
+              >
+                Airdrop Safety Guide →
+              </AppLink>
+              <AppLink
+                href="/contact"
+                onNavigate={onNavigate}
+                className="text-[#9a9a9a] hover:text-white hover:underline"
+              >
+                Report a correction
+              </AppLink>
+            </div>
           </section>
         </aside>
       </div>
 
-      {/* AdSense Slot 4: Near Bottom of Project Page */}
+      {/* AdSense Slot (renders nothing unless configured & consented) */}
       <AdSlot placementId="project-detail-bottom" adSense={adSense} />
     </main>
   );

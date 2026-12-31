@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { APP_CONFIG } from './config/env';
+import { getGuideByPath } from './data/guidesData';
 import { usePlatformStore } from './store/platformStore';
 import {
   type CookiePreferences,
@@ -14,6 +15,7 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { InfoPage } from './pages/InfoPages';
 import { LegalPage } from './pages/LegalPages';
 import { TrustPage } from './pages/TrustPages';
+import { GuidesIndexPage, GuideDetailPage } from './pages/GuidesPage';
 import { SafetyGuidePage } from './pages/SafetyGuidePage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -63,22 +65,6 @@ export function App() {
     script.async = true;
     document.head.appendChild(script);
   }, []);
-
-  // Load Google AdSense script once when configured, consented, and on a public content route
-  useEffect(() => {
-    const clientId = adSense.clientId.trim();
-    const isPrivateOrError = currentPath === '/admin' || currentPath === '/404';
-    if (!clientId || !consent?.advertising || isPrivateOrError) return;
-    const src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
-      clientId
-    )}`;
-    if (document.querySelector(`script[src="${src}"]`)) return;
-    const script = document.createElement('script');
-    script.src = src;
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    document.head.appendChild(script);
-  }, [adSense.clientId, consent?.advertising, currentPath]);
 
   // Load Google Analytics 4 (gtag.js) strictly when configured AND analytics consent is granted
   useEffect(() => {
@@ -167,6 +153,22 @@ export function App() {
       );
     }
 
+    if (currentPath === '/guides') {
+      return <GuidesIndexPage onNavigate={navigate} />;
+    }
+
+    const matchedGuide = getGuideByPath(currentPath);
+    if (matchedGuide) {
+      return (
+        <GuideDetailPage
+          guide={matchedGuide}
+          projects={projects}
+          adSense={adSense}
+          onNavigate={navigate}
+        />
+      );
+    }
+
     if (currentPath === '/safety-guide') {
       return <SafetyGuidePage adSense={adSense} onNavigate={navigate} />;
     }
@@ -223,16 +225,9 @@ export function App() {
       return <TrustPage page={trustKey} onNavigate={navigate} />;
     }
 
-    if (
-      currentPath === '/about' ||
-      currentPath === '/contact' ||
-      currentPath === '/how-airdrops-work'
-    ) {
-      const pageKey = currentPath.slice(1) as
-        | 'about'
-        | 'contact'
-        | 'how-airdrops-work';
-      return <InfoPage page={pageKey} adSense={adSense} onNavigate={navigate} />;
+    if (currentPath === '/about' || currentPath === '/contact') {
+      const pageKey = currentPath.slice(1) as 'about' | 'contact';
+      return <InfoPage page={pageKey} onNavigate={navigate} />;
     }
 
     return <NotFoundPage onNavigate={navigate} />;

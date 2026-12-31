@@ -1,6 +1,6 @@
 export const APP_CONFIG = {
   appName: import.meta.env.VITE_APP_NAME || 'Dropty',
-  siteUrl: import.meta.env.VITE_SITE_URL || 'https://dropty.xyz',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://www.dropty.xyz',
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'contact@yourdomain.com',
   ga4MeasurementId: import.meta.env.VITE_GA4_MEASUREMENT_ID || '',
   analyticsEndpoint: import.meta.env.VITE_ANALYTICS_ENDPOINT || '',

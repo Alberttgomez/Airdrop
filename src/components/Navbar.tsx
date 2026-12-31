@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Bookmark, Menu, ShieldCheck, X } from 'lucide-react';
+import { AppLink } from './AppLink';
 
 interface NavbarProps {
   currentPath: string;
@@ -32,12 +33,13 @@ export function Navbar({
 
   const navItems = [
     { path: '/', label: 'Discover' },
+    { path: '/guides', label: 'Guides' },
     { path: '/how-airdrops-work', label: 'How Airdrops Work' },
     { path: '/safety-guide', label: 'Safety Guide' },
     { path: '/about', label: 'About' },
   ];
 
-  const go = (path: string) => {
+  const handleNav = (path: string) => {
     setMobileOpen(false);
     onNavigate(path);
   };
@@ -47,7 +49,7 @@ export function Navbar({
       {/* Transparency & Trust Strip */}
       <div className="border-b border-white/10 bg-[#0f100f] px-4 py-1.5 text-center text-[11px] font-medium text-[#cecece]">
         <span className="inline-flex items-center gap-2">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#d3f372]" />
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#d3f372]" />
           <span>
             <strong className="font-mono uppercase tracking-wider text-[#d3f372]">
               Informational Platform:
@@ -58,34 +60,36 @@ export function Navbar({
       </div>
 
       <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
-        {/* Left: Starburst Emblem + lowercase wordmark */}
-        <div className="flex items-center gap-10">
-          <button
-            type="button"
-            onClick={() => go('/')}
-            className="flex items-center gap-2.5 text-left focus:outline-none"
+        {/* Left: Starburst Emblem + wordmark */}
+        <div className="flex items-center gap-8 lg:gap-10">
+          <AppLink
+            href="/"
+            onNavigate={handleNav}
+            className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d3f372] rounded-lg"
           >
             <StarburstMark className="h-6 w-6 text-white" />
             <span className="font-display text-xl font-bold tracking-tight text-white">
               Dropty
             </span>
-          </button>
+          </AppLink>
 
           {/* Center-left Nav Links */}
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
             {navItems.map((item) => {
-              const isActive = currentPath === item.path;
+              const isActive =
+                currentPath === item.path ||
+                (item.path === '/guides' && currentPath.startsWith('/guides/'));
               return (
-                <button
+                <AppLink
                   key={item.path}
-                  type="button"
-                  onClick={() => go(item.path)}
-                  className={`text-[15px] font-medium transition-colors ${
+                  href={item.path}
+                  onNavigate={handleNav}
+                  className={`text-[14px] font-medium transition-colors ${
                     isActive ? 'text-[#d3f372]' : 'text-[#cecece] hover:text-white'
                   }`}
                 >
                   {item.label}
-                </button>
+                </AppLink>
               );
             })}
           </nav>
@@ -104,13 +108,13 @@ export function Navbar({
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => go('/safety-guide')}
+          <AppLink
+            href="/safety-guide"
+            onNavigate={handleNav}
             className="inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#09090a] transition hover:bg-[#e6e6e6]"
           >
             Safety Guide
-          </button>
+          </AppLink>
 
           <button
             type="button"
@@ -126,18 +130,18 @@ export function Navbar({
       {/* Mobile Menu */}
       {mobileOpen && (
         <div className="border-t border-white/10 bg-[#0b0c0b] px-5 py-4 md:hidden">
-          <nav className="flex flex-col gap-3">
+          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
             {navItems.map((item) => (
-              <button
+              <AppLink
                 key={item.path}
-                type="button"
-                onClick={() => go(item.path)}
+                href={item.path}
+                onNavigate={handleNav}
                 className={`text-left text-sm font-medium ${
                   currentPath === item.path ? 'text-[#d3f372]' : 'text-[#cecece]'
                 }`}
               >
                 {item.label}
-              </button>
+              </AppLink>
             ))}
             {onOpenFavorites && (
               <button

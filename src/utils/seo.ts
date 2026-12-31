@@ -7,7 +7,7 @@ interface PageMetaOptions {
   canonicalPath: string;
   ogType?: 'website' | 'article';
   noIndex?: boolean;
-  structuredData?: Record<string, unknown>;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 export function usePageMeta({
@@ -32,7 +32,9 @@ export function usePageMeta({
       el.setAttribute('content', value);
     };
 
-    const canonicalUrl = `${APP_CONFIG.siteUrl.replace(/\/$/, '')}${canonicalPath}`;
+    const baseUrl = APP_CONFIG.siteUrl.replace(/\/$/, '');
+    const canonicalUrl = `${baseUrl}${canonicalPath}`;
+    const ogImageUrl = `${baseUrl}/og-image.svg`;
 
     setMeta('meta[name="description"]', 'name', 'description', description);
     setMeta(
@@ -46,9 +48,11 @@ export function usePageMeta({
     setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', APP_CONFIG.appName);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
 
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -58,7 +62,7 @@ export function usePageMeta({
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
-    const scriptId = 'novadrop-structured-data';
+    const scriptId = 'dropty-structured-data';
     const existingScript = document.getElementById(scriptId);
     if (existingScript) existingScript.remove();
 

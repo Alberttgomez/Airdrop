@@ -5,8 +5,9 @@ let clientCache: { data: MarketOverviewData | null; expiresAt: number } = {
   data: null,
   expiresAt: 0,
 };
+let inFlightClientRequest: Promise<MarketOverviewData> | null = null;
 
-const CLIENT_TTL_MS = 90 * 1000;
+const CLIENT_TTL_MS = 60 * 1000;
 
 interface CoinGeckoRawCoin {
   id?: string;
@@ -30,12 +31,12 @@ async function fetchDirectCoinGecko(): Promise<MarketOverviewData> {
   const globalUrl = 'https://api.coingecko.com/api/v3/global';
 
   const [marketsResult, globalResult] = await Promise.allSettled([
-    fetch(url, { headers: { Accept: 'application/json' } }),
-    fetch(globalUrl, { headers: { Accept: 'application/json' } }),
+    fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) }),
+    fetch(globalUrl, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) }),
   ]);
 
   if (marketsResult.status !== 'fulfilled' || !marketsResult.value.ok) {
-    const status = marketsResult.status === 'fulfilled' ? marketsResult.value.status : 'network';
+    const status = marketsResult.status === 'fulfilled' ? marketsResult.value.status : 'timeout';
     throw new Error(`CoinGecko returned HTTP ${status}`);
   }
   const raw = (await marketsResult.value.json()) as CoinGeckoRawCoin[];
@@ -94,7 +95,7 @@ async function fetchDirectCoinGecko(): Promise<MarketOverviewData> {
     attributionUrl: 'https://www.coingecko.com/',
     lastUpdated: new Date().toISOString(),
     cached: false,
-    cacheTtlSeconds: 90,
+    cacheTtlSeconds: 60,
     globalMarketCapUsd,
     btcDominancePct,
     totalVolume24hUsd,
@@ -102,10 +103,32 @@ async function fetchDirectCoinGecko(): Promise<MarketOverviewData> {
   };
 }
 
+async function fetchSharedMarkets(): Promise<MarketOverviewData> {
+  if (inFlightClientRequest) return inFlightClientRequest;
+
+  inFlightClientRequest = (async () => {
+    try {
+      const apiRes = await fetch('/api/markets', { signal: AbortSignal.timeout(5000) });
+      if (apiRes.ok) {
+        const json = (await apiRes.json()) as MarketOverviewData;
+        if (Array.isArray(json.assets) && json.assets.length > 0) {
+          return json;
+        }
+      }
+      throw new Error('Proxy unavailable');
+    } catch {
+      return fetchDirectCoinGecko();
+    }
+  })().finally(() => {
+    inFlightClientRequest = null;
+  });
+
+  return inFlightClientRequest;
+}
+
 /**
- * Fetches real cryptocurrency market data via Dropty's cached /api/markets proxy,
- * with a cached direct CoinGecko fallback for static deployments.
- * Never fabricates market prices if providers are unavailable.
+ * Fetches real cryptocurrency market data via Dropty's CDN-cached /api/markets endpoint,
+ * with request deduplication, 5s timeout, visibility-aware 60s refresh, and stale fallback.
  */
 export function useMarketData() {
   const [data, setData] = useState<MarketOverviewData | null>(() =>
@@ -125,65 +148,61 @@ export function useMarketData() {
     setLoading(true);
     setError('');
     try {
-      const apiRes = await fetch('/api/markets');
-      if (apiRes.ok) {
-        const json = (await apiRes.json()) as MarketOverviewData;
-        if (Array.isArray(json.assets) && json.assets.length > 0) {
-          clientCache = { data: json, expiresAt: Date.now() + CLIENT_TTL_MS };
-          setData(json);
-          setLoading(false);
-          return;
-        }
-      }
-      throw new Error('Proxy unavailable');
+      const result = await fetchSharedMarkets();
+      clientCache = { data: result, expiresAt: Date.now() + CLIENT_TTL_MS };
+      setData(result);
+      setError('');
     } catch {
-      try {
-        const direct = await fetchDirectCoinGecko();
-        clientCache = { data: direct, expiresAt: Date.now() + CLIENT_TTL_MS };
-        setData(direct);
-        setError('');
-      } catch {
+      if (clientCache.data) {
+        setData({ ...clientCache.data, cached: true });
+      } else {
         setError(
           'Live market data is temporarily unavailable due to provider rate limits. Please refresh shortly.'
         );
-      } finally {
-        setLoading(false);
       }
+    } finally {
+      setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    if (clientCache.data && Date.now() < clientCache.expiresAt) return;
     let cancelled = false;
-    fetch('/api/markets')
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('proxy'))))
-      .then((json: MarketOverviewData) => {
-        if (!Array.isArray(json.assets) || json.assets.length === 0) {
-          throw new Error('empty');
-        }
-        return json;
-      })
-      .catch(() => fetchDirectCoinGecko())
-      .then((result) => {
-        if (cancelled) return;
-        clientCache = { data: result, expiresAt: Date.now() + CLIENT_TTL_MS };
-        setData(result);
-        setError('');
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setError(
-            'Live market data is temporarily unavailable due to provider rate limits. Please refresh shortly.'
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+
+    if (!clientCache.data || Date.now() >= clientCache.expiresAt) {
+      fetchSharedMarkets()
+        .then((result) => {
+          if (cancelled) return;
+          clientCache = { data: result, expiresAt: Date.now() + CLIENT_TTL_MS };
+          setData(result);
+          setError('');
+        })
+        .catch(() => {
+          if (cancelled) return;
+          if (clientCache.data) {
+            setData({ ...clientCache.data, cached: true });
+          } else {
+            setError(
+              'Live market data is temporarily unavailable due to provider rate limits. Please refresh shortly.'
+            );
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
+    }
+
+    // Pause background refresh when tab is hidden; max once per 60s
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void load(true);
+      }
+    }, CLIENT_TTL_MS);
+
     return () => {
       cancelled = true;
+      window.clearInterval(interval);
     };
-  }, []);
+  }, [load]);
 
   return {
     data,

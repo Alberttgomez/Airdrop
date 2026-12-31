@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { APP_CONFIG } from './config/env';
 import { getGuideByPath } from './data/guidesData';
 import { useMarketData } from './hooks/useMarketData';
@@ -12,19 +12,33 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { HomePage } from './pages/HomePage';
-import { NewsPage } from './pages/NewsPage';
-import { AuthorPage } from './pages/AuthorPage';
-import { MarketsPage } from './pages/MarketsPage';
-import { AirdropsPage } from './pages/AirdropsPage';
-import { NewsletterPage } from './pages/NewsletterPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { InfoPage } from './pages/InfoPages';
-import { LegalPage } from './pages/LegalPages';
-import { TrustPage } from './pages/TrustPages';
-import { GuidesIndexPage, GuideDetailPage } from './pages/GuidesPage';
-import { SafetyGuidePage } from './pages/SafetyGuidePage';
-import { AdminPage } from './pages/AdminPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+const NewsPage = lazy(() => import('./pages/NewsPage').then((m) => ({ default: m.NewsPage })));
+const AuthorPage = lazy(() => import('./pages/AuthorPage').then((m) => ({ default: m.AuthorPage })));
+const MarketsPage = lazy(() => import('./pages/MarketsPage').then((m) => ({ default: m.MarketsPage })));
+const AirdropsPage = lazy(() => import('./pages/AirdropsPage').then((m) => ({ default: m.AirdropsPage })));
+const NewsletterPage = lazy(() =>
+  import('./pages/NewsletterPage').then((m) => ({ default: m.NewsletterPage }))
+);
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
+);
+const InfoPage = lazy(() => import('./pages/InfoPages').then((m) => ({ default: m.InfoPage })));
+const LegalPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
+const TrustPage = lazy(() => import('./pages/TrustPages').then((m) => ({ default: m.TrustPage })));
+const GuidesIndexPage = lazy(() =>
+  import('./pages/GuidesPage').then((m) => ({ default: m.GuidesIndexPage }))
+);
+const GuideDetailPage = lazy(() =>
+  import('./pages/GuidesPage').then((m) => ({ default: m.GuideDetailPage }))
+);
+const SafetyGuidePage = lazy(() =>
+  import('./pages/SafetyGuidePage').then((m) => ({ default: m.SafetyGuidePage }))
+);
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const LEGACY_NEWS_REDIRECTS: Record<string, string> = {
   '/news/variational-omni-migrates-to-circle-arc-ahead-of-var-tge':
@@ -352,7 +366,17 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
-      <div className="flex-1">{renderPage()}</div>
+      <div className="flex-1">
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12">
+              <div className="h-64 animate-pulse rounded-2xl bg-[#141713]" />
+            </div>
+          }
+        >
+          {renderPage()}
+        </Suspense>
+      </div>
       <Footer
         onNavigate={navigate}
         onOpenCookieSettings={() => setCookieModalOpen(true)}

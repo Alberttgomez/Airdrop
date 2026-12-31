@@ -37,7 +37,12 @@ function estimateReadingTime(article: NewsArticle): string {
 }
 
 export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    const param = new URLSearchParams(window.location.search).get('category');
+    return param && NEWS_CATEGORIES.includes(param as (typeof NEWS_CATEGORIES)[number])
+      ? param
+      : 'All';
+  });
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
   const [visibleCount, setVisibleCount] = useState(12);
@@ -477,6 +482,8 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
               onClick={() => {
                 setSelectedCategory(cat);
                 setVisibleCount(12);
+                const nextUrl = cat === 'All' ? '/news' : `/news?category=${encodeURIComponent(cat)}`;
+                window.history.replaceState({}, '', nextUrl);
               }}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 selectedCategory === cat

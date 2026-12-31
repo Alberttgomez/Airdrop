@@ -1,3 +1,4 @@
+import { APP_CONFIG } from '../config/env';
 import { AppLink } from '../components/AppLink';
 import { usePageMeta } from '../utils/seo';
 
@@ -60,7 +61,12 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
               Editorial Policy
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">Last verified: 2026-12-30</p>
+            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
+              Last verified: 2026-12-30 · Editor:{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
+            </p>
           </header>
 
           <p>
@@ -129,7 +135,12 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
               Listing Criteria
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">Last verified: 2026-12-30</p>
+            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
+              Last verified: 2026-12-30 · Editor:{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
+            </p>
           </header>
 
           <p>
@@ -208,7 +219,12 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
               Sponsored Content Policy
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">Last verified: 2026-12-30</p>
+            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
+              Last verified: 2026-12-30 · Editor:{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
+            </p>
           </header>
 
           <p>
@@ -262,7 +278,12 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
               Corrections Policy
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">Last verified: 2026-12-30</p>
+            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
+              Last verified: 2026-12-30 · Editor:{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
+            </p>
           </header>
 
           <p>
@@ -276,11 +297,18 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             </h2>
             <p>
               If you find an outdated deadline, inaccurate requirement, broken URL, or suspicious
-              lookalike link, submit a report through our{' '}
+              lookalike link, email{' '}
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="font-mono text-[#d3f372] underline"
+              >
+                {APP_CONFIG.contactEmail}
+              </a>{' '}
+              ({APP_CONFIG.editorName}) or submit a report through our{' '}
               <AppLink href="/contact" onNavigate={onNavigate} className="text-[#d3f372] underline">
                 Contact page
               </AppLink>{' '}
-              using the <strong>Corrections</strong> or <strong>Security Reports</strong> category
+              using the <strong>Corrections</strong> or <strong>Safety Reports</strong> category
               and include the official source URL supporting the update.
             </p>
           </section>
@@ -306,7 +334,12 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
               Affiliate Disclosure
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">Last verified: 2026-12-30</p>
+            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
+              Last verified: 2026-12-30 · Editor:{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
+            </p>
           </header>
 
           <p>

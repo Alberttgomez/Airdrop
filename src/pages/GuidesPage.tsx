@@ -31,6 +31,12 @@ export function GuidesIndexPage({ onNavigate }: GuidesIndexPageProps) {
           wallets, and how to separate confirmed token distributions from speculative points
           campaigns.
         </p>
+        <p className="mt-3 font-mono text-xs text-[#9a9a9a]">
+          Edited by{' '}
+          <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+            {APP_CONFIG.editorName}
+          </AppLink>
+        </p>
       </header>
 
       <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -133,7 +139,8 @@ export function GuideDetailPage({
         description: guide.description,
         datePublished: guide.publishedAt,
         dateModified: guide.updatedAt,
-        author: { '@type': 'Organization', name: guide.editor },
+        author: { '@type': 'Person', name: guide.editor, url: `${baseUrl}/about` },
+        editor: { '@type': 'Person', name: guide.editor, url: `${baseUrl}/about` },
         publisher: { '@type': 'Organization', name: APP_CONFIG.appName, url: baseUrl },
       },
       {
@@ -215,7 +222,12 @@ export function GuideDetailPage({
             {guide.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#cecece]">{guide.description}</p>
-          <p className="mt-3 font-mono text-[11px] text-[#9a9a9a]">By {guide.editor}</p>
+          <p className="mt-3 font-mono text-[11px] text-[#9a9a9a]">
+            Edited by{' '}
+            <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+              {guide.editor}
+            </AppLink>
+          </p>
         </header>
 
         <div className="space-y-8 text-sm leading-relaxed text-[#cecece]">

@@ -109,6 +109,13 @@ export function HomePage({
         name: APP_CONFIG.appName,
         url: `${baseUrl}/`,
         logo: `${baseUrl}/favicon.svg`,
+        email: APP_CONFIG.contactEmail,
+        founder: {
+          '@type': 'Person',
+          name: APP_CONFIG.editorName,
+          email: APP_CONFIG.contactEmail,
+          url: `${baseUrl}/about`,
+        },
       },
     ],
   });

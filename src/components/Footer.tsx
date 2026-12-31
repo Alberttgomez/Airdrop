@@ -10,9 +10,6 @@ interface FooterProps {
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
-  const { x, discord, telegram } = APP_CONFIG.socialLinks;
-  const hasSocials = Boolean(x || discord || telegram);
-
   return (
     <footer className="border-t border-white/10 bg-[#0b0c0b] py-14">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
@@ -33,41 +30,19 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               research platform. All content is informational only and does not guarantee rewards
               or constitute financial advice.
             </p>
-
-            {hasSocials && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {x && (
-                  <a
-                    href={x}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 text-[11px] text-[#cecece] hover:border-[#d3f372]"
-                  >
-                    X
-                  </a>
-                )}
-                {discord && (
-                  <a
-                    href={discord}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 text-[11px] text-[#cecece] hover:border-[#d3f372]"
-                  >
-                    Discord
-                  </a>
-                )}
-                {telegram && (
-                  <a
-                    href={telegram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 text-[11px] text-[#cecece] hover:border-[#d3f372]"
-                  >
-                    Telegram
-                  </a>
-                )}
-              </div>
-            )}
+            <p className="mt-3 text-xs text-[#cecece]">
+              Edited by{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>{' '}
+              ·{' '}
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372] hover:underline"
+              >
+                {APP_CONFIG.contactEmail}
+              </a>
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">

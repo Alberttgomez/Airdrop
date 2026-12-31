@@ -149,7 +149,14 @@ export function LegalPage({
               5. Privacy Contact
             </h2>
             <p>
-              For privacy-related questions or requests, please reach out via our{' '}
+              For privacy-related questions or requests, please email{' '}
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="font-mono text-[#d3f372] underline"
+              >
+                {APP_CONFIG.contactEmail}
+              </a>{' '}
+              ({APP_CONFIG.editorName}, Editor) or reach out via our{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
@@ -157,15 +164,6 @@ export function LegalPage({
               >
                 Contact Page
               </button>
-              {APP_CONFIG.contactEmail &&
-                !APP_CONFIG.contactEmail.includes('yourdomain.com') &&
-                !APP_CONFIG.contactEmail.includes('example.com') && (
-                  <>
-                    {' '}
-                    or email{' '}
-                    <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>
-                  </>
-                )}
               .
             </p>
           </section>
@@ -304,7 +302,14 @@ export function LegalPage({
               5. Changes &amp; Contact
             </h2>
             <p>
-              We may update these Terms periodically. Questions may be submitted via our{' '}
+              We may update these Terms periodically. Questions may be emailed to{' '}
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="font-mono text-[#d3f372] underline"
+              >
+                {APP_CONFIG.contactEmail}
+              </a>{' '}
+              or submitted via our{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
@@ -312,15 +317,6 @@ export function LegalPage({
               >
                 Contact Page
               </button>
-              {APP_CONFIG.contactEmail &&
-                !APP_CONFIG.contactEmail.includes('yourdomain.com') &&
-                !APP_CONFIG.contactEmail.includes('example.com') && (
-                  <>
-                    {' '}
-                    or at{' '}
-                    <span className="font-mono text-[#d3f372]">{APP_CONFIG.contactEmail}</span>
-                  </>
-                )}
               .
             </p>
           </section>

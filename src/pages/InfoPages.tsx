@@ -12,13 +12,10 @@ interface InfoPageProps {
 const CONTACT_CATEGORIES = [
   'General Inquiries',
   'Corrections',
-  'Partnerships',
-  'Advertising',
-  'Security Reports',
+  'Listing Updates',
+  'Safety Reports',
+  'Business Inquiries',
 ] as const;
-
-// TODO(owner): Confirm and set a public editor/owner name if you wish to publish a personal byline.
-const PUBLIC_EDITOR_ATTRIBUTION = 'Dropty Editorial Desk';
 
 export function InfoPage({ page, onNavigate }: InfoPageProps) {
   const [contactName, setContactName] = useState('');
@@ -29,23 +26,19 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
   const [contactError, setContactError] = useState('');
   const [contactSent, setContactSent] = useState(false);
 
-  const hasRealEmail = Boolean(
-    APP_CONFIG.contactEmail &&
-      !APP_CONFIG.contactEmail.includes('yourdomain.com') &&
-      !APP_CONFIG.contactEmail.includes('example.com')
-  );
+  const baseUrl = APP_CONFIG.siteUrl.replace(/\/$/, '');
 
   const metaMap = {
     about: {
       title: 'About Dropty',
       description:
-        'Learn how Dropty researches, verifies, and documents cryptocurrency airdrops, testnets, and Web3 safety practices.',
+        'Learn about Dropty, founded and edited by Albert Gomez to provide transparent cryptocurrency airdrop tracking and Web3 wallet safety research.',
       path: '/about',
     },
     contact: {
       title: 'Contact Us',
       description:
-        'Contact Dropty for general inquiries, listing corrections, partnerships, advertising, or security reports.',
+        'Contact Albert Gomez at Dropty for corrections, listing updates, safety reports, and business inquiries.',
       path: '/contact',
     },
   }[page];
@@ -54,6 +47,22 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
     title: metaMap.title,
     description: metaMap.description,
     canonicalPath: metaMap.path,
+    structuredData:
+      page === 'about'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About Dropty',
+            url: `${baseUrl}/about`,
+            mainEntity: {
+              '@type': 'Person',
+              name: APP_CONFIG.editorName,
+              jobTitle: 'Founder and Editor',
+              email: APP_CONFIG.contactEmail,
+              url: `${baseUrl}/about`,
+            },
+          }
+        : undefined,
   });
 
   const handleContactSubmit = (e: React.FormEvent) => {
@@ -80,16 +89,46 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
   return (
     <main className="mx-auto max-w-[960px] space-y-8 px-5 py-14 sm:px-8 animate-fade-slide">
       {page === 'about' && (
-        <article className="t-card rounded-2xl p-7 sm:p-10 space-y-6 text-sm leading-relaxed text-[#cecece]">
-          <header className="border-b border-white/10 pb-5">
+        <article className="t-card rounded-2xl p-7 sm:p-10 space-y-7 text-sm leading-relaxed text-[#cecece]">
+          <header className="border-b border-white/10 pb-6">
             <span className="t-eyebrow-lime">ABOUT DROPTY</span>
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
               Independent Crypto Airdrop Discovery &amp; Safety Research
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
-              Maintained by: {PUBLIC_EDITOR_ATTRIBUTION}
-            </p>
           </header>
+
+          {/* Founder & Editor Identity Section */}
+          <section className="flex flex-col gap-5 rounded-2xl border border-[#d3f372]/30 bg-[#141414] p-6 sm:flex-row sm:items-start">
+            <div
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#d3f372]/50 bg-[#0b0c0b] font-display text-xl font-bold text-[#d3f372]"
+              aria-hidden="true"
+            >
+              AG
+            </div>
+            <div className="space-y-2">
+              <div>
+                <h2 className="font-display text-xl font-medium text-white">
+                  {APP_CONFIG.editorName}
+                </h2>
+                <p className="font-mono text-xs text-[#d3f372]">Founder &amp; Editor of Dropty</p>
+              </div>
+              <p className="text-xs leading-relaxed text-[#cecece] sm:text-sm">
+                Dropty is founded and edited by {APP_CONFIG.editorName}, who is responsible for
+                selecting listings, checking official project sources, distinguishing confirmed
+                rewards from speculative or points-only campaigns, updating campaign statuses, and
+                handling reader corrections.
+              </p>
+              <p className="text-xs text-[#9a9a9a]">
+                Direct contact:{' '}
+                <a
+                  href={`mailto:${APP_CONFIG.contactEmail}`}
+                  className="font-mono text-[#d3f372] underline hover:text-[#e1f99a]"
+                >
+                  {APP_CONFIG.contactEmail}
+                </a>
+              </p>
+            </div>
+          </section>
 
           <section className="space-y-2">
             <h2 className="font-display text-xl font-medium text-white">
@@ -134,10 +173,18 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
 
           <section className="space-y-2">
             <h2 className="font-display text-xl font-medium text-white">
-              Corrections &amp; How Dropty Sustains Operations
+              Corrections &amp; Revenue Model
             </h2>
             <p>
-              Readers can flag expired deadlines, broken links, or security concerns through our{' '}
+              Readers can flag expired deadlines, broken links, or security concerns directly by
+              emailing{' '}
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="font-mono text-[#d3f372] underline"
+              >
+                {APP_CONFIG.contactEmail}
+              </a>{' '}
+              or using our{' '}
               <AppLink href="/contact" onNavigate={onNavigate} className="text-[#d3f372] underline">
                 Contact page
               </AppLink>
@@ -155,22 +202,24 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
           <header className="border-b border-white/10 pb-5">
             <span className="t-eyebrow-lime">GET IN TOUCH</span>
             <h1 className="mt-2 font-display text-3xl font-medium text-white">Contact Us</h1>
-            <p className="mt-2 text-sm text-[#9a9a9a]">
-              Submit general inquiries, listing corrections, partnership requests, advertising
-              questions, or urgent security reports using the form below.
-              {hasRealEmail && (
-                <>
-                  {' '}
-                  Direct email:{' '}
-                  <a
-                    href={`mailto:${APP_CONFIG.contactEmail}`}
-                    className="font-mono text-[#d3f372] underline"
-                  >
-                    {APP_CONFIG.contactEmail}
-                  </a>
-                </>
-              )}
+            <p className="mt-2 text-sm leading-relaxed text-[#cecece]">
+              Reach out to{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>{' '}
+              for corrections, listing updates, safety reports, and business inquiries.
             </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#d3f372]/30 bg-[#141414] px-4 py-3 text-xs">
+              <Mail className="h-4 w-4 shrink-0 text-[#d3f372]" />
+              <span className="text-[#cecece]">Direct email:</span>
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="font-mono font-medium text-[#d3f372] underline hover:text-[#e1f99a]"
+              >
+                {APP_CONFIG.contactEmail}
+              </a>
+            </div>
           </header>
 
           {contactSent ? (
@@ -178,7 +227,12 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
               <div className="flex items-center gap-3 text-sm font-medium text-[#d3f372]">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>
-                  Thank you — your message passed validation and has been recorded for review.
+                  Thank you — your message passed validation. For urgent corrections or safety
+                  reports, you can also email{' '}
+                  <a href={`mailto:${APP_CONFIG.contactEmail}`} className="underline">
+                    {APP_CONFIG.contactEmail}
+                  </a>{' '}
+                  directly.
                 </span>
               </div>
               <button

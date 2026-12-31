@@ -56,6 +56,7 @@ export function ProjectDetailPage({
             dateModified: project.lastVerified,
             datePublished: project.publishedAt,
             description: project.shortDescription,
+            author: { '@type': 'Person', name: APP_CONFIG.editorName, url: `${baseUrl}/about` },
             publisher: { '@type': 'Organization', name: APP_CONFIG.appName, url: baseUrl },
           },
           {
@@ -274,6 +275,12 @@ export function ProjectDetailPage({
           <div>
             <div className="t-eyebrow">LAST VERIFIED</div>
             <div className="mt-1 font-mono text-xs text-[#93c4ce]">{project.lastVerified}</div>
+            <div className="mt-0.5 text-[11px] text-[#9a9a9a]">
+              Reviewed by{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-[#cecece] underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
+            </div>
           </div>
         </div>
       </section>
@@ -414,7 +421,10 @@ export function ProjectDetailPage({
               Official Sources &amp; Verification
             </h2>
             <p className="mt-1 font-mono text-[11px] text-[#9a9a9a]">
-              Last verified: {project.lastVerified}
+              Last verified: {project.lastVerified} · Reviewed by{' '}
+              <AppLink href="/about" onNavigate={onNavigate} className="text-[#cecece] underline hover:text-[#d3f372]">
+                {APP_CONFIG.editorName}
+              </AppLink>
             </p>
 
             <ul className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10 bg-[#141414]">

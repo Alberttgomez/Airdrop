@@ -24,8 +24,7 @@ export interface EditorialGuide {
   faqs: GuideFaq[];
 }
 
-// TODO(owner): Confirm personal editor name if desired for public guide bylines.
-const EDITOR_NAME = 'Dropty Editorial Desk';
+const EDITOR_NAME = 'Albert Gomez';
 
 export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {

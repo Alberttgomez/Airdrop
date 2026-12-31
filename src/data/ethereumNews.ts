@@ -37,9 +37,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for the scheduled date and headline features (ethereum.org roadmap, client releases); Medium for exact client readiness, which changes daily.',
-    featuredImageUrl: '/news/eth-glamsterdam.svg',
+    featuredImageUrl: '/news/ethereum/ethereum-glamsterdam-upgrade-january-26-2027-what-changes.webp',
     featuredImageAlt: 'Ethereum Glamsterdam upgrade scheduled for 26 January 2027',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'ethereum.org — Glamsterdam roadmap page', url: 'https://ethereum.org/roadmap/glamsterdam/' },
       { label: 'Chain Handbook — Glamsterdam mainnet date and Geth release', url: 'https://chainhandbook.com/news/ethereum-glamsterdam-mainnet-date-january-26-2027/' },
@@ -86,9 +86,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for the direction of the plan (ethereum.org); Medium for the fastest timelines discussed, which are discussion outcomes rather than final dates.',
-    featuredImageUrl: '/news/eth-post-quantum.svg',
+    featuredImageUrl: '/news/ethereum/ethereum-splits-post-quantum-plan-validators-before-wallets.webp',
     featuredImageAlt: 'Ethereum validators preparing quantum-resistant keys',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'ethereum.org — Preparing Ethereum for quantum computers', url: 'https://ethereum.org/roadmap/security/quantum-resistance/' },
       { label: 'ethereum.org — Heze-Bogotá (Hegotá) roadmap page', url: 'https://ethereum.org/roadmap/hegota/' },
@@ -135,9 +135,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Flow figures are dated snapshots through 18 and 29 December from SoSoValue/Farside data as reported; totals vary slightly by tracker and cutoff date.',
-    featuredImageUrl: '/news/eth-etf-staking.svg',
+    featuredImageUrl: '/news/ethereum/ether-etfs-2026-outflows-staking-pivot.webp',
     featuredImageAlt: 'Ether ETF flows in 2026 and the shift to staking funds',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'CryptoNews — Ether ETFs in 2026 (SoSoValue data)', url: 'https://cryptonews.net/news/ethereum/33949370/' },
       { label: 'CoinStats — Ethereum news 31 Dec, ETF outflows narrow', url: 'https://coinstats.app/ai/a/latest-news-for-ethereum' },
@@ -184,9 +184,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Queue figures are dated snapshots from ValidatorQueue and onchain reports (11–12 Dec, 25 Dec, and 27 Dec 2026); EIP-8061 is presented strictly as under discussion.',
-    featuredImageUrl: '/news/eth-exit-queue.svg',
+    featuredImageUrl: '/news/ethereum/ethereum-staking-exit-queue-million-eth-december-2026.webp',
     featuredImageAlt: 'Ethereum validators waiting in the staking exit queue',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Weekly Blockchain — Exit queue 1.32M ETH on 25 Dec', url: 'https://www.weeklyblockchain.co.kr/en-us/articles/117472' },
       { label: 'Webthreepedia — Staking exit queue deep dive', url: 'https://www.webthreepedia.com/reports/deep-dive-ethereum-s-2-2b-staking-exit-queue-tests-pos-economics' },
@@ -232,9 +232,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for company-reported holdings as of 27 Dec 2026 (28 Dec press release); forward-looking staking revenue is explicitly attributed as the company’s own projection.',
-    featuredImageUrl: '/news/eth-bitmine-5pct.svg',
+    featuredImageUrl: '/news/ethereum/bitmine-holds-five-percent-of-ether-supply-staking.webp',
     featuredImageAlt: 'One company holding five percent of ether supply',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'BitMine press release via Morningstar (28 Dec 2026)', url: 'https://www.morningstar.com/news/pr-newswire/20261228ne26851/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6117-million-tokens-and-total-crypto-and-total-cash-marketable-securities-holdings-of-101-billion' },
       { label: 'Cointelegraph — BitMine reaches 5% of ether supply', url: 'https://cointelegraph.com/news/bitmine-reaches-5-ether-supply-despite-11b-paper-losses' },
@@ -281,9 +281,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Scores and scope are attributed to S&P Global Ratings via consistent December reporting; S&P’s blockchain risk score is not a credit rating.',
-    featuredImageUrl: '/news/eth-sp-risk-score.svg',
+    featuredImageUrl: '/news/ethereum/sp-global-ethereum-lowest-blockchain-risk-score.webp',
     featuredImageAlt: 'S&P blockchain risk scores with Ethereum at one',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Cointelegraph — S&P ranks Ethereum ahead of Solana, Arbitrum and Base', url: 'https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base' },
       { label: 'Bitcoin.com News — S&P Global ranks Ethereum lowest risk', url: 'https://news.bitcoin.com/blockchain/sp-global-ranks-ethereum-lowest-risk-among-4-major-blockchains/' },
@@ -329,9 +329,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Activity and TVL figures are dated December 2026 snapshots (week to 28 December via DefiLlama, L2BEAT, and Vantemio reporting).',
-    featuredImageUrl: '/news/eth-l2-base.svg',
+    featuredImageUrl: '/news/ethereum/ethereum-layer-2-base-dominance-value-accrual.webp',
     featuredImageAlt: 'Ethereum layer two networks settling to the base layer',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Vantemio News — Base widens layer-2 lead (data to 28 Dec)', url: 'https://news.vantemio.com/en/v8-layer2-compare-week-2026-12-28/' },
       { label: "AMBCrypto — Ethereum's L2s are booming, but is ETH getting paid?", url: 'https://ambcrypto.com/ethereums-l2s-are-booming-but-is-eth-getting-paid/' },
@@ -340,7 +340,7 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     relatedSlugs: [
       'ethereum-half-of-tokenized-finance-blackrock-report',
       'ethereum-glamsterdam-upgrade-january-26-2027-what-changes',
-      'kraken-backed-ink-layer-2-outlines-q1-2027-ink-token-plan',
+      'ethereum-glamsterdam-upgrade-january-26-2027-what-changes',
     ],
   },
   {
@@ -377,9 +377,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'BlackRock research figures are dated through 31 Oct 2026; RWA.xyz figures are dated late Dec 2026 and kept separate because trackers count different product sets.',
-    featuredImageUrl: '/news/eth-tokenized-finance.svg',
+    featuredImageUrl: '/news/ethereum/ethereum-half-of-tokenized-finance-blackrock-report.webp',
     featuredImageAlt: 'Tokenized assets and stablecoins settling on Ethereum',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'AInvest — Ethereum hosts half of tokenized finance', url: 'https://www.ainvest.com/news/ethereum-hosts-half-of-tokenized-finance-eth-captures-a-tenth-of-the-revenue-2612/' },
       { label: "Memeburn — BlackRock's first blockchain report", url: 'https://memeburn.com/blackrocks-first-blockchain-report-ranks-7-networks/' },
@@ -426,9 +426,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Dates and steps reflect MetaMask Support guidance as reported; affected users should always verify steps directly inside the official MetaMask app and support documentation.',
-    featuredImageUrl: '/news/eth-metamask-staking.svg',
+    featuredImageUrl: '/news/ethereum/metamask-closing-staking-products-january-31-what-to-do.webp',
     featuredImageAlt: 'MetaMask staking products closing on 31 January 2027',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'CryptoDroply — MetaMask staking sunsetting guide', url: 'https://www.cryptodroply.com/post/metamask-staking-is-sunsetting-how-to-exit-your-eth' },
       { label: 'The Chain Post — MetaMask to close its own ETH staking products', url: 'https://www.thechainpost.com/news/metamask-to-close-its-own-eth-staking-products-on-jan-31-2027-8e25ac' },
@@ -476,9 +476,9 @@ export const ETHEREUM_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Regulatory milestones are reported as of 31 December 2026; agency interpretations are distinguished from enacted statutes.',
-    featuredImageUrl: '/news/eth-regulation-2027.svg',
+    featuredImageUrl: '/news/ethereum/ether-digital-commodity-regulation-2027-clarity-genius.webp',
     featuredImageAlt: 'US crypto regulation deadlines in January 2027 affecting Ethereum',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Cointelegraph Magazine — US crypto regulation in 2026 and outlook for 2027', url: 'https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound' },
       { label: 'AltFinances — Crypto regulation and ETFs, year-end 2026', url: 'https://altfinances.com/crypto-regulation-and-etfs-year-end-2026-policy-changes-and-what-they-mean-for-investors/' },

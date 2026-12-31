@@ -40,10 +40,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for upgrade design and testnet schedule from the Ethereum Foundation; Medium-High for the Jan 26, 2027 mainnet date pending the separate mainnet release announcement.',
-    featuredImageUrl: '/news/tech-eth-l1-scaling.svg',
+    featuredImageUrl: '/news/blockchain-technology/ethereum-glamsterdam-l1-scaling-january-2027.webp',
     featuredImageAlt:
       'Illustration of an Ethereum block being built and validated in parallel, with layer 2 networks connected to the main chain.',
-    imageCredit: 'Illustration: Dropty',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Ethereum Foundation — Glamsterdam Hoodi Testnet Reschedule', url: 'https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule' },
       { label: 'Ethereum Foundation — Consensus Layer upgrade for January 7, 2027', url: 'https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727' },
@@ -95,10 +95,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for primary company announcements and GENIUS Act enactment; Medium for BCG/Allium real-activity estimates, which depend on methodology.',
-    featuredImageUrl: '/news/tech-stablecoin-rails.svg',
+    featuredImageUrl: '/news/blockchain-technology/stablecoin-rails-back-office-global-payments.webp',
     featuredImageAlt:
       'Illustration of a customer paying by card while banks settle the transaction through a digital network in the background.',
-    imageCredit: 'Original Dropty Illustration',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Visa — Accelerates Stablecoin Momentum: Adding Five Blockchains (Apr 29, 2026)', url: 'https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22336.html' },
       { label: 'Visa — Launches Stablecoin Settlement in the United States', url: 'https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-launches-stablecoin-settlement-in-the-united-states.html' },
@@ -155,10 +155,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for primary publications from the Ethereum Foundation, Google, and Zcash documentation.',
-    featuredImageUrl: '/news/tech-zk-bn254.svg',
+    featuredImageUrl: '/news/blockchain-technology/zero-knowledge-proofs-privacy-bn254-warning.webp',
     featuredImageAlt:
       'Illustration of a sealed envelope being verified by a scanner that displays only a check mark, representing proof without disclosure.',
-    imageCredit: 'Original Dropty Illustration',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Ethereum Foundation — A security warning about the BN254 curve (6 Dec 2026)', url: 'https://blog.ethereum.org/2026/12/06/bn254-security-warning' },
       { label: "Ethereum Foundation — The Ethereum Foundation's Commitment to Privacy", url: 'https://blog.ethereum.org/2025/10/08/privacy-commitment' },
@@ -211,10 +211,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for product features and launch timing from Chainlink announcements; Medium for Chainlink-reported adoption and value figures.',
-    featuredImageUrl: '/news/tech-ccip-2.svg',
+    featuredImageUrl: '/news/blockchain-technology/chainlink-ccip-2-0-cross-chain-verifiers-compliance.webp',
     featuredImageAlt:
       'Diagram of a tokenized asset moving between two blockchains through independent verification and compliance checkpoints.',
-    imageCredit: 'Illustration: Dropty',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Chainlink — Introducing CCIP 2.0: The Interoperability Standard for Institutions', url: 'https://chain.link/blog/introducing-ccip-2-0' },
       { label: 'Chainlink — Quarterly Review: Q3 2026', url: 'https://chain.link/blog/quarterly-review-q3-2026' },
@@ -267,10 +267,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for W3C, OpenID Foundation, and European Commission standards/mandates; Medium for individual EU member-state rollout availability at year-end 2026.',
-    featuredImageUrl: '/news/tech-digital-id.svg',
+    featuredImageUrl: '/news/blockchain-technology/digital-identity-verifiable-credentials-wallets.webp',
     featuredImageAlt:
       'Illustration of a digital wallet on a phone with separate credential cards, one selected to share and the others kept private.',
-    imageCredit: 'Original Dropty Illustration',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'W3C — Publishes Verifiable Credentials 2.0 as a W3C Standard (15 May 2025)', url: 'https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/' },
       { label: 'W3C — Verifiable Credentials 2.0 family is now a W3C Recommendation', url: 'https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/' },
@@ -326,10 +326,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for launch dates, participants, and SEC no-action letter terms; Medium for expected efficiency gains, which are attributed to operators.',
-    featuredImageUrl: '/news/tech-dtcc-tokenization.svg',
+    featuredImageUrl: '/news/blockchain-technology/tokenization-institutions-hold-assets-dtcc-banks.webp',
     featuredImageAlt:
       'Diagram showing a custodied security represented by a digital token and transferred between financial institutions.',
-    imageCredit: 'Original Dropty Diagram',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'DTCC — DTCC Tokenization Service Goes Live (Oct 28, 2026)', url: 'https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live' },
       { label: 'DTCC / Broadridge — On-chain Asset Servicing and Governance (Dec 7, 2026)', url: 'https://www.dtcc.com/press-releases/2026/DTCC-and-Broadridge-to-Enable-On-chain-Asset-Servicing-and-Governance' },
@@ -382,10 +382,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for activation date, Votor design, and validator requirements from Solana Foundation materials; ~150ms finality is presented as the Foundation’s stated protocol target.',
-    featuredImageUrl: '/news/tech-solana-alpenglow.svg',
+    featuredImageUrl: '/news/blockchain-technology/solana-alpenglow-consensus-finality-150ms.webp',
     featuredImageAlt:
       'Illustration of Solana validators sending votes directly to each other and combining them into one finality certificate.',
-    imageCredit: 'Illustration: Dropty',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Solana Foundation — Alpenglow upgrade overview', url: 'https://solana.com/upgrades/alpenglow' },
       { label: 'Solana Foundation — Solana 1.0: Dropping -beta, and what comes next', url: 'https://solana.com/news/solana-1-0-dropping-beta-and-what-comes-next' },
@@ -439,10 +439,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for mechanism descriptions from Akash, Bittensor, Render RNP-021, Coinbase x402, and the ERC-8004 draft specification; unverified sector-wide revenue claims are omitted.',
-    featuredImageUrl: '/news/tech-ai-depin.svg',
+    featuredImageUrl: '/news/blockchain-technology/ai-crypto-decentralized-compute-agents-depin.webp',
     featuredImageAlt:
       'Illustration of distributed GPU servers connected to an AI agent, with a small payment receipt representing pay-per-request services.',
-    imageCredit: 'Original Dropty Illustration',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Akash Network — Open marketplace for cloud compute', url: 'https://akash.network/' },
       { label: 'Akash Network — Documentation index', url: 'https://akash.network/llms.txt' },
@@ -454,7 +454,7 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     ],
     relatedSlugs: [
       'digital-identity-verifiable-credentials-wallets',
-      'genlayer-launches-gen-token-and-season-2-testnet-clarke',
+      'zero-knowledge-proofs-privacy-bn254-warning',
     ],
   },
   {
@@ -497,10 +497,10 @@ export const BLOCKCHAIN_TECH_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for BIS survey results, ECB progress report, and HKMA bond disclosures; digital euro 2029 readiness remains explicitly conditional on legislation and an issuance decision.',
-    featuredImageUrl: '/news/tech-gov-cbdc.svg',
+    featuredImageUrl: '/news/blockchain-technology/governments-digital-money-cbdc-tokenized-bonds.webp',
     featuredImageAlt:
       'Illustration comparing wholesale central bank settlement, a retail digital currency pilot and a tokenized government bond.',
-    imageCredit: 'Original Dropty Illustration',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Bank for International Settlements — CPMI Brief No. 14 (Dec 18, 2026)', url: 'https://www.bis.org/publications/cpmi-brief-14-setting-foundation---results-2025-bis-survey-tokenisation--retail-central-bank-digital' },
       { label: 'European Central Bank — Digital euro progress report (Dec 2, 2026)', url: 'https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.depro261202.en.html' },

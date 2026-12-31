@@ -6,6 +6,7 @@ interface PageMetaOptions {
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   noIndex?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -15,6 +16,7 @@ export function usePageMeta({
   description,
   canonicalPath,
   ogType = 'website',
+  ogImage,
   noIndex = false,
   structuredData,
 }: PageMetaOptions) {
@@ -34,7 +36,11 @@ export function usePageMeta({
 
     const baseUrl = APP_CONFIG.siteUrl.replace(/\/$/, '');
     const canonicalUrl = `${baseUrl}${canonicalPath}`;
-    const ogImageUrl = `${baseUrl}/og-image.svg`;
+    const ogImageUrl = ogImage
+      ? ogImage.startsWith('http')
+        ? ogImage
+        : `${baseUrl}${ogImage}`
+      : `${baseUrl}/og-image.svg`;
 
     setMeta('meta[name="description"]', 'name', 'description', description);
     setMeta(
@@ -73,5 +79,5 @@ export function usePageMeta({
       script.textContent = JSON.stringify(structuredData);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, ogType, noIndex, structuredData]);
+  }, [title, description, canonicalPath, ogType, ogImage, noIndex, structuredData]);
 }

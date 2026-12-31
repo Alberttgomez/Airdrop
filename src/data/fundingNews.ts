@@ -34,17 +34,17 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Structure, closing conditions, and undisclosed valuation terms come from Circle’s 22 December 2026 Form 8-K as reported.',
-    featuredImageUrl: '/news/fund-circle-variational.svg',
+    featuredImageUrl: '/news/funding-investments/circle-commits-300-million-variational-omni-arc.webp',
     featuredImageAlt:
       "Diagram showing Circle's $300 million commitment to Variational, split between a Series B investment and a joint venture.",
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Risk Hub — Circle Form 8-K and joint release (22 Dec 2026)', url: 'https://riskhub.org/news/circle-commits-usd-300-million-to-variational-perpetuals-venue-moves-to-arc' },
       { label: 'Narrow It — Circle Committed $300M to Variational (26 Dec 2026)', url: 'https://www.narrowit.com/news/circle-variational-300-million-commitment-omni-arc-derivatives-2026-12-26' },
       { label: 'Odaily — Circle invested in Hyperliquid and also bet on Variational', url: 'https://www.odaily.news/en/post/5214562' },
     ],
     relatedSlugs: [
-      'variational-omni-migrates-to-circle-arc-ahead-of-var-tge',
+      'judge-pauses-single-stock-perpetuals-cftc-sec',
       'coinflow-raises-42-million-stablecoin-payments',
       'crypto-venture-funding-2026-fewer-deals-bigger-checks',
     ],
@@ -82,10 +82,10 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Both buyer and seller announced the agreement on 28 Dec 2026; purchase price and unit financials remain undisclosed.',
-    featuredImageUrl: '/news/fund-marex-laser.svg',
+    featuredImageUrl: '/news/funding-investments/marex-agrees-buy-nomura-laser-digital.webp',
     featuredImageAlt:
       'Diagram showing Nomura transferring Laser Digital to Marex, with closing expected in the first half of 2027.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Marex Group via GlobeNewswire (28 Dec 2026)', url: 'https://www.manilatimes.net/2026/12/28/tmt-newswire/globenewswire/marex-agrees-to-acquire-institutional-digital-asset-platform-laser-digital-to-expand-its-prime-services-offering/2498041/amp' },
       { label: 'Japan Times — Nomura agrees to sell Zurich-based crypto unit Laser Digital', url: 'https://www.japantimes.co.jp/business/2026/12/28/companies/nomura-agreement-cryptocurrency-unit/' },
@@ -129,9 +129,9 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for round amount and investors via Business Wire; run-rate growth is company-reported and the >$500M valuation is attributed to Fortune.',
-    featuredImageUrl: '/news/fund-coinflow-42m.svg',
+    featuredImageUrl: '/news/funding-investments/coinflow-raises-42-million-stablecoin-payments.webp',
     featuredImageAlt: 'Diagram of a customer payment settling to a merchant through stablecoin infrastructure.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Coinflow via Business Wire (16 Dec 2026)', url: 'https://www.businesswire.com/news/home/20261216506929/en/Coinflow-Raises-%2442M-Strategic-Round-as-It-Expands-Global-Payments-Infrastructure' },
       { label: 'PYMNTS — Coinflow Raises $42 Million for Global Payment Rails', url: 'https://www.pymnts.com/startups/2026/coinflow-raises-42-million-dollars-give-businesses-single-access-point-global-payment-rails/' },
@@ -176,10 +176,10 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for round amount, stage, and backers; valuation is undisclosed and partner-count differences across materials are noted.',
-    featuredImageUrl: '/news/fund-karta-50m.svg',
+    featuredImageUrl: '/news/funding-investments/karta-raises-50-million-series-b-norwest.webp',
     featuredImageAlt:
       "Illustration of a premium payment card over a world map marking Karta's expansion regions.",
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: "FinTech Global — Karta's $50m Series B takes its card global (10 Dec 2026)", url: 'https://fintech.global/2026/12/10/kartas-50m-series-b-takes-its-card-for-the-1-global/' },
       { label: 'CryptoRank — Karta raises $50M Series B led by Norwest', url: 'https://cryptorank.io/insights/deals/karta-series-b-2026-12-09' },
@@ -222,9 +222,9 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Confirmed by Arch CEO Matt Mudano to The Block and company GlobeNewswire release; Arch Prime trading volumes are company-reported.',
-    featuredImageUrl: '/news/fund-arch-velox.svg',
+    featuredImageUrl: '/news/funding-investments/arch-network-buys-velox-35-million.webp',
     featuredImageAlt: 'Diagram of a blockchain connected to a trading desk and risk management system.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'The Block — Arch Network acquires Velox for $35M (21 Dec 2026)', url: 'https://www.theblock.co/news/deals/2026-12-21-arch-network-acquires-crypto-quant-trading-firm-velox-35-million-deal-valuing-arch-200-million-456339' },
       { label: 'Arch Network via GlobeNewswire (22 Dec 2026)', url: 'https://www.manilatimes.net/2026/12/22/tmt-newswire/globenewswire/arch-prime-hits-18b-in-annualized-trading-volume-as-arch-acquires-quant-trading-firm-for-35m/2495944/amp' },
@@ -268,10 +268,10 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Round amount and backers are consistent across Forbes Argentina and industry trackers; tokenized-asset totals and 2027 targets are company-reported.',
-    featuredImageUrl: '/news/fund-justoken-10m.svg',
+    featuredImageUrl: '/news/funding-investments/justoken-raises-10-million-ripple-visa.webp',
     featuredImageAlt:
       'Illustration of farmland and solar panels linked to a digital token representing real-world assets.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'CryptoRank — RWA firm JusToken raises $10M Series A (Forbes Argentina)', url: 'https://cryptorank.io/insights/deals/agrotoken-series-a-2026-12-01' },
       { label: 'Startups Raised — JusToken raises $10m Series A led by Bunge Ventures', url: 'https://www.startupsraised.com/news/justoken-raises-series-a' },
@@ -314,9 +314,9 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for round amount and investors; $125M valuation is attributed to Axios reporting.',
-    featuredImageUrl: '/news/fund-sterling-30m.svg',
+    featuredImageUrl: '/news/funding-investments/sterling-raises-30-million-ai-portfolio-agents.webp',
     featuredImageAlt: 'Illustration of an AI research dashboard next to a portfolio performance chart.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Dealroom — Sterling raises $30M seed for AI stock research', url: 'https://dealroom.co/news/183519-sterling-raises-30m-seed-for-ai-stock-research-aimed-at-retail-investors/' },
       { label: 'FinSMEs — Sterling Raises $30M in Seed Funding', url: 'https://www.finsmes.com/2026/12/sterling-raises-30m-in-seed-funding-at-125m-post-money-valuation.html' },
@@ -359,9 +359,9 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Launch details come from Metalpha’s 21 Dec 2026 PR Newswire announcement; $100M is explicitly framed as a fundraising target rather than raised capital.',
-    featuredImageUrl: '/news/fund-metalpha-100m.svg',
+    featuredImageUrl: '/news/funding-investments/metalpha-launches-bitcoin-fund-100-million-target.webp',
     featuredImageAlt: 'Diagram of a fund gaining Bitcoin exposure through ETFs, listed equities and derivatives.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Metalpha via PR Newswire (21 Dec 2026)', url: 'https://www.wcia.com/business/press-releases/cision/20261221CN23961/metalpha-eyes-encore-success-with-launch-of-flagship-fund-ii-reaffirming-bitcoin-conviction/' },
       { label: 'Dealroom — Metalpha launches $100M Bitcoin fund target', url: 'https://dealroom.co/news/183647-metalpha-launches-100m-bitcoin-fund-co-investing-10-of-capital/' },
@@ -404,9 +404,9 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'SEC EDGAR filing statuses tracked through 31 Dec 2026; delay timelines and late-November aftermarket snapshots are attributed to named reporting and trackers.',
-    featuredImageUrl: '/news/fund-ipo-queue.svg',
+    featuredImageUrl: '/news/funding-investments/crypto-ipo-queue-kraken-grayscale-2027.webp',
     featuredImageAlt: 'Illustration of crypto companies waiting in a queue outside a stock exchange.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Castle Labs — Crypto IPO List 2026 (updated 31 Dec 2026)', url: 'https://castlelabs.io/research/crypto-ipos' },
       { label: 'CoinSnacks — 2026 Crypto IPO Tracker', url: 'https://www.coinsnacks.com/p/crypto-ipo-tracker' },
@@ -414,7 +414,7 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     ],
     relatedSlugs: [
       'crypto-venture-funding-2026-fewer-deals-bigger-checks',
-      'kraken-backed-ink-layer-2-outlines-q1-2027-ink-token-plan',
+      'ethereum-glamsterdam-upgrade-january-26-2027-what-changes',
     ],
   },
   {
@@ -450,9 +450,9 @@ export const FUNDING_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium',
     editorialNote:
       'Presents CryptoRank, Incrypted (to 26 Dec), and DWF Labs (to 19 Nov) totals side by side with their cutoffs and scope differences.',
-    featuredImageUrl: '/news/fund-vc-2026-review.svg',
+    featuredImageUrl: '/news/funding-investments/crypto-venture-funding-2026-fewer-deals-bigger-checks.webp',
     featuredImageAlt: 'Bar chart comparing 2026 crypto venture funding totals from three different trackers.',
-    imageCredit: 'Dropty Editorial Graphic (Data: CryptoRank, Incrypted, DWF Labs)',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'KuCoin (CryptoRank data) — Crypto Fundraising in 2026 Drops 37% to $9.08B', url: 'https://www.kucoin.com/news/flash/crypto-fundraising-in-2026-drops-37-to-9-08-billion-fewer-venture-rounds' },
       { label: 'Incrypted — Follow the Money: Crypto Investment in 2026', url: 'https://incrypted.com/en/specials/follow-the-money-2026/' },

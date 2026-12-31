@@ -105,7 +105,11 @@ export function NewsletterBox({ compact = false, onNavigate }: NewsletterBoxProp
                     : 'border-white/15 bg-[#141414] text-[#9a9a9a] hover:text-white'
                 }`}
               >
-                {opt === 'Both' ? 'Daily + Weekly' : opt}
+                {opt === 'Both'
+                  ? 'Briefings + Weekly'
+                  : opt === 'Dropty Daily'
+                    ? 'Dropty Briefings'
+                    : opt}
               </button>
             ))}
           </div>

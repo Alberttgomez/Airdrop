@@ -67,9 +67,9 @@ export function HomePage({
   const baseUrl = APP_CONFIG.siteUrl.replace(/\/$/, '');
 
   usePageMeta({
-    title: 'Crypto News, Market Intelligence & Verified Airdrop Discovery',
+    title: 'Crypto News, Market Intelligence & Verified Airdrop Research',
     description:
-      'Dropty is an independent cryptocurrency media and intelligence platform covering verified crypto news, live BTC/ETH/SOL market data, airdrop discovery, and daily briefings.',
+      'Dropty is an independent cryptocurrency media and intelligence platform covering verified crypto news, live BTC/ETH/SOL market data, airdrop research, and editorial briefings.',
     canonicalPath: '/',
     structuredData: [
       {
@@ -133,7 +133,7 @@ export function HomePage({
     () =>
       articles
         .filter((a) => a.status === 'published')
-        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+        .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
     [articles]
   );
 
@@ -161,11 +161,44 @@ export function HomePage({
   const matchingArticles = useMemo(() => {
     if (!query) return publishedArticles;
     return publishedArticles.filter((a) =>
-      `${a.headline} ${a.summary} ${a.category} ${a.tags.join(' ')}`
+      `${a.headline} ${a.dek || ''} ${a.summary} ${a.category} ${a.subcategory || ''} ${a.tags.join(' ')}`
         .toLowerCase()
         .includes(query)
     );
   }, [publishedArticles, query]);
+
+  // Round-robin newest articles across categories so the homepage showcases every active desk
+  const crossCategoryNewest = useMemo(() => {
+    const order = [
+      'Ethereum',
+      'Bitcoin',
+      'DeFi',
+      'Security',
+      'Funding and Investments',
+      'Blockchain Technology',
+    ];
+    const buckets = new Map<string, NewsArticle[]>();
+    for (const cat of order) buckets.set(cat, []);
+    for (const art of publishedArticles) {
+      const list = buckets.get(art.category);
+      if (list) list.push(art);
+      else buckets.set(art.category, [art]);
+    }
+    const result: NewsArticle[] = [];
+    let round = 0;
+    while (result.length < publishedArticles.length && round < 20) {
+      let added = false;
+      for (const [, list] of buckets) {
+        if (list[round]) {
+          result.push(list[round]);
+          added = true;
+        }
+      }
+      if (!added) break;
+      round += 1;
+    }
+    return result;
+  }, [publishedArticles]);
 
   const matchingProjects = useMemo(() => {
     if (!query) return activeProjects.filter((p) => p.status !== 'ENDED').slice(0, 6);
@@ -178,11 +211,13 @@ export function HomePage({
       .slice(0, 6);
   }, [activeProjects, query]);
 
-  const featuredLead =
-    (!query ? matchingArticles.find((a) => a.featured) : undefined) || matchingArticles[0];
-  const latestStories = matchingArticles
-    .filter((a) => a.id !== featuredLead?.id)
-    .slice(0, 4);
+  const featuredLead = !query ? crossCategoryNewest[0] : matchingArticles[0];
+  const latestStories = !query
+    ? crossCategoryNewest.slice(1, 5)
+    : matchingArticles.filter((a) => a.id !== featuredLead?.id).slice(0, 4);
+  const todayWireStories = !query
+    ? crossCategoryNewest.slice(5, 10)
+    : matchingArticles.slice(0, 5);
 
   return (
     <main className="relative overflow-hidden">
@@ -271,7 +306,7 @@ export function HomePage({
             </span>
 
             <h1 className="font-display text-[38px] font-medium leading-[1.06] tracking-tight text-white sm:text-[50px] lg:text-[56px]">
-              Your daily edge in
+              Your independent edge in
               <br />
               <span className="text-[#d3f372]">crypto intelligence.</span>
             </h1>
@@ -464,7 +499,7 @@ export function HomePage({
                 Today in Crypto
               </h3>
               <ul className="mt-4 divide-y divide-white/10">
-                {matchingArticles.slice(0, 5).map((story) => (
+                {todayWireStories.map((story) => (
                   <li key={story.id} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex items-center gap-2 font-mono text-[10px] text-[#9a9a9a]">
                       <span className="text-[#d3f372]">{story.category}</span>

@@ -70,6 +70,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
       : 'Original, source-verified cryptocurrency news covering Bitcoin, DeFi, Ethereum, funding, and Web3 security.',
     canonicalPath: slug ? `/news/${slug}` : '/news',
     ogType: article ? 'article' : 'website',
+    ogImage: article?.featuredImageUrl,
     noIndex: Boolean(slug && !article),
     structuredData: article
       ? [
@@ -191,7 +192,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             </div>
             <figcaption className="flex flex-wrap items-center justify-between gap-2 px-6 py-2.5 text-[11px] text-[#9a9a9a]">
               <span>{article.featuredImageAlt}</span>
-              <span>Credit: {article.imageCredit || 'Dropty Editorial Graphic'}</span>
+              <span>Credit: {article.imageCredit || 'Dropty / Albert Gomez'}</span>
             </figcaption>
           </figure>
 
@@ -478,6 +479,8 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
                     <img
                       src={item.featuredImageUrl}
                       alt={item.featuredImageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
                     />
                   </div>

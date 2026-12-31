@@ -81,7 +81,7 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
           <header className="border-b border-white/10 pb-6">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#9a9a9a]">
               <span className="rounded-full border border-[#d3f372]/40 px-2.5 py-0.5 text-[#d3f372]">
-                {edition.format}
+                {edition.format === 'Dropty Daily' ? 'Dropty Briefings' : edition.format}
               </span>
               <span>Published {formatUtcDateTime(edition.publishedAt)}</span>
               <span>•</span>
@@ -210,7 +210,9 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
             <article key={ed.id} className="t-card flex flex-col justify-between rounded-2xl p-6">
               <div>
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
-                  <span className="text-[#d3f372]">{ed.format}</span>
+                  <span className="text-[#d3f372]">
+                    {ed.format === 'Dropty Daily' ? 'Dropty Briefings' : ed.format}
+                  </span>
                   <span>{formatUtcDateTime(ed.publishedAt)}</span>
                 </div>
                 <h3 className="mt-3 font-display text-xl font-medium text-white">

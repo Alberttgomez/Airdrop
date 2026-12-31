@@ -35,9 +35,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Court order, case number, compliance deadline, and launch dates are consistently reported by Reuters via Channel News Asia and Cointelegraph; characterizations are attributed to reporting on the preliminary order.',
-    featuredImageUrl: '/news/defi-stock-perps-court.svg',
+    featuredImageUrl: '/news/defi/judge-pauses-single-stock-perpetuals-cftc-sec.webp',
     featuredImageAlt: 'A federal courthouse in Manhattan, where a judge paused single-stock perpetual approvals.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Channel News Asia (Reuters) — US judge blocks Kalshi, Coinbase stock perpetuals', url: 'https://www.channelnewsasia.com/business/us-judge-blocks-kalshi-coinbase-stock-perpetuals-6741961' },
       { label: 'Cointelegraph — US Judge Suspends CFTC Approvals for Stock Perpetuals', url: 'https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi' },
@@ -82,9 +82,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Rule details are attributed to consistent NYDFS adoption reporting; DeFiLlama stablecoin supply figures ($277B total) are a dated 29 Dec 2026 snapshot.',
-    featuredImageUrl: '/news/defi-nydfs-stablecoin.svg',
+    featuredImageUrl: '/news/defi/new-york-final-stablecoin-rule-january-18-genius-act.webp',
     featuredImageAlt: "Lower Manhattan financial district, home of New York's financial regulator.",
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Coindaro — NYDFS stablecoin regulation adopted under GENIUS Act', url: 'https://www.coindaro.com/nydfs-stablecoin-regulation-genius-act-final/' },
       { label: 'VASP Tracker — NYDFS Adopts 23 NYCRR Part 202 Stablecoin Rule', url: 'https://vasptracker.com/en/news/2026-12-30-nydfs-adopts-23-nycrr-part-202-stablecoin-regulation-genius-act-coin-listing-guidance/' },
@@ -130,9 +130,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Based on LlamaRisk’s primary ARFC post on the Aave governance forum (25 Dec 2026 debt snapshot); the unwind remains a proposal pending feedback and an on-chain vote.',
-    featuredImageUrl: '/news/defi-aave-unwind.svg',
+    featuredImageUrl: '/news/defi/aave-frozen-staking-loans-unwind-proposal-477-million.webp',
     featuredImageAlt: 'A gradual downward chart illustrating a staged loan unwind.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'LlamaRisk (Aave Forum) — [ARFC] Frozen LST and LRT Unwind on Aave V3 Core', url: 'https://governance.aave.com/t/arfc-frozen-lst-and-lrt-unwind-on-aave-v3-core/26862' },
       { label: 'CoinMarketCap — Aave Plan Would Speed Unwind of $477M Staked Ethereum Loans', url: 'https://coinmarketcap.com/academy/article/aave-llamarisk-oseth-rseth-loan-unwind' },
@@ -178,9 +178,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Scope and disqualifying controls are attributed to consistent legal summaries of the 16 Dec 2026 SEC staff statement; the statement has no binding legal force.',
-    featuredImageUrl: '/news/defi-sec-lending-pools.svg',
+    featuredImageUrl: '/news/defi/sec-staff-onchain-lending-pools-statement-narrow.webp',
     featuredImageAlt: 'A federal building in Washington, D.C.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'JD Supra — SEC Staff Provides Clarity on Onchain Lending Pools', url: 'https://www.jdsupra.com/legalnews/sec-staff-provides-clarity-on-the-8272865' },
       { label: "Cogent Law — SEC Staff: Onchain Lending Pools Aren't Securities", url: 'https://cogentlaw.com/latest-news/sec-staff-statement-onchain-lending-pools' },
@@ -225,9 +225,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Launch structure and qualified-investor restrictions come from the primary Securitize/ADI Foundation release; tokenized-Treasury category figures are mid-December 2026 snapshots.',
-    featuredImageUrl: '/news/defi-buidl-adi-chain.svg',
+    featuredImageUrl: '/news/defi/blackrock-buidl-tenth-network-adi-chain-abu-dhabi.webp',
     featuredImageAlt: 'Abu Dhabi skyline, where ADI Chain is based.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: "Securitize / ADI Foundation — BlackRock's BUIDL Launches on ADI Chain", url: 'https://securitize.io/press/adi-foundation-announces-launch-of-blackrocks-buidl-on-adi-chain' },
       { label: "Coindaro — BlackRock BUIDL launches on Abu Dhabi's ADI Chain", url: 'https://www.coindaro.com/blackrock-buidl-adi-chain-abu-dhabi/' },
@@ -273,9 +273,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Figures reflect 28 Dec 2026 RWA.xyz data via Cointelegraph alongside a separate 5 Dec 2026 tracker snapshot to illustrate methodology differences.',
-    featuredImageUrl: '/news/defi-tokenized-gold.svg',
+    featuredImageUrl: '/news/defi/tokenized-gold-4-3-billion-commodities-double-2026.webp',
     featuredImageAlt: 'Gold bars in secure storage, the asset behind gold-backed tokens.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Cointelegraph — Gold, Bitcoin Face Annual Losses as Tokenized Gold Market Grows', url: 'https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses' },
       { label: "Morgan Downey's Commodity News — Real-World Assets & On-Chain Commodities (31 Dec 2026)", url: 'https://commoditynews.morgandowney.com/news/on-chain' },
@@ -320,9 +320,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Primary Galaxy Research study covering four Ethereum mainnet lending venues across 100,425 blocks (25 Nov–9 Dec 2026).',
-    featuredImageUrl: '/news/defi-liquidations-stress.svg',
+    featuredImageUrl: '/news/defi/defi-lending-759-million-liquidations-29-cents-bad-debt.webp',
     featuredImageAlt: 'A sharp market decline followed by stabilization.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: "Galaxy Research — Block by Block: How DeFi Lending Markets Weathered 'Mathpocalypse'", url: 'https://www.galaxy.com/insights/research/defi-lending-resilience-mathpocalypse-aave-morpho-sparklend-liquidations-december-2026' },
       { label: 'Galaxy — DeFi Resilience: Aave and Hyperliquid Weather Mass Liquidations', url: 'https://www.galaxy.com/insights/research/defi-resilience-aave-hyperliquid-liquidations' },
@@ -367,9 +367,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Approval drain mechanics are consistent across security alerts; loss estimates ($3.2M–$4.3M for Butter Network, $234K–$324K for SiFi) are shown as tracker ranges.',
-    featuredImageUrl: '/news/defi-revoke-approvals.svg',
+    featuredImageUrl: '/news/defi/christmas-hacks-old-wallet-approvals-revoke.webp',
     featuredImageAlt: 'A padlock symbolizing wallet permissions that stay active until revoked.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Trading Notified — Butter Network exploit: $3.2M taken via old approvals', url: 'https://tradingnotified.com/defi/butter-network-exploit-revoke-token-approvals/' },
       { label: 'VoxTradePro — How to Revoke Token Approvals on Ethereum and Other Chains', url: 'https://voxtradepro.com/learn/how-to-revoke-token-approvals/' },
@@ -419,9 +419,9 @@ export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Deadlines and shutdown terms come from Save’s 29 Dec 2026 announcement; TVL ($48.6M) and loan ($22.6M) figures are a 29 Dec DefiLlama snapshot.',
-    featuredImageUrl: '/news/defi-save-shutdown.svg',
+    featuredImageUrl: '/news/defi/solana-lender-save-shutting-down-january-12-deadline.webp',
     featuredImageAlt: 'A calendar marking January 12 and March 1, 2027 deadlines for Save users.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: "Unchained — Solana Lender Save Is Closing, Citing Security Economics", url: 'https://unchainedcrypto.com/solana-lender-save-is-closing-saying-a-team-its-size-cant-keep-up-on-security/' },
       { label: 'Cointelegraph — Solana DeFi Lender Save Shuts Down After Exploit', url: 'https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks' },

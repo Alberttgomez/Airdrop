@@ -36,9 +36,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Figures taken from Chainalysis’ published 17 Dec 2026 report chapter; North Korea attribution is presented as suspected, matching Chainalysis.',
-    featuredImageUrl: '/news/sec-chainalysis-10b.svg',
+    featuredImageUrl: '/news/security/crypto-theft-record-10-billion-2026-chainalysis.webp',
     featuredImageAlt: 'Bar chart comparing crypto theft in 2025 and 2026 according to Chainalysis.',
-    imageCredit: 'Dropty Editorial Graphic (Data: Chainalysis)',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Chainalysis — 2027 Crypto Crime Report: Crypto Theft Hit a Record $10B in 2026', url: 'https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/' },
       { label: 'CoinMarketCap Academy — Summary of the Chainalysis report', url: 'https://coinmarketcap.com/academy/article/chainalysis-crypto-theft-record-10-billion-2026' },
@@ -82,9 +82,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for the incident count and pattern (Cointelegraph cross-checked with DefiLlama); Medium for individual loss estimates, shown as ranges.',
-    featuredImageUrl: '/news/sec-christmas-hacks.svg',
+    featuredImageUrl: '/news/security/thirteen-crypto-projects-hacked-christmas-2026.webp',
     featuredImageAlt: 'Timeline of crypto hacks reported between 24 and 26 December 2026.',
-    imageCredit: 'Dropty Editorial Graphic (Data: Cointelegraph, DefiLlama)',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Cointelegraph — Christmas cyberattacks hit crypto projects and Asian banks', url: 'https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high' },
       { label: 'SmartAlert — On-chain review of the Christmas incidents', url: 'https://smart-alert.io/blog/christmas-2026-hacks' },
@@ -128,9 +128,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence that the drain ran through legacy router approvals; Medium on final loss total, which differs by tracker and chain coverage.',
-    featuredImageUrl: '/news/sec-butter-approvals.svg',
+    featuredImageUrl: '/news/security/butter-network-old-token-approvals-drained-wallets.webp',
     featuredImageAlt: 'Diagram showing how an old token approval lets a retired contract move funds from a wallet.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Cointelegraph — Christmas incident roundup (Butter Network section)', url: 'https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high' },
       { label: 'Coindaro — Butter Network exploit: revoke old router approvals now', url: 'https://www.coindaro.com/butter-network-exploit-revoke-router-v3/' },
@@ -178,9 +178,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Timeline and response reflect Opentensor Foundation and co-founder statements; root-cause attribution to RISC Zero is presented as the foundation’s account.',
-    featuredImageUrl: '/news/sec-bittensor-pq.svg',
+    featuredImageUrl: '/news/security/bittensor-quantum-resistant-upgrade-exploit-tao.webp',
     featuredImageAlt: 'Illustration of a wallet key being replaced during a post-quantum migration.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'TechNewsList — Summary of foundation and co-founder statements', url: 'https://technewslist.com/en/article/bittensor-tao-exploit-risc-zero-2026-12-31-morning' },
       { label: 'CoinRepo — Bittensor halted 11 hours after exploit', url: 'https://coinrepo.org/blog/bittensor-halted-11-hours-36-million-exploit' },
@@ -224,9 +224,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium',
     editorialNote:
       'Platform suspension is confirmed by Brasil Bitcoin; loss totals and post-breach inflow estimates are attributed to Scam Sniffer, Bitquery, and SlowMist.',
-    featuredImageUrl: '/news/sec-brasil-bitcoin.svg',
+    featuredImageUrl: '/news/security/brasil-bitcoin-hot-wallet-hack-deposits-kept-flowing.webp',
     featuredImageAlt: "Illustration of an exchange's hot wallets being emptied across several blockchains.",
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Cryptonews — Brasil Bitcoin hot wallets suspected hack', url: 'https://cryptonews.mobile/news/brasil-bitcoin-hot-wallets-suspected-hack' },
       { label: 'The Daily Hacker — Brasil Bitcoin hot wallet hack 2026', url: 'https://thedailyhacker.com/incidents/brasil-bitcoin-hot-wallet-hack-2026/' },
@@ -269,9 +269,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium',
     editorialNote:
       'Attack path comes from Paribu’s own preliminary report as covered by crypto.news and sector trackers; the outside vendor is unnamed and the report has not been independently audited in public.',
-    featuredImageUrl: '/news/sec-paribu-supply-chain.svg',
+    featuredImageUrl: '/news/security/paribu-hack-vendor-security-product-supply-chain.webp',
     featuredImageAlt: 'Diagram showing how a vendor flaw can lead to false withdrawal requests at an exchange.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'MATT — Incident analysis of the Paribu hack', url: 'https://www.matt.security/incidents/paribu-2026' },
       { label: 'The Daily Hacker — Crypto & fintech sector tracker (Paribu entry)', url: 'https://thedailyhacker.com/sectors/crypto-and-fintech/' },
@@ -314,9 +314,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'Counts and loss totals are attributed to OnchainBeat (16–22 Dec 2026), Bitquery (12 months to 31 Jul 2026), and FreezeCheck (Jan–10 Nov 2026) with stated measurement scopes.',
-    featuredImageUrl: '/news/sec-address-poisoning.svg',
+    featuredImageUrl: '/news/security/address-poisoning-industrial-scale-lookalike-addresses.webp',
     featuredImageAlt: 'Two similar wallet addresses with matching first and last characters highlighted.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Bitquery — Address Poisoning on Ethereum: $76M Stolen in 12 Months', url: 'https://bitquery.io/investigations/address-poisoning-ethereum' },
       { label: 'OnchainBeat — Address poisoning: how the scam works and how to avoid it', url: 'https://onchainbeat.com/learn/address-poisoning-explained/' },
@@ -362,9 +362,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'Medium-High',
     editorialNote:
       'Two-wave timeline and amounts come from Anceta Research; Antarctic Wallet confirmed an internal-systems breach and pledged compensation without publishing its own loss figure.',
-    featuredImageUrl: '/news/sec-antarctic-wallet.svg',
+    featuredImageUrl: '/news/security/antarctic-wallet-hack-deposit-addresses-emptied.webp',
     featuredImageAlt: 'Timeline of the Antarctic Wallet hack on 26 December 2026.',
-    imageCredit: 'Dropty Editorial Graphic (Data: Anceta Research)',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Anceta Research — Antarctic Wallet Hack Traced, 4,032 Deposit Addresses Emptied', url: 'https://anceta.com/research/antarctic-wallet-hack-4032-customer-addresses-second-wave-traced' },
       { label: 'Cointelegraph — Christmas incident roundup (Antarctic Wallet section)', url: 'https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high' },
@@ -407,9 +407,9 @@ export const SECURITY_NEWS_ARTICLES: NewsArticle[] = [
     confidence: 'High',
     editorialNote:
       'High confidence for the Singapore recovery jointly acknowledged by Tether and the Singapore Police Force; cumulative freeze totals are attributed to Tether.',
-    featuredImageUrl: '/news/sec-singapore-tether.svg',
+    featuredImageUrl: '/news/security/singapore-police-tether-recover-stolen-usdt-six-hours.webp',
     featuredImageAlt: 'Diagram of stolen funds being traced into a single wallet and frozen.',
-    imageCredit: 'Dropty Editorial Graphic',
+    imageCredit: 'Dropty / Albert Gomez',
     sources: [
       { label: 'Tether — Assists Singapore Police Force in Recovering $3.84M Within Six Hours', url: 'https://tether.io/news/tether-assists-singapore-police-force-in-recovering-3-84-million-in-stolen-cryptocurrency-within-six-hours/' },
       { label: 'PlainBTC — Report on the Singapore recovery', url: 'https://plainbtc.com/articles/singapore-police-tether-recover-3-84-million-stolen-usdt-six-hours-dec-2026' },

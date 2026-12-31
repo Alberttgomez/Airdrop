@@ -26,9 +26,20 @@ import { SafetyGuidePage } from './pages/SafetyGuidePage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
+const LEGACY_NEWS_REDIRECTS: Record<string, string> = {
+  '/news/variational-omni-migrates-to-circle-arc-ahead-of-var-tge':
+    '/news/circle-commits-300-million-variational-omni-arc',
+  '/news/genlayer-launches-gen-token-and-season-2-testnet-clarke': '/airdrop/genlayer',
+  '/news/risex-resumes-withdrawals-with-temporary-daily-limit-after-security-incident':
+    '/airdrop/risex',
+  '/news/kraken-backed-ink-layer-2-outlines-q1-2027-ink-token-plan': '/airdrop/ink-chain',
+  '/news/vperp-announces-15m-funding-and-post-quantum-l1-perpetuals-testnet': '/airdrop/vperp',
+};
+
 function getNormalizedPath(): string {
-  const path = window.location.pathname || '/';
-  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+  const raw = window.location.pathname || '/';
+  const path = raw.length > 1 && raw.endsWith('/') ? raw.slice(0, -1) : raw;
+  return LEGACY_NEWS_REDIRECTS[path] || path;
 }
 
 export function App() {
@@ -147,9 +158,28 @@ export function App() {
     }
 
     if (currentPath.startsWith('/news/')) {
+      const targetRedirect = LEGACY_NEWS_REDIRECTS[currentPath];
+      if (targetRedirect) {
+        window.history.replaceState({}, '', targetRedirect);
+      }
+      const effectivePath = targetRedirect || currentPath;
+      if (effectivePath.startsWith('/airdrop/')) {
+        const projSlug = effectivePath.replace('/airdrop/', '');
+        const project = projects.find((p) => p.slug === projSlug && !p.archived);
+        return (
+          <ProjectDetailPage
+            project={project}
+            isFavorite={project ? favorites.includes(project.id) : false}
+            adSense={adSense}
+            onToggleFavorite={toggleFavorite}
+            onBack={() => navigate('/airdrops')}
+            onNavigate={navigate}
+          />
+        );
+      }
       return (
         <NewsPage
-          slug={currentPath.replace('/news/', '')}
+          slug={effectivePath.replace('/news/', '')}
           articles={articles}
           adSense={adSense}
           onNavigate={navigate}

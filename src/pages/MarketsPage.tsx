@@ -14,14 +14,27 @@ import { formatUtcTime } from '../utils/date';
 import { AppLink } from '../components/AppLink';
 
 function CoinIcon({ src, name, symbol, size = 'md' }: { src: string; name: string; symbol: string; size?: 'sm' | 'md' | 'lg' }) {
+  const fallbackSrc = `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+  const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc);
+  const [triedFallback, setTriedFallback] = useState(!src);
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const dim = size === 'lg' ? 'h-12 w-12 text-sm' : size === 'sm' ? 'h-6 w-6 text-[10px]' : 'h-9 w-9 text-xs';
-  if (!src || failed) {
+
+  const handleError = () => {
+    if (!triedFallback && currentSrc !== fallbackSrc) {
+      setTriedFallback(true);
+      setCurrentSrc(fallbackSrc);
+    } else {
+      setFailed(true);
+    }
+  };
+
+  if (!currentSrc || failed) {
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#d3f372]/30 bg-[#1c2119] font-mono font-semibold text-[#d3f372] ${dim}`}
+        className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#d3f372]/35 bg-[#1c2119] font-mono font-semibold text-[#d3f372] ${dim}`}
       >
         {symbol.slice(0, 3)}
       </span>
@@ -30,16 +43,14 @@ function CoinIcon({ src, name, symbol, size = 'md' }: { src: string; name: strin
   return (
     <span className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#191d17] ${dim}`}>
       {!loaded && (
-        <span aria-hidden="true" className="font-mono font-semibold text-[#9a9a9a]">
-          {symbol.slice(0, 2)}
-        </span>
+        <span aria-hidden="true" className="absolute inset-0 skeleton-shimmer rounded-full" />
       )}
       <img
-        src={src}
-        alt={`${name} icon`}
+        src={currentSrc}
+        alt={`${name} logo`}
         loading="lazy"
         onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
+        onError={handleError}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />
     </span>
@@ -433,12 +444,12 @@ export function MarketsPage({
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-xs">
+        <div className="overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
+          <table className="w-full min-w-[660px] text-left text-[13px]">
             <thead>
-              <tr className="border-b border-white/10 font-mono text-[10px] uppercase text-[#9a9a9a]">
+              <tr className="border-b border-white/10 font-mono text-xs uppercase text-[#b0b5ae]">
                 <th className="py-3 pr-3">#</th>
-                <th className="py-3 pr-3">Asset</th>
+                <th className="sticky left-0 z-10 bg-[#0f100f] py-3 pr-4">Asset</th>
                 <th className="py-3 pr-3">Price (USD)</th>
                 <th className="py-3 pr-3">24h %</th>
                 <th className="py-3 pr-3">Market Cap</th>
@@ -450,13 +461,13 @@ export function MarketsPage({
               {filteredAssets.map((asset) => {
                 const up = (asset.priceChangePercentage24h ?? 0) >= 0;
                 return (
-                  <tr key={asset.id} className="hover:bg-white/[0.02]">
-                    <td className="py-3.5 pr-3 font-mono text-[#9a9a9a]">{asset.marketCapRank}</td>
-                    <td className="py-3.5 pr-3">
+                  <tr key={asset.id} className="hover:bg-white/[0.025]">
+                    <td className="py-3.5 pr-3 font-mono text-[#b0b5ae]">{asset.marketCapRank}</td>
+                    <td className="sticky left-0 z-10 bg-[#0f100f] py-3.5 pr-4">
                       <AppLink
                         href={`/markets/${asset.id}`}
                         onNavigate={onNavigate}
-                        className="inline-flex items-center gap-2.5 font-medium text-white hover:text-[#d3f372]"
+                        className="inline-flex min-h-[40px] items-center gap-2.5 font-medium text-white hover:text-[#d3f372]"
                       >
                         <CoinIcon
                           src={asset.image}
@@ -464,8 +475,8 @@ export function MarketsPage({
                           symbol={asset.symbol}
                           size="sm"
                         />
-                        <span>{asset.name}</span>
-                        <span className="font-mono text-[10px] text-[#9a9a9a]">{asset.symbol}</span>
+                        <span className="whitespace-nowrap">{asset.name}</span>
+                        <span className="font-mono text-[11px] text-[#b0b5ae]">{asset.symbol}</span>
                       </AppLink>
                     </td>
                     <td className="py-3.5 pr-3 font-mono text-white">
@@ -480,10 +491,10 @@ export function MarketsPage({
                         ? `${up ? '+' : ''}${asset.priceChangePercentage24h.toFixed(2)}%`
                         : 'N/A'}
                     </td>
-                    <td className="py-3.5 pr-3 font-mono text-[#cecece]">
+                    <td className="py-3.5 pr-3 font-mono text-[#d8dad6]">
                       {formatCompactUsd(asset.marketCap)}
                     </td>
-                    <td className="py-3.5 pr-3 font-mono text-[#cecece]">
+                    <td className="py-3.5 pr-3 font-mono text-[#d8dad6]">
                       {formatCompactUsd(asset.totalVolume)}
                     </td>
                     <td className="py-3.5">

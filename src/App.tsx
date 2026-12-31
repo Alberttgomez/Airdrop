@@ -11,6 +11,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
+import { RouteSkeleton } from './components/RouteSkeleton';
 import { HomePage } from './pages/HomePage';
 
 const NewsPage = lazy(() => import('./pages/NewsPage').then((m) => ({ default: m.NewsPage })));
@@ -135,9 +136,21 @@ export function App() {
   }, []);
 
   const navigate = useCallback((path: string) => {
+    // Blur clicked link/button immediately so mobile browsers never auto-scroll to it
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     window.history.pushState({}, '', path);
     setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Immediate jump to top on forward navigation; popstate handles Back/Forward restore
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    requestAnimationFrame(() => {
+      const h1 = document.querySelector('main h1') as HTMLElement | null;
+      if (h1) {
+        h1.setAttribute('tabindex', '-1');
+        h1.focus({ preventScroll: true });
+      }
+    });
   }, []);
 
   const openProject = useCallback(
@@ -366,12 +379,20 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
-      <div className="flex-1">
+      <div className="flex-1" style={{ overflowAnchor: 'none' }}>
         <Suspense
           fallback={
-            <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12">
-              <div className="h-64 animate-pulse rounded-2xl bg-[#141713]" />
-            </div>
+            <RouteSkeleton
+              variant={
+                currentPath.startsWith('/news/') ||
+                currentPath.startsWith('/guides/') ||
+                currentPath === '/how-airdrops-work'
+                  ? 'article'
+                  : currentPath.startsWith('/markets')
+                    ? 'table'
+                    : 'grid'
+              }
+            />
           }
         >
           {renderPage()}

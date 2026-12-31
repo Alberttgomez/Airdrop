@@ -3,8 +3,8 @@
 @layer base {
   :root {
     --color-neutral-1: #ffffff;
-    --color-neutral-2: #cecece;
-    --color-neutral-3: #9a9a9a;
+    --color-neutral-2: #d8dad6;
+    --color-neutral-3: #b0b5ae;
     --color-neutral-4: #262826;
     --color-neutral-4-5: #0f100f;
     --color-neutral-5: #0b0c0b;
@@ -12,6 +12,10 @@
     --color-highlight-lime: #d3f372;
     --color-highlight-lime-hover: #e1f99a;
     --color-accent-cyan: #93c4ce;
+  }
+
+  html {
+    background-color: #0b0c0b;
   }
 
   body {
@@ -29,17 +33,26 @@
   .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   }
+
+  /* Universal accessible lime focus indicator */
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #d3f372;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Active tactile press feedback for interactive controls */
+  button:not(:disabled):active,
+  a[class*="rounded-full"]:active {
+    transform: scale(0.98);
+  }
 }
 
-/* Teneo-style Surfaces & Hairlines */
+/* Cards & Surfaces */
 .t-card {
   background-color: #0f100f;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.t-card:hover {
-  border-color: rgba(255, 255, 255, 0.26);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .t-card-lime {
@@ -50,11 +63,21 @@
     ),
     #0f100f;
   border: 1px solid rgba(211, 243, 114, 0.38);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.t-card-lime:hover {
-  border-color: rgba(211, 243, 114, 0.65);
+@media (hover: hover) and (pointer: fine) {
+  .t-card:hover {
+    border-color: rgba(211, 243, 114, 0.34);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(211, 243, 114, 0.08);
+  }
+
+  .t-card-lime:hover {
+    border-color: rgba(211, 243, 114, 0.65);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.75), 0 0 24px -10px rgba(211, 243, 114, 0.25);
+  }
 }
 
 .t-card-danger {
@@ -67,22 +90,117 @@
   border: 1px solid rgba(244, 63, 94, 0.42);
 }
 
+/* Raised contrast & legibility for metadata eyebrows (WCAG AA > 7:1 on #0b0c0b) */
 .t-eyebrow {
   font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #9a9a9a;
+  color: #b0b5ae;
 }
 
 .t-eyebrow-lime {
   font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #d3f372;
+}
+
+/* Dark theme skeleton shimmer */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #141713 25%,
+    #1f241d 50%,
+    #141713 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
+/* Gentle route page fade-in (180ms ease-out, zero layout shift) */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-slide {
+  animation: pageFadeIn 0.2s ease-out forwards;
+}
+
+/* Scroll reveal utility */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+/* Market value update pulse (~600ms, no layout movement) */
+@keyframes pulseGreen {
+  0% {
+    color: #e9ff99;
+    text-shadow: 0 0 10px rgba(211, 243, 114, 0.45);
+  }
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+@keyframes pulseRed {
+  0% {
+    color: #fda4af;
+    text-shadow: 0 0 10px rgba(251, 113, 133, 0.4);
+  }
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+.price-pulse-up {
+  animation: pulseGreen 0.65s ease-out;
+}
+
+.price-pulse-down {
+  animation: pulseRed 0.65s ease-out;
+}
+
+/* Mobile menu smooth reveal */
+@keyframes menuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-reveal {
+  animation: menuReveal 0.18s ease-out forwards;
 }
 
 /* Marquee Animation */
@@ -167,22 +285,19 @@
   animation: t-back 2.8s linear infinite;
 }
 
-@keyframes fadeInSlide {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Article reading comfort */
+.article-prose {
+  font-size: 1.0625rem; /* 17px mobile, 18px desktop */
+  line-height: 1.72;
+}
+
+@media (min-width: 640px) {
+  .article-prose {
+    font-size: 1.125rem; /* 18px */
   }
 }
 
-.animate-fade-slide {
-  animation: fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Solana Wallet Adapter Modal Overrides to match Teneo Obsidian + Lime */
+/* Solana Wallet Adapter Modal Overrides */
 .wallet-adapter-modal-wrapper {
   background: #141414 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -206,4 +321,28 @@
 .wallet-adapter-modal-list .wallet-adapter-button:hover {
   background: rgba(211, 243, 114, 0.08) !important;
   border-color: rgba(211, 243, 114, 0.45) !important;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .t-card:hover,
+  .t-card-lime:hover,
+  button:active,
+  a:active {
+    transform: none !important;
+  }
+
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

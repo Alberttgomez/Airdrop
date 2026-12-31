@@ -217,8 +217,11 @@ export function HomePage({
   const latestStories = !query
     ? crossCategoryNewest.slice(1, 5)
     : matchingArticles.filter((a) => a.id !== featuredLead?.id).slice(0, 4);
+  const shownHeroIds = new Set(
+    [featuredLead?.id, ...latestStories.map((a) => a.id)].filter((id): id is string => Boolean(id))
+  );
   const todayWireStories = !query
-    ? publishedArticles.slice(0, 5)
+    ? publishedArticles.filter((a) => !shownHeroIds.has(a.id)).slice(0, 5)
     : matchingArticles.slice(0, 5);
 
   return (
@@ -319,21 +322,27 @@ export function HomePage({
             </p>
 
             {/* Inline Newsletter Subscribe */}
-            <form onSubmit={handleHeroSubscribe} className="mt-6 max-w-lg">
+            <form onSubmit={handleHeroSubscribe} className="mt-6 max-w-lg space-y-2">
+              <label htmlFor="hero-newsletter-email" className="block text-xs font-medium text-[#d8dad6]">
+                Subscribe to Dropty Briefings
+              </label>
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <input
+                  id="hero-newsletter-email"
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
                   required
                   aria-label="Email address for Dropty Briefings"
                   value={heroEmail}
                   onChange={(e) => setHeroEmail(e.target.value)}
-                  placeholder="Enter your email for Dropty Briefings..."
-                  className="flex-1 rounded-full border border-white/20 bg-[#141414] px-4 py-3 text-sm text-white placeholder-[#9a9a9a] focus:border-[#d3f372] focus:outline-none"
+                  placeholder="Enter your email address..."
+                  className="min-h-[48px] flex-1 rounded-full border border-white/20 bg-[#141414] px-4 py-3 text-sm text-white placeholder-[#b0b5ae] focus:border-[#d3f372] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={heroSubState === 'loading'}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d3f372] px-6 py-3 text-sm font-semibold text-[#09090a] transition hover:bg-[#e1f99a] disabled:opacity-60"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#d3f372] px-6 py-3 text-sm font-semibold text-[#09090a] transition hover:bg-[#e1f99a] disabled:opacity-60"
                 >
                   <span>{heroSubState === 'loading' ? 'Subscribing...' : 'Subscribe'}</span>
                   <ArrowRight className="h-4 w-4" />

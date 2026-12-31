@@ -25,12 +25,12 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 {APP_CONFIG.appName}
               </span>
             </AppLink>
-            <p className="mt-3 text-xs leading-relaxed text-[#9a9a9a]">
+            <p className="mt-3 text-[13px] leading-relaxed text-[#b0b5ae]">
               Independent crypto media covering verified news, live market data, briefings, and
               airdrop research. All content is informational only and does not guarantee rewards or
               constitute financial advice.
             </p>
-            <p className="mt-3 text-xs text-[#cecece]">
+            <p className="mt-3 text-[13px] text-[#d8dad6]">
               Edited by{' '}
               <AppLink
                 href="/author/albert-gomez"
@@ -42,7 +42,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               ·{' '}
               <a
                 href={`mailto:${APP_CONFIG.contactEmail}`}
-                className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372] hover:underline"
+                className="font-mono text-xs text-[#b0b5ae] hover:text-[#d3f372] hover:underline"
               >
                 {APP_CONFIG.contactEmail}
               </a>
@@ -205,11 +205,11 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-[#9a9a9a] sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 text-[13px] text-[#b0b5ae] sm:flex-row">
           <span>
             © {CURRENT_YEAR} {APP_CONFIG.appName}
           </span>
-          <span className="font-mono text-[11px] text-[#9a9a9a]">
+          <span className="font-mono text-xs text-[#b0b5ae]">
             INFORMATIONAL ONLY • NOT FINANCIAL ADVICE • DYOR
           </span>
         </div>

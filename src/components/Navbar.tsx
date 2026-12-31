@@ -40,8 +40,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b0c0b]/85 backdrop-blur-xl">
-      {/* Transparency & Trust Strip */}
-      <div className="border-b border-white/10 bg-[#0f100f] px-4 py-1.5 text-center text-[11px] font-medium text-[#cecece]">
+      {/* Transparency & Trust Strip — compact single line on mobile, full on sm+ */}
+      <div className="hidden border-b border-white/10 bg-[#0f100f] px-4 py-1.5 text-center text-xs font-medium text-[#d8dad6] sm:block">
         <span className="inline-flex items-center gap-2">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#d3f372]" />
           <span>
@@ -53,7 +53,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </span>
       </div>
 
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-2.5 sm:px-8 sm:py-3.5 lg:px-12">
         <div className="flex items-center gap-8 lg:gap-10">
           <AppLink
             href="/"
@@ -114,24 +114,25 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white md:hidden"
-            aria-label="Toggle menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#d3f372] md:hidden"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#0b0c0b] px-5 py-4 md:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
+        <div className="animate-menu-reveal border-t border-white/10 bg-[#0b0c0b] px-5 py-3 md:hidden">
+          <nav className="flex flex-col" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <AppLink
                 key={item.path}
                 href={item.path}
                 onNavigate={handleNav}
-                className={`text-left text-sm font-medium ${
-                  currentPath === item.path ? 'text-[#d3f372]' : 'text-[#cecece]'
+                className={`flex min-h-[44px] items-center border-b border-white/5 text-left text-base font-medium transition-colors ${
+                  currentPath === item.path ? 'text-[#d3f372]' : 'text-[#d8dad6] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -140,7 +141,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             <AppLink
               href="/safety-guide"
               onNavigate={handleNav}
-              className="text-left text-sm font-medium text-[#cecece]"
+              className="flex min-h-[44px] items-center text-left text-base font-medium text-[#d8dad6] transition-colors hover:text-[#d3f372]"
             >
               Airdrop Safety Guide
             </AppLink>

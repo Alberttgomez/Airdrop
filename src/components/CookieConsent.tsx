@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Cookie, Settings2, ShieldCheck, X } from 'lucide-react';
+import { Settings2, ShieldCheck, X } from 'lucide-react';
 import type { CookiePreferences } from '../utils/consent';
 
 interface CookieConsentProps {
@@ -14,7 +14,6 @@ interface CookieConsentProps {
 export function CookieConsent({
   consent,
   isModalOpen,
-  onOpenModal,
   onCloseModal,
   onSaveConsent,
   onNavigate,
@@ -57,24 +56,7 @@ export function CookieConsent({
 
   return (
     <>
-      {/* Persistent Bottom-Left Pill (matches Teneo aesthetic) */}
-      {!showBanner && (
-        <button
-          type="button"
-          onClick={() => {
-            setAnalytics(consent?.analytics ?? false);
-            setAdvertising(consent?.advertising ?? false);
-            setShowCustomize(true);
-            onOpenModal();
-          }}
-          className="fixed bottom-3 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#141414]/85 px-3 py-1 text-[11px] font-medium text-[#cecece] opacity-85 shadow-lg backdrop-blur-md transition hover:border-[#d3f372]/60 hover:text-white hover:opacity-100"
-        >
-          <Cookie className="h-3.5 w-3.5 text-[#d3f372]" />
-          <span>Cookies</span>
-        </button>
-      )}
-
-      {/* Consent Banner / Preferences Modal */}
+      {/* Consent Banner / Preferences Modal (triggered on first visit or from Footer > Cookie Preferences) */}
       {showBanner && (
         <div
           role="dialog"

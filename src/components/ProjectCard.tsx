@@ -65,26 +65,26 @@ export function ProjectCard({
               onClick={() => onToggleCompare(project.id)}
               title={isCompared ? 'Remove from comparison' : 'Compare project'}
               aria-label={isCompared ? `Remove ${project.name} from comparison` : `Compare ${project.name}`}
-              className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
                 isCompared
                   ? 'border-[#93c4ce] bg-[#93c4ce]/15 text-[#93c4ce]'
-                  : 'border-white/15 text-[#9a9a9a] hover:border-white/35 hover:text-white'
+                  : 'border-white/15 text-[#b0b5ae] hover:border-white/40 hover:text-white'
               }`}
             >
-              <GitCompare className="h-3.5 w-3.5" />
+              <GitCompare className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => onToggleFavorite(project.id)}
               title={isFavorite ? 'Remove from saved' : 'Save opportunity'}
               aria-label={isFavorite ? `Remove ${project.name} from saved` : `Save ${project.name}`}
-              className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
                 isFavorite
                   ? 'border-[#d3f372] bg-[#d3f372]/15 text-[#d3f372]'
-                  : 'border-white/15 text-[#9a9a9a] hover:border-white/35 hover:text-white'
+                  : 'border-white/15 text-[#b0b5ae] hover:border-white/40 hover:text-white'
               }`}
             >
-              <Bookmark className="h-3.5 w-3.5" />
+              <Bookmark className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -153,7 +153,7 @@ export function ProjectCard({
 
       {/* Footer Meta + View Details CTA */}
       <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-        <span className="font-mono text-[11px] text-[#9a9a9a]">
+        <span className="font-mono text-xs text-[#b0b5ae]">
           Last verified {formatUtcDate(project.lastVerified)}
         </span>
 

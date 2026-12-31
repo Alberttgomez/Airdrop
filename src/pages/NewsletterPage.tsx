@@ -205,17 +205,25 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
           </h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div
+          className={`grid gap-6 ${
+            published.length === 1
+              ? 'grid-cols-1'
+              : published.length === 3
+                ? 'md:grid-cols-3'
+                : 'md:grid-cols-2'
+          }`}
+        >
           {published.map((ed) => (
             <article key={ed.id} className="t-card flex flex-col justify-between rounded-2xl p-6">
               <div>
-                <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#b0b5ae]">
                   <span className="text-[#d3f372]">
                     {ed.format === 'Dropty Daily' ? 'Dropty Briefings' : ed.format}
                   </span>
                   <span>{formatUtcDateTime(ed.publishedAt)}</span>
                 </div>
-                <h3 className="mt-3 font-display text-xl font-medium text-white">
+                <h3 className="mt-3 line-clamp-3 font-display text-xl font-medium text-white">
                   <AppLink
                     href={`/newsletter/${ed.slug}`}
                     onNavigate={onNavigate}
@@ -224,13 +232,13 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
                     {ed.title}
                   </AppLink>
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#cecece]">{ed.summary}</p>
+                <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#d8dad6]">{ed.summary}</p>
               </div>
               <div className="mt-5 border-t border-white/10 pt-4">
                 <AppLink
                   href={`/newsletter/${ed.slug}`}
                   onNavigate={onNavigate}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d3f372] hover:underline"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[#d3f372] hover:underline"
                 >
                   <span>Read Edition</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -250,21 +258,29 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
         <p className="mt-1 text-xs text-[#9a9a9a]">
           Want to stop receiving Dropty emails? Enter your email below to unsubscribe immediately.
         </p>
-        <form onSubmit={handleUnsubscribe} className="mt-4 flex max-w-md flex-col gap-2.5 sm:flex-row">
-          <input
-            type="email"
-            required
-            value={unsubEmail}
-            onChange={(e) => setUnsubEmail(e.target.value)}
-            placeholder="your@email.com"
-            className="flex-1 rounded-full border border-white/15 bg-[#141414] px-4 py-2 text-xs text-white focus:border-[#d3f372] focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="rounded-full border border-white/25 px-5 py-2 text-xs font-medium text-white hover:border-rose-400"
-          >
-            Unsubscribe
-          </button>
+        <form onSubmit={handleUnsubscribe} className="mt-4 max-w-md space-y-2">
+          <label htmlFor="unsub-email" className="block text-xs font-medium text-[#d8dad6]">
+            Email address
+          </label>
+          <div className="flex flex-col gap-2.5 sm:flex-row">
+            <input
+              id="unsub-email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              required
+              value={unsubEmail}
+              onChange={(e) => setUnsubEmail(e.target.value)}
+              placeholder="your@email.com"
+              className="min-h-[48px] flex-1 rounded-full border border-white/20 bg-[#141414] px-4 py-2 text-sm text-white placeholder-[#b0b5ae] focus:border-[#d3f372] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="min-h-[48px] rounded-full border border-white/25 px-5 py-2 text-sm font-medium text-white transition hover:border-rose-400"
+            >
+              Unsubscribe
+            </button>
+          </div>
         </form>
         {unsubStatus && (
           <p className="mt-2 flex items-center gap-1.5 text-xs text-[#d3f372]">

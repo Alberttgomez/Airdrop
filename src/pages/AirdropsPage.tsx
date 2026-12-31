@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Filter, Search, X } from 'lucide-react';
 import type {
   AdSenseSettings,
@@ -76,13 +76,41 @@ export function AirdropsPage({
     canonicalPath: '/airdrops',
   });
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedChain, setSelectedChain] = useState<string>('All');
-  const [selectedStatus, setSelectedStatus] = useState<string>('All');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedCost, setSelectedCost] = useState<string>('All');
-  const [selectedRewardStatus, setSelectedRewardStatus] = useState<string>('All');
-  const [sortBy, setSortBy] = useState<SortOption>('most-popular');
+  const initialParams = useMemo(() => new URLSearchParams(window.location.search), []);
+  const [searchQuery, setSearchQuery] = useState(() => initialParams.get('q') || '');
+  const [selectedChain, setSelectedChain] = useState<string>(() => initialParams.get('chain') || 'All');
+  const [selectedStatus, setSelectedStatus] = useState<string>(() => initialParams.get('status') || 'All');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => initialParams.get('category') || 'All');
+  const [selectedCost, setSelectedCost] = useState<string>(() => initialParams.get('cost') || 'All');
+  const [selectedRewardStatus, setSelectedRewardStatus] = useState<string>(() => initialParams.get('reward') || 'All');
+  const [sortBy, setSortBy] = useState<SortOption>(
+    () => (initialParams.get('sort') as SortOption) || 'most-popular'
+  );
+
+  // Sync airdrop filter state to URL query parameters so links are shareable & Back restores filters
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (selectedChain !== 'All') params.set('chain', selectedChain);
+    if (selectedStatus !== 'All') params.set('status', selectedStatus);
+    if (selectedCategory !== 'All') params.set('category', selectedCategory);
+    if (selectedCost !== 'All') params.set('cost', selectedCost);
+    if (selectedRewardStatus !== 'All') params.set('reward', selectedRewardStatus);
+    if (sortBy !== 'most-popular') params.set('sort', sortBy);
+    const qs = params.toString();
+    const nextUrl = qs ? `/airdrops?${qs}` : '/airdrops';
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState({}, '', nextUrl);
+    }
+  }, [
+    searchQuery,
+    selectedChain,
+    selectedStatus,
+    selectedCategory,
+    selectedCost,
+    selectedRewardStatus,
+    sortBy,
+  ]);
 
   const activeProjects = useMemo(() => projects.filter((p) => !p.archived), [projects]);
 
@@ -196,7 +224,9 @@ export function AirdropsPage({
     setSelectedCategory('All');
     setSelectedCost('All');
     setSelectedRewardStatus('All');
+    setSortBy('most-popular');
     onSetShowFavoritesOnly(false);
+    window.history.replaceState({}, '', '/airdrops');
   };
 
   const activeGridProjects = useMemo(

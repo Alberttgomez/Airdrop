@@ -480,65 +480,64 @@ export function GuideDetailPage({
       </div>
 
       <article className="t-card overflow-hidden rounded-2xl">
-        {guide.imageUrl && (
-          <figure className="border-b border-white/10 bg-[#141713]">
-            <OptimizedImage
-              src={guide.imageUrl}
-              alt={guide.imageAlt || guide.title}
-              priority
-            />
-            {guide.imageCredit && (
-              <figcaption className="px-6 py-2 font-mono text-[10px] text-[#9a9a9a]">
-                {guide.imageAlt} — Credit: {guide.imageCredit}
-              </figcaption>
-            )}
-          </figure>
-        )}
-
-        <div className="space-y-8 p-7 sm:p-10">
-          <header className="border-b border-white/10 pb-6">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#9a9a9a]">
-              <span className="inline-flex items-center gap-1 text-[#d3f372]">
+        <div className="space-y-7 p-6 sm:p-10">
+          {/* Headline-First Header: Group -> H1 -> Dek -> Byline/Date -> Hero Image */}
+          <header className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[#b0b5ae]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#d3f372]/40 bg-[#d3f372]/10 px-3 py-1 text-[#d3f372]">
                 <BookOpen className="h-3.5 w-3.5" />
                 {guide.group ? guide.group.toUpperCase() : 'RESEARCH GUIDE'}
               </span>
               {guide.isSafety && (
-                <>
-                  <span>•</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-300">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    SAFETY
-                  </span>
-                </>
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  SAFETY
+                </span>
               )}
-              <span>•</span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
                 {guide.readTime}
+              </span>
+            </div>
+
+            <h1 className="font-display text-[28px] font-medium leading-[1.15] text-white sm:text-4xl">
+              {guide.title}
+            </h1>
+            <p className="text-base leading-relaxed text-[#d8dad6] sm:text-lg">
+              {guide.dek || guide.description}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 font-mono text-xs text-[#b0b5ae]">
+              <span>
+                By{' '}
+                <AppLink
+                  href="/author/albert-gomez"
+                  onNavigate={onNavigate}
+                  className="text-white underline hover:text-[#d3f372]"
+                >
+                  {guide.editor}
+                </AppLink>
               </span>
               <span>•</span>
               <span>Published {formatUtcDateTime(guide.publishedAt)}</span>
               <span>•</span>
               <span>Updated {formatUtcDateTime(guide.updatedAt)}</span>
             </div>
-
-            <h1 className="mt-3 font-display text-3xl font-medium leading-tight text-white sm:text-4xl">
-              {guide.title}
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-[#cecece]">
-              {guide.dek || guide.description}
-            </p>
-            <p className="mt-3 font-mono text-[11px] text-[#9a9a9a]">
-              By{' '}
-              <AppLink
-                href="/author/albert-gomez"
-                onNavigate={onNavigate}
-                className="text-white underline hover:text-[#d3f372]"
-              >
-                {guide.editor}
-              </AppLink>
-            </p>
           </header>
+
+          {guide.imageUrl && (
+            <figure className="overflow-hidden rounded-xl border border-white/10 bg-[#141713]">
+              <OptimizedImage
+                src={guide.imageUrl}
+                alt={guide.imageAlt || guide.title}
+                priority
+              />
+              {guide.imageCredit && (
+                <figcaption className="px-4 py-2.5 font-mono text-xs text-[#b0b5ae]">
+                  {guide.imageAlt} — Credit: {guide.imageCredit}
+                </figcaption>
+              )}
+            </figure>
+          )}
 
           {guide.keyPoints && guide.keyPoints.length > 0 && (
             <section className="rounded-xl border border-[#d3f372]/30 bg-[#121710] p-5 sm:p-6">

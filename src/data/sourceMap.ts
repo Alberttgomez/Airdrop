@@ -1342,19 +1342,35 @@ export const ARTICLE_SOURCE_MAP: Record<string, ArticleSourceEntry> = {
   }
 };
 
+function cleanSourceSummary(raw: string): string {
+  return raw
+    .replace(/^Secondary coverage or analysis cited for context:\s*/i, '')
+    .replace(/^Official\/primary reference cited for this story:\s*/i, '')
+    .replace(/^Secondary coverage or reference cited for context:\s*/i, '')
+    .trim();
+}
+
 export function getArticleSources(
   slug: string,
   fallback: { label: string; url: string }[]
 ): ArticleSourceEntry {
   const entry = ARTICLE_SOURCE_MAP[slug];
-  if (entry) return entry;
+  if (entry) {
+    return {
+      sectionLabel: entry.sectionLabel,
+      sources: entry.sources.map((s) => ({
+        ...s,
+        summary: cleanSourceSummary(s.summary),
+      })),
+    };
+  }
   return {
     sectionLabel: 'Sources & Further Reading',
     sources: fallback.map((s) => ({
       label: s.label,
       url: s.url,
       isPrimary: false,
-      summary: `Secondary coverage or reference cited for context: ${s.label}.`,
+      summary: s.label,
     })),
   };
 }

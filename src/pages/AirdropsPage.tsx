@@ -255,9 +255,22 @@ export function AirdropsPage({
             but rewards are often unconfirmed or points-only—listing verification never guarantees a
             token allocation or profit.
           </p>
-          <p className="mt-2 font-mono text-xs text-[#9a9a9a]">
-            Showing <strong className="text-white">{activeGridProjects.length}</strong> active/upcoming
-            listings · {endedGridProjects.length} ended archived below
+          <p className="mt-2 font-mono text-xs text-[#b0b5ae]">
+            {hasActiveFilter ? (
+              <>
+                Showing <strong className="text-white">{filteredProjects.length}</strong> matching
+                listing{filteredProjects.length === 1 ? '' : 's'}
+                {selectedStatus !== 'ENDED' && activeGridProjects.length !== filteredProjects.length
+                  ? ` (${activeGridProjects.length} active/upcoming)`
+                  : ''}
+              </>
+            ) : (
+              <>
+                Showing <strong className="text-white">{activeGridProjects.length}</strong>{' '}
+                active/upcoming listings · {activeProjects.filter((p) => p.status === 'ENDED').length}{' '}
+                ended archived below
+              </>
+            )}
           </p>
         </div>
 

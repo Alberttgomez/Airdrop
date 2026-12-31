@@ -3,7 +3,7 @@ export function RouteSkeleton({ variant = 'grid' }: { variant?: 'grid' | 'articl
     <div
       aria-busy="true"
       aria-label="Loading page content"
-      className="mx-auto min-h-[88vh] max-w-[1280px] space-y-8 px-5 py-10 sm:px-8 lg:px-12"
+      className="mx-auto min-h-[100vh] max-w-[1280px] space-y-8 px-5 py-10 sm:px-8 lg:px-12"
       style={{ overflowAnchor: 'none' }}
     >
       {/* Header Skeleton */}

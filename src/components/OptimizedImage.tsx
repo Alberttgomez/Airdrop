@@ -9,8 +9,9 @@ interface OptimizedImageProps {
 
 /**
  * 16:9 hero/card image with explicit dimensions to prevent CLS,
- * subtle dark-emerald skeleton background instead of pure black flash,
- * eager + high-priority loading above the fold, and lazy loading below.
+ * subtle dark-emerald placeholder background, graceful fallback on error
+ * (never leaves a pure black block), and immediate visibility so fades
+ * can never stall into empty rectangles.
  */
 export function OptimizedImage({
   src,
@@ -19,28 +20,40 @@ export function OptimizedImage({
   className = '',
 }: OptimizedImageProps) {
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#141713] via-[#10130f] to-[#1a1f16]">
-      {!loaded && (
+    <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#141913] via-[#0f130e] to-[#192016]">
+      {(!loaded || failed) && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-[#d3f372]/[0.06] to-transparent"
+          className={`absolute inset-0 flex items-center justify-center p-4 text-center ${
+            !failed ? 'skeleton-shimmer' : ''
+          }`}
+        >
+          {failed && (
+            <span className="font-mono text-xs uppercase tracking-wider text-[#b0b5ae]">
+              Dropty Editorial Graphic
+            </span>
+          )}
+        </div>
+      )}
+      {!failed && (
+        <img
+          src={src}
+          alt={alt}
+          width={1280}
+          height={720}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`relative h-full w-full object-cover transition-opacity duration-200 ${
+            loaded ? 'opacity-100' : 'opacity-[0.01]'
+          } ${className}`}
         />
       )}
-      <img
-        src={src}
-        alt={alt}
-        width={1280}
-        height={720}
-        loading={priority ? 'eager' : 'lazy'}
-        decoding={priority ? 'sync' : 'async'}
-        fetchPriority={priority ? 'high' : 'auto'}
-        onLoad={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition-opacity duration-300 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        } ${className}`}
-      />
     </div>
   );
 }

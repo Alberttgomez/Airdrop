@@ -292,17 +292,16 @@ export function MarketsPage({
           <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
             Live Cryptocurrency <span className="text-[#d3f372]">Markets.</span>
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#cecece]">
-            Real-time USD prices, 24-hour moves, market cap, and trading volume for leading
-            networks. Cached for reliability; informational only.
+          <p className="mt-2 max-w-2xl text-sm text-[#d8dad6]">
+            USD prices, 24-hour moves, market cap, and trading volume for leading networks. Updated
+            every minute via CoinGecko; informational only.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#9a9a9a]">
+        <div className="flex items-center gap-3 text-xs text-[#b0b5ae]">
           {marketData && (
-            <span className="font-mono text-[11px]">
-              Cached for {marketData.cacheTtlSeconds ?? 90}s · Updated{' '}
-              {formatUtcTime(marketData.lastUpdated)} · USD
+            <span className="font-mono text-xs">
+              Updated every minute · via CoinGecko · {formatUtcTime(marketData.lastUpdated)} · USD
             </span>
           )}
           <button

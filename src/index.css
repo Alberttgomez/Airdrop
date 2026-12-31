@@ -130,18 +130,21 @@
   animation: skeletonShimmer 1.8s ease-in-out infinite;
 }
 
-/* Gentle route page fade-in (180ms ease-out, zero layout shift) */
+/* Gentle route page transition — content is ALWAYS visible (never opacity: 0 stuck black screen) */
 @keyframes pageFadeIn {
   from {
-    opacity: 0;
+    opacity: 0.96;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .animate-fade-slide {
-  animation: pageFadeIn 0.2s ease-out forwards;
+  opacity: 1;
+  animation: pageFadeIn 0.18s ease-out;
 }
 
 /* Scroll reveal utility */

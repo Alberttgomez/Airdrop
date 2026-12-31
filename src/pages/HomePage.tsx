@@ -221,8 +221,8 @@ export function HomePage({
     [featuredLead?.id, ...latestStories.map((a) => a.id)].filter((id): id is string => Boolean(id))
   );
   const todayWireStories = !query
-    ? publishedArticles.filter((a) => !shownHeroIds.has(a.id)).slice(0, 5)
-    : matchingArticles.slice(0, 5);
+    ? publishedArticles.filter((a) => !shownHeroIds.has(a.id)).slice(0, 7)
+    : matchingArticles.slice(0, 7);
 
   return (
     <main className="relative overflow-hidden">
@@ -571,29 +571,46 @@ export function HomePage({
 
         {matchingArticles.length > 0 ? (
           <div className="mt-7 grid gap-6 lg:grid-cols-12">
-            {/* Today in Crypto Headline Wire (3–5 short headlines with UTC times) */}
-            <div className="rounded-2xl border border-white/12 bg-[#0f100f] p-5 lg:col-span-4">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
-                Today in Crypto
-              </h3>
-              <ul className="mt-4 divide-y divide-white/10">
-                {todayWireStories.map((story) => (
-                  <li key={story.id} className="py-3 first:pt-0 last:pb-0">
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#9a9a9a]">
-                      <span className="text-[#d3f372]">{story.category}</span>
-                      <span>·</span>
-                      <span>{formatUtcDateTime(story.publishedAt)}</span>
-                    </div>
-                    <AppLink
-                      href={`/news/${story.slug}`}
-                      onNavigate={onNavigate}
-                      className="mt-1 block text-sm font-medium leading-snug text-white hover:text-[#d3f372]"
-                    >
-                      {story.headline}
-                    </AppLink>
-                  </li>
-                ))}
-              </ul>
+            {/* Today in Crypto Headline Wire (strictly newest-first, no duplicates, balanced height) */}
+            <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#0f100f] p-5 lg:col-span-4">
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                  Today in Crypto
+                </h3>
+                <ul className="mt-4 divide-y divide-white/10">
+                  {todayWireStories.map((story) => (
+                    <li key={story.id} className="py-3 first:pt-0 last:pb-0">
+                      <div className="flex items-center gap-2 font-mono text-[11px] text-[#b0b5ae]">
+                        <span className="truncate text-[#d3f372]">{story.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="shrink-0">{formatUtcDateTime(story.publishedAt)}</span>
+                      </div>
+                      <AppLink
+                        href={`/news/${story.slug}`}
+                        onNavigate={onNavigate}
+                        className="mt-1 line-clamp-2 block text-sm font-medium leading-snug text-white hover:text-[#d3f372]"
+                      >
+                        {story.headline}
+                      </AppLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <p className="text-xs leading-relaxed text-[#b0b5ae]">
+                  Chronological wire of our latest published stories, excluding the lead and
+                  featured cards beside this column.
+                </p>
+                <AppLink
+                  href="/news"
+                  onNavigate={onNavigate}
+                  className="mt-2 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[#d3f372] hover:underline"
+                >
+                  <span>Browse all {publishedArticles.length} stories</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </AppLink>
+              </div>
             </div>
 
             {/* Latest News Cards with Hero Images */}
@@ -617,12 +634,11 @@ export function HomePage({
                       />
                     </AppLink>
                     <div className="p-5 pb-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9a9a9a]">
-                        <span className="text-[#d3f372]">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#b0b5ae]">
+                        <span className="truncate text-[#d3f372]">
                           {story.category}
-                          {story.subcategory ? ` · ${story.subcategory}` : ''}
                         </span>
-                        <span>{formatUtcDateTime(story.publishedAt)}</span>
+                        <span className="shrink-0">{formatUtcDateTime(story.publishedAt)}</span>
                       </div>
                       <h3 className="mt-2 font-display text-lg font-medium leading-snug text-white">
                         <AppLink
@@ -732,38 +748,69 @@ export function HomePage({
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {EDITORIAL_GUIDES.map((guide) => (
-                <article key={guide.slug} className="t-card rounded-2xl p-5">
-                  <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
-                    <span className="text-[#d3f372]">{guide.readTime}</span>
-                    <span>Updated {formatUtcDate(guide.updatedAt)}</span>
-                  </div>
-                  <h3 className="mt-1.5 font-display text-base font-medium text-white">
+              {EDITORIAL_GUIDES.filter((g) => Boolean(g.imageUrl))
+                .slice(0, 5)
+                .map((guide) => (
+                  <article
+                    key={guide.slug}
+                    className="t-card group flex flex-col justify-between overflow-hidden rounded-2xl"
+                  >
                     <AppLink
                       href={guide.path}
                       onNavigate={onNavigate}
+                      className="block overflow-hidden border-b border-white/10"
+                    >
+                      <OptimizedImage
+                        src={guide.imageUrl!}
+                        alt={guide.imageAlt || guide.title}
+                        className="transition duration-300 group-hover:scale-[1.03]"
+                      />
+                    </AppLink>
+                    <div className="p-4">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#b0b5ae]">
+                        <span className="text-[#d3f372]">{guide.readTime}</span>
+                        <span className="shrink-0">Updated {formatUtcDate(guide.updatedAt)}</span>
+                      </div>
+                      <h3 className="mt-1.5 line-clamp-2 font-display text-base font-medium text-white">
+                        <AppLink
+                          href={guide.path}
+                          onNavigate={onNavigate}
+                          className="hover:text-[#d3f372]"
+                        >
+                          {guide.shortTitle}
+                        </AppLink>
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-xs text-[#d8dad6]">{guide.description}</p>
+                    </div>
+                  </article>
+                ))}
+              <article className="t-card-lime group flex flex-col justify-between overflow-hidden rounded-2xl">
+                <AppLink
+                  href="/safety-guide"
+                  onNavigate={onNavigate}
+                  className="block overflow-hidden border-b border-white/10"
+                >
+                  <OptimizedImage
+                    src="/research/airdrop-safety-simulator.webp"
+                    alt="Split interface illustrating a safe wallet connection contrasted with a suspicious simulated approval warning."
+                    className="transition duration-300 group-hover:scale-[1.03]"
+                  />
+                </AppLink>
+                <div className="p-4">
+                  <span className="font-mono text-[11px] text-[#d3f372]">Interactive Lab · Safety</span>
+                  <h3 className="mt-1.5 font-display text-base font-medium text-white">
+                    <AppLink
+                      href="/safety-guide"
+                      onNavigate={onNavigate}
                       className="hover:text-[#d3f372]"
                     >
-                      {guide.shortTitle}
+                      Airdrop Safety &amp; Phishing Lab
                     </AppLink>
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs text-[#9a9a9a]">{guide.description}</p>
-                </article>
-              ))}
-              <article className="t-card-lime rounded-2xl p-5">
-                <span className="font-mono text-[10px] text-[#d3f372]">Interactive Lab</span>
-                <h3 className="mt-1.5 font-display text-base font-medium text-white">
-                  <AppLink
-                    href="/safety-guide"
-                    onNavigate={onNavigate}
-                    className="hover:text-[#d3f372]"
-                  >
-                    Airdrop Safety &amp; Phishing Lab
-                  </AppLink>
-                </h3>
-                <p className="mt-1.5 line-clamp-2 text-xs text-[#cecece]">
-                  Compare read-only wallet connects against simulated malicious approvals.
-                </p>
+                  <p className="mt-1 line-clamp-2 text-xs text-[#d8dad6]">
+                    Compare read-only wallet connects against simulated malicious approvals.
+                  </p>
+                </div>
               </article>
             </div>
           </div>

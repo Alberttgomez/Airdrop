@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0c0b"/>
+      <stop offset="100%" stop-color="#131712"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.76" cy="0.46" r="0.52">
+      <stop offset="0%" stop-color="#d3f372" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#d3f372" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 150 H1200 M0 315 H1200 M0 480 H1200 M300 0 V630 M600 0 V630 M900 0 V630"/>
+  </g>
+  <g transform="translate(740 135)">
+    
+      <circle cx="190" cy="165" r="95" fill="#141812" stroke="#d3f372" stroke-width="2.5"/>
+      <text x="190" y="162" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">10</text>
+      <text x="190" y="192" text-anchor="middle" fill="#d3f372" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">NETWORKS</text>
+      <circle cx="190" cy="52" r="10" fill="#d3f372"/>
+      <circle cx="288" cy="110" r="10" fill="#93c4ce"/>
+      <circle cx="288" cy="220" r="10" fill="#93c4ce"/>
+      <circle cx="190" cy="278" r="10" fill="#93c4ce"/>
+      <circle cx="92" cy="220" r="10" fill="#93c4ce"/>
+      <circle cx="92" cy="110" r="10" fill="#93c4ce"/>
+    
+  </g>
+  <rect x="76" y="112" width="304" height="36" rx="18" fill="#d3f372" fill-opacity="0.13" stroke="#d3f372" stroke-opacity="0.45"/>
+  <text x="228" y="135" text-anchor="middle" fill="#d3f372" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.4">DEFI · RWAs / TOKENIZATION</text>
+  <text x="76" y="250" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600">Tokenized Treasury Fund</text>
+  <text x="76" y="308" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="600">Reaches Tenth Network</text>
+  <text x="76" y="372" fill="#a1a1aa" font-family="Inter, Arial, sans-serif" font-size="21">ADI Chain Launch in Abu Dhabi · Qualified Investors Only</text>
+  <text x="76" y="535" fill="#d3f372" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="2">DROPTY EDITORIAL</text>
+</svg>

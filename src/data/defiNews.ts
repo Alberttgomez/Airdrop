@@ -1,0 +1,436 @@
+import type { NewsArticle } from '../types';
+
+export const DEFI_NEWS_ARTICLES: NewsArticle[] = [
+  {
+    id: 'news-defi-judge-pauses-stock-perpetuals',
+    slug: 'judge-pauses-single-stock-perpetuals-cftc-sec',
+    headline: 'A U.S. Judge Paused Single-Stock Perpetuals. The Fight Is Really About Who Regulates Them',
+    seoTitle: 'A U.S. Judge Paused Single-Stock Perpetuals. The Fight Is Really About Who Regulates Them',
+    metaDescription:
+      'A U.S. judge paused CFTC approvals for single-stock perpetuals on Kalshi, Coinbase and Bitnomial. What the preliminary ruling covers, what it does not, and the January 5 deadline.',
+    dek: 'A Manhattan judge suspended the CFTC approvals that let Kalshi, Coinbase Derivatives and Bitnomial list perpetual contracts on individual stocks, finding they are likely security-based swaps under SEC jurisdiction. The CFTC says it will appeal.',
+    summary:
+      'A federal judge has paused U.S. single-stock perpetuals on Kalshi, Coinbase Derivatives and Bitnomial. The ruling is preliminary, covers only stock perpetuals, and sets up an appeal over which regulator owns the product.',
+    keyPoints: [
+      'On 29 December, U.S. District Judge Lorna G. Schofield granted a preliminary injunction suspending CFTC approvals for single-stock perpetuals on Kalshi, Coinbase Derivatives, and Bitnomial.',
+      'The CFTC has until 5 January 2027 to comply and plans to appeal; the court found the contracts are likely security-based swaps under SEC jurisdiction.',
+      'The preliminary ruling covers single-stock perpetuals only—it does not ban crypto perpetuals, prediction markets, or spot trading.',
+    ],
+    body: [
+      'Perpetual contracts built the modern crypto derivatives market. In the United States, regulators spent 2026 deciding how much of that market can operate onshore. On 29 December, a federal judge in Manhattan drew a line — not around crypto perpetuals, but around perpetuals tied to individual stocks.',
+      "U.S. District Judge Lorna G. Schofield granted a preliminary injunction suspending the Commodity Futures Trading Commission's 3 November approvals that allowed Kalshi, Coinbase Derivatives and Bitnomial to list single-stock perpetual contracts. The case, Capital Markets Alliance Association v. CFTC (No. 1:26-cv-09608), was brought by a trade group whose members include Cboe Global Markets and Citadel Securities. The CFTC and its chairman, Michael Selig, have until 5 January 2027 to comply, and Selig has said the agency will appeal.",
+      'The legal question is classification. The CFTC treated the contracts as stock futures. Judge Schofield found they are likely security-based swaps instead, which would put them under the Securities and Exchange Commission. A defining feature of a perpetual is that it has no fixed expiration date and no delivery obligation, and the court was not persuaded that such a contract fits the statutory definition of a future. The judge also warned about leverage: even small price swings in the underlying stock could wipe out posted margin and trigger forced liquidation, exposing retail traders to more leverage than they could take in the stock itself.',
+      "This was not a theoretical product. Kalshi launched its single-stock perpetuals on 3 November, the day the approvals took effect, and the court order notes more than $10.75 billion in notional trading volume during November alone, according to reporting on the opinion. Bitnomial followed on 7 December and Coinbase Derivatives on 15 December. The injunction therefore interrupts a live, fast-growing market, and the order does not spell out in public reporting exactly what happens to open positions. Anyone holding one of these contracts should follow their platform's official notices rather than social media summaries.",
+      "Scope matters. The ruling covers single-stock perpetuals only. It does not ban crypto perpetuals, prediction markets or spot trading, and it does not name offshore venues. A separate lawsuit, brought by CME in June, challenges the CFTC's treatment of bitcoin perpetuals and remains pending. Meanwhile, on 22 December, Chairman Selig directed CFTC staff to draft rules for crypto perpetual contracts and tokenized collateral under the agency's existing authority. That work is drafting only: no proposed text, timetable or new approval exists yet.",
+    ],
+    whyItMatters:
+      'For DeFi readers, the lesson is that "perpetuals are coming onshore" is not one decision but many, product by product and regulator by regulator. A bitcoin perpetual, a stock perpetual and a tokenized-stock product can each land in a different legal bucket. Platforms building U.S. access, and traders assuming it will arrive on a schedule, now have a court-tested reminder that jurisdiction comes first. The appeal will help define how far the CFTC can go without new legislation.',
+    category: 'DeFi',
+    subcategory: 'Perpetuals / Regulation',
+    tags: ['perpetuals', 'CFTC', 'SEC', 'Kalshi', 'Coinbase', 'Bitnomial', 'regulation'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T13:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'High',
+    editorialNote:
+      'Court order, case number, compliance deadline, and launch dates are consistently reported by Reuters via Channel News Asia and Cointelegraph; characterizations are attributed to reporting on the preliminary order.',
+    featuredImageUrl: '/news/defi-stock-perps-court.svg',
+    featuredImageAlt: 'A federal courthouse in Manhattan, where a judge paused single-stock perpetual approvals.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: 'Channel News Asia (Reuters) — US judge blocks Kalshi, Coinbase stock perpetuals', url: 'https://www.channelnewsasia.com/business/us-judge-blocks-kalshi-coinbase-stock-perpetuals-6741961' },
+      { label: 'Cointelegraph — US Judge Suspends CFTC Approvals for Stock Perpetuals', url: 'https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi' },
+      { label: 'ReadWrite — Judge freezes CFTC approvals of single-stock perpetuals', url: 'https://readwrite.com/judge-freezes-cftc-approvals-of-kalshi-coinbase-and-bitnomial-single-stock-perpetuals/' },
+    ],
+    relatedSlugs: [
+      'sec-staff-onchain-lending-pools-statement-narrow',
+      'washington-crypto-rulebook-2026-clarity-act-sec-cftc-2027',
+    ],
+  },
+  {
+    id: 'news-defi-nydfs-final-stablecoin-rule',
+    slug: 'new-york-final-stablecoin-rule-january-18-genius-act',
+    headline: 'New York Finalized Its Stablecoin Rule. January 18 Is the Date to Watch',
+    seoTitle: 'New York Finalized Its Stablecoin Rule. January 18 Is the Date to Watch',
+    metaDescription:
+      'New York adopted final stablecoin rules effective January 18, 2027 under the GENIUS Act. What 23 NYCRR Part 202 requires on reserves, redemption and listings.',
+    dek: 'New York adopted its final payment-stablecoin regulation on 30 December, aligned with the federal GENIUS Act. Both take effect on 18 January 2027, with a one-year transition for existing licensed issuers.',
+    summary:
+      "New York's final stablecoin rule, 23 NYCRR Part 202, takes effect January 18, 2027 alongside the federal GENIUS Act. Reserves, redemption, listing guidance and the one-year transition, explained plainly.",
+    keyPoints: [
+      'NYDFS adopted 23 NYCRR Part 202 on 30 December 2026, taking effect 18 January 2027 alongside the federal GENIUS Act.',
+      'Core requirements include 1:1 permitted reserve backing, monthly public reserve reports with independent accounting review, and redemption within two business days.',
+      'Existing New York-licensed issuers have a 12-month transition window, while federal substantial-similarity certification for the state supervisory track remains pending.',
+    ],
+    body: [
+      'Stablecoins are the dollars of DeFi, and in 2027 they become regulated dollars in the United States. The latest step came on 30 December, when the New York State Department of Financial Services adopted its final payment-stablecoin regulation, 23 NYCRR Part 202. It takes effect on 18 January 2027 — the same day as the federal GENIUS Act — and the adopted text is due to appear in the New York State Register on 13 January.',
+      'New York was the early mover on stablecoins, with guidance dating to June 2022. Part 202 replaces that guidance with a formal rule aligned to the federal framework. According to reporting on the adopted text, the core requirements are the ones that matter to holders: 1:1 reserve backing in permitted assets, monthly public reserve reporting with independent accounting review, and redemption no later than two business days after a request. Reserve rules borrow from the federal OCC framework, including limits on concentration with a single counterparty outside the U.S. government and qualifying custodians.',
+      'Issuers already licensed in New York do not need a fresh approval for a coin DFS has already cleared, but they must comply in full within 12 months of the effective date. DFS also updated its coin-listing guidance: from 18 January, licensed virtual-currency businesses with DFS-approved listing policies can self-certify GENIUS-compliant payment stablecoins with notice to the department, instead of waiting for each coin to be individually approved.',
+      "One piece is not finished. For New York to keep supervising issuers under the state route, a federal committee must find the state's rules substantially similar to the national ones. DFS says it is preparing that certification filing and expects expedited review, but the committee had not opened submissions when the rule was adopted. Approval is expected, not granted, and the state route has a size ceiling for issuers under the Treasury principles adopted on 23 December.",
+      "The scale explains the attention. DeFiLlama put total stablecoin supply at about $277 billion on 29 December, with USDT around $169 billion and USDC around $69 billion. Most of that supply sits outside New York's licensing perimeter today, which is precisely what the GENIUS framework is designed to change over time.",
+    ],
+    whyItMatters:
+      'For DeFi users, stablecoin regulation is not abstract. Reserve quality, redemption rights and listing rules decide whether the dollar token in a lending pool or DEX is a claim you can actually enforce. January 18 will not transform the market overnight — transition periods run for a year — but it starts the clock. Readers should expect issuers and exchanges to publish compliance updates through January, and should treat any claim of being "GENIUS compliant" before the framework is operating as marketing until a regulator confirms it.',
+    category: 'DeFi',
+    subcategory: 'Stablecoins / Regulation',
+    tags: ['stablecoins', 'NYDFS', 'GENIUS Act', 'regulation', 'reserves', 'redemption'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T14:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'High',
+    editorialNote:
+      'Rule details are attributed to consistent NYDFS adoption reporting; DeFiLlama stablecoin supply figures ($277B total) are a dated 29 Dec 2026 snapshot.',
+    featuredImageUrl: '/news/defi-nydfs-stablecoin.svg',
+    featuredImageAlt: "Lower Manhattan financial district, home of New York's financial regulator.",
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: 'Coindaro — NYDFS stablecoin regulation adopted under GENIUS Act', url: 'https://www.coindaro.com/nydfs-stablecoin-regulation-genius-act-final/' },
+      { label: 'VASP Tracker — NYDFS Adopts 23 NYCRR Part 202 Stablecoin Rule', url: 'https://vasptracker.com/en/news/2026-12-30-nydfs-adopts-23-nycrr-part-202-stablecoin-regulation-genius-act-coin-listing-guidance/' },
+      { label: 'OnchainBeat — New York adopts final stablecoin rule, effective Jan 18', url: 'https://onchainbeat.com/news/2026/12/new-york-adopts-final-stablecoin-rule-effective-january-18/' },
+      { label: 'The Disruption Continuum — Stablecoin supply snapshot (29 Dec 2026)', url: 'https://www.thedisruptioncontinuum.channel/crypto-blockchain-daily-2026-12-30/' },
+    ],
+    relatedSlugs: [
+      'ether-digital-commodity-regulation-2027-clarity-genius',
+      'stablecoin-rails-back-office-global-payments',
+    ],
+  },
+  {
+    id: 'news-defi-aave-frozen-loans-unwind',
+    slug: 'aave-frozen-staking-loans-unwind-proposal-477-million',
+    headline: 'Aave Is Planning a Slow Exit From $477 Million of Frozen Staking Loans',
+    seoTitle: 'Aave Is Planning a Slow Exit From $477 Million of Frozen Staking Loans',
+    metaDescription:
+      'LlamaRisk proposed unwinding $476.9M of frozen osETH and rsETH loans on Aave V3 Core. The staged mechanism, timeline and what still needs a vote.',
+    dek: 'LlamaRisk has proposed a staged unwind of leveraged loans backed by osETH and rsETH on Aave V3 Core. It is a proposal open for feedback, not an approved change — and the design is deliberately gradual.',
+    summary:
+      'Aave risk adviser LlamaRisk wants to unwind $476.9 million of leveraged osETH and rsETH loans over months, not days. How the price freeze and threshold steps would work, and what is not decided yet.',
+    keyPoints: [
+      'On 28 December, LlamaRisk posted an ARFC governance proposal (not yet voted or approved) to gradually unwind $476.9M of debt backed by frozen osETH and rsETH on Aave V3 Core (25 Dec snapshot).',
+      'The proposed design sets CAPO annual exchange-rate growth to 0%, exits E-Mode at elevated standalone thresholds (93.5% and 94%), and steps thresholds down gradually over months.',
+      'As of 25 December, nine wallets held 99.9% of supplied rsETH on Core, making issuer redemptions rather than thin DEX pools the primary exit path.',
+    ],
+    body: [
+      "DeFi lending risk rarely arrives as a single crash. More often it sits in a market for months, growing quietly, until someone has to design the exit. That is the situation on Aave V3 Core, Aave's main Ethereum market, where two frozen staking tokens still back $476.9 million of debt.",
+      "The tokens are StakeWise's osETH and Kelp DAO's rsETH. Both were frozen as collateral on 28 November 2026 through AIP 545, so no new debt can be opened against them. But freezing stops new loans; it does not close old ones. Almost all of the remaining debt is WETH borrowed in leveraged loops — borrow ether against a staking token, stake or restake it, repeat — and those loops stay open as long as they remain profitable. LlamaRisk, a risk provider funded in part by the Aave DAO, posted a request for comment on 28 December proposing to wind them down in stages.",
+      'The mechanism has three parts. First, Aave would freeze the exchange rates it uses to price five frozen staking and restaking tokens — osETH, rsETH, rETH, ETHx and ezETH — by setting the yearly growth of its CAPO price cap to 0%. Collateral values would stop rising with staking rewards while loan interest keeps accruing, so positions drift slowly toward liquidation instead of being pushed there overnight. LlamaRisk estimated the first osETH positions would become liquidatable about 53 days after execution at a 2.2% borrow rate, if borrowers take no action.',
+      "Second, osETH and rsETH would leave their efficiency modes, which allow borrowing at a 95% liquidation threshold for correlated assets. To avoid liquidating anyone at the switch, their standalone thresholds would first rise to 93.5% and 94% respectively, with the liquidation bonus cut from 7.5% to 1%. Third, Aave's Risk Steward would lower thresholds in small steps — rsETH toward a floor of 89.5% over about seven months, rETH to 76% within the first month — assessing each step before executing it, without separate votes.",
+      "Concentration is the reason for care. As of 25 December, nine wallets held 99.9% of the rsETH supplied on Core, and StakeWise's Boost leveraged staking product accounted for $139.6 million of the $162.9 million in osETH-backed debt. Exits depend mainly on issuer redemptions rather than DEX liquidity, which is thin relative to position size. Separately, Aave voters approved Proposal 565 on 26 December with 99.18% support, authorizing up to 39,639 ETH from the treasury toward the deficit left by April's rsETH exploit. That is a different decision from the unwind, which still needs community feedback and an on-chain vote.",
+    ],
+    whyItMatters:
+      'This is what mature DeFi risk management looks like: no emergency pause, no sudden parameter shock, but a published schedule that gives large borrowers time to deleverage while protecting lenders. It is also a reminder that "frozen" collateral is not risk-free collateral. Anyone looping staking tokens on any lending market should read proposals like this as a template for how their own exit may one day be managed — gradually, publicly, and on the protocol\'s timetable.',
+    category: 'DeFi',
+    subcategory: 'Lending / Risk',
+    tags: ['Aave', 'lending', 'LlamaRisk', 'rsETH', 'osETH', 'liquid staking', 'risk'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T15:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'High',
+    editorialNote:
+      'Based on LlamaRisk’s primary ARFC post on the Aave governance forum (25 Dec 2026 debt snapshot); the unwind remains a proposal pending feedback and an on-chain vote.',
+    featuredImageUrl: '/news/defi-aave-unwind.svg',
+    featuredImageAlt: 'A gradual downward chart illustrating a staged loan unwind.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: 'LlamaRisk (Aave Forum) — [ARFC] Frozen LST and LRT Unwind on Aave V3 Core', url: 'https://governance.aave.com/t/arfc-frozen-lst-and-lrt-unwind-on-aave-v3-core/26862' },
+      { label: 'CoinMarketCap — Aave Plan Would Speed Unwind of $477M Staked Ethereum Loans', url: 'https://coinmarketcap.com/academy/article/aave-llamarisk-oseth-rseth-loan-unwind' },
+      { label: 'CryptoNews — LlamaRisk plans $477M rsETH, osETH unwind on Aave', url: 'https://cryptonews.com/news/llamarisk-aave-rseth-oseth-unwind-477m/' },
+    ],
+    relatedSlugs: [
+      'defi-lending-759-million-liquidations-29-cents-bad-debt',
+      'sec-staff-onchain-lending-pools-statement-narrow',
+      'ethereum-staking-exit-queue-million-eth-december-2026',
+    ],
+  },
+  {
+    id: 'news-defi-sec-staff-lending-pools',
+    slug: 'sec-staff-onchain-lending-pools-statement-narrow',
+    headline: 'SEC Staff Drew a Narrow Line Around Onchain Lending Pools',
+    seoTitle: 'SEC Staff Drew a Narrow Line Around Onchain Lending Pools',
+    metaDescription:
+      'The SEC staff statement on onchain lending pools covers only pools nobody can steer. The five controls that disqualify a pool and why it is not a blanket DeFi green light.',
+    dek: 'A December staff statement says certain permissionless lending pools do not involve the offer and sale of securities. The catch is in the word "certain": if anyone can change what lenders earn, the pool sits outside the statement.',
+    summary:
+      'SEC staff said narrowly defined permissionless lending pools are not securities offerings. Immutable code qualifies; governed pools that can change rates, collateral or fees generally do not. A staff view, not a rule.',
+    keyPoints: [
+      'A 16 December SEC Division of Corporation Finance staff statement says narrowly defined permissionless non-security lending pools do not involve securities offerings.',
+      'Pools fall outside the statement if anyone can adjust five parameters: interest-rate settings, borrowable/collateral assets, LTV thresholds, protocol fee shares, or asset migration.',
+      'The document is a non-binding staff view—not a Commission rule—and most actively governed lending markets fall back to facts-and-circumstances review.',
+    ],
+    body: [
+      "On 16 December, staff in the SEC's Division of Corporation Finance published a statement on onchain lending pools — the smart-contract markets where users supply crypto assets and others borrow against collateral. The headline version travelled fast: lending pools are not securities. The actual statement is narrower, and the details decide which protocols it helps.",
+      'The staff view is that "Covered Lending Pool Activities" in "Covered Lending Pools" do not involve the offer and sale of securities under the Securities Act or the Exchange Act. A covered pool is permissionless — anyone can supply or borrow without approval or identity checks — and it pools and lends non-security crypto assets. The statement walks through a typical design: one pool per asset, suppliers receiving pool tokens or ledger entries, borrowers posting collateral worth more than the loan, interest rates adjusting with utilization.',
+      'Two kinds of pool qualify. The first uses immutable smart contracts: fixed code nobody can change after deployment. The second uses contracts with access controls, but only where those controls do not let anyone take actions that materially affect what suppliers earn. The statement names five dials that disqualify a pool if someone can turn them: changing interest-rate settings; adding or removing borrowable or collateral assets; changing origination or liquidation loan-to-value thresholds; changing the share of interest the pool keeps; and moving pool assets to another pool.',
+      "That list describes how most large lending protocols actually operate. Aave, Morpho and Compound are governed systems where token holders and risk managers routinely adjust exactly those parameters — as Aave's current collateral unwind proposal demonstrates. Under the staff framework, those pools do not get the statement's comfort; they fall back to a facts-and-circumstances analysis. The statement also does not address tokenized securities, assets subject to an investment contract, marketing of pools, or status under the Investment Company Act and Investment Advisers Act. It declines to say whether governance timelocks change the analysis.",
+      'Two legal cautions belong in every summary. This is a staff statement, not a Commission rule: the SEC has neither approved nor disapproved it, and it has no legal force or effect. And the staff warn their view is not dispositive for any specific activity, because different facts can lead to a different conclusion.',
+    ],
+    whyItMatters:
+      'The statement still matters. It gives builders a staff-described path to design lending markets that do not require securities registration — but the price of that path is giving up control. Protocols that want governance, risk management and upgradability keep them, and keep the legal uncertainty too. For users, the practical takeaway is to distrust any headline claiming DeFi lending received a blanket green light. What arrived in December was a map of one narrow, permissionless corner of it.',
+    category: 'DeFi',
+    subcategory: 'Lending / Regulation',
+    tags: ['SEC', 'lending', 'regulation', 'DeFi', 'securities', 'governance'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T16:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'Medium-High',
+    editorialNote:
+      'Scope and disqualifying controls are attributed to consistent legal summaries of the 16 Dec 2026 SEC staff statement; the statement has no binding legal force.',
+    featuredImageUrl: '/news/defi-sec-lending-pools.svg',
+    featuredImageAlt: 'A federal building in Washington, D.C.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: 'JD Supra — SEC Staff Provides Clarity on Onchain Lending Pools', url: 'https://www.jdsupra.com/legalnews/sec-staff-provides-clarity-on-the-8272865' },
+      { label: "Cogent Law — SEC Staff: Onchain Lending Pools Aren't Securities", url: 'https://cogentlaw.com/latest-news/sec-staff-statement-onchain-lending-pools' },
+      { label: 'Asymmetric Analytics — SEC staff statement on lending pools with no one at the controls', url: 'https://www.asymmetric-analytics.com/news/2026-12-17-sec-staff-onchain-lending-pools' },
+    ],
+    relatedSlugs: [
+      'aave-frozen-staking-loans-unwind-proposal-477-million',
+      'ether-digital-commodity-regulation-2027-clarity-genius',
+      'judge-pauses-single-stock-perpetuals-cftc-sec',
+    ],
+  },
+  {
+    id: 'news-defi-blackrock-buidl-adi-chain',
+    slug: 'blackrock-buidl-tenth-network-adi-chain-abu-dhabi',
+    headline: "BlackRock's Tokenized Treasury Fund Reached a Tenth Network in Abu Dhabi",
+    seoTitle: "BlackRock's Tokenized Treasury Fund Reached a Tenth Network in Abu Dhabi",
+    metaDescription:
+      "BlackRock's BUIDL tokenized Treasury fund launched on ADI Chain, its tenth network. Eligibility, holdings and why institutional tokenization is still not a retail product.",
+    dek: "BUIDL, BlackRock's tokenized liquidity fund, launched on ADI Chain in December as the anchor project of its Abu Dhabi collaboration. It remains open only to qualified investors — a useful reality check on institutional tokenization.",
+    summary:
+      "BlackRock's BUIDL fund, tokenized by Securitize, launched on Abu Dhabi's ADI Chain as its tenth network. What BUIDL holds, who can buy it, and what the launch does not change for retail users.",
+    keyPoints: [
+      "BlackRock's USD Institutional Digital Liquidity Fund (BUIDL), tokenized by Securitize, launched on Abu Dhabi-based ADI Chain as its tenth blockchain network.",
+      'BUIDL invests in cash, U.S. Treasury bills, and repurchase agreements and remains restricted strictly to qualified investors in permitted jurisdictions.',
+      'No ADI Chain AUM figure or anchor investor was disclosed in the announcement.',
+    ],
+    body: [
+      "Tokenization's flagship product added another rail in December. BlackRock's USD Institutional Digital Liquidity Fund — BUIDL — launched on ADI Chain, the institutional blockchain built by the Abu Dhabi-based ADI Foundation, according to an announcement from ADI Foundation and Securitize, the firm that tokenizes the fund. Securitize described ADI Chain as BUIDL's tenth network, after deployments that include Ethereum, Solana, Avalanche, Arbitrum and Polygon.",
+      'BUIDL is a simple product in a new wrapper. Managed by BlackRock, it invests in cash, U.S. Treasury bills and repurchase agreements. The innovation is the share register: fund shares are issued, held and transferred as tokens on blockchain networks, with Securitize acting as transfer agent. The ADI launch is the first concrete product from a memorandum of understanding BlackRock and ADI Foundation announced in December 2025 to explore tokenized asset structures in the Middle East, and the announcement calls BUIDL the anchor project of that collaboration.',
+      "What the announcement does not contain is equally informative. There is no figure for how much of the fund now sits on ADI Chain, no first investor named, and no retail opening. BUIDL is available only to qualified investors in permitted jurisdictions through Securitize Markets, a FINRA and SIPC member broker-dealer, and only through the fund's official offering documents. The disclosures list the usual risks plainly: possible loss of principal, plus blockchain, smart-contract, custody, cybersecurity, transfer-restriction and regulatory risks. Availability on a new chain, the release notes, does not guarantee liquidity, uninterrupted access or settlement.",
+      "The broader context is a tokenized-Treasury market that kept growing through a weak crypto year. Circle's USYC and Ondo's USDY each held roughly $2.4 billion in mid-December reporting, with BUIDL among the largest products in the category, and weekly inflows into tokenized Treasuries reached about $443 million in one December week according to Centrifuge data cited in market reporting. Those figures move quickly and differ by tracker; treat them as dated snapshots, not permanent rankings.",
+    ],
+    whyItMatters:
+      "For mainstream readers, BUIDL's expansion shows where tokenization is actually winning: cash management for institutions, on regulated rails, with eligibility checks. That is real adoption, but it is not DeFi in the permissionless sense, and it does not make Treasury yield available to anyone with a wallet. The honest summary of 2026 tokenization is two tracks — institutional funds getting more efficient, and open DeFi still working out how to use those assets as collateral without importing their restrictions. Both tracks matter; confusing them helps no one.",
+    category: 'DeFi',
+    subcategory: 'RWAs / Tokenization',
+    tags: ['BlackRock', 'BUIDL', 'tokenization', 'RWAs', 'Treasuries', 'Securitize', 'ADI Chain'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T17:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'High',
+    editorialNote:
+      'Launch structure and qualified-investor restrictions come from the primary Securitize/ADI Foundation release; tokenized-Treasury category figures are mid-December 2026 snapshots.',
+    featuredImageUrl: '/news/defi-buidl-adi-chain.svg',
+    featuredImageAlt: 'Abu Dhabi skyline, where ADI Chain is based.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: "Securitize / ADI Foundation — BlackRock's BUIDL Launches on ADI Chain", url: 'https://securitize.io/press/adi-foundation-announces-launch-of-blackrocks-buidl-on-adi-chain' },
+      { label: "Coindaro — BlackRock BUIDL launches on Abu Dhabi's ADI Chain", url: 'https://www.coindaro.com/blackrock-buidl-adi-chain-abu-dhabi/' },
+      { label: "AInvest — RWA Daily News: BlackRock's BUIDL Just Hit ADI Chain", url: 'https://www.ainvest.com/news/rwa-daily-news-while-retail-was-distracted-blackrocks-buidl-just-hit-adi-chain-2612/' },
+    ],
+    relatedSlugs: [
+      'ethereum-half-of-tokenized-finance-blackrock-report',
+      'tokenized-gold-4-3-billion-commodities-double-2026',
+      'tokenization-institutions-hold-assets-dtcc-banks',
+    ],
+  },
+  {
+    id: 'news-defi-tokenized-gold-4-3-billion',
+    slug: 'tokenized-gold-4-3-billion-commodities-double-2026',
+    headline: 'Tokenized Gold Grew to $4.3 Billion in a Year When Gold Fell',
+    seoTitle: 'Tokenized Gold Grew to $4.3 Billion in a Year When Gold Fell',
+    metaDescription:
+      'Tokenized gold reached $4.3B and tokenized commodities nearly doubled to about $8B in 2026, per RWA.xyz. Why market value growth is not the same as holder returns.',
+    dek: 'Gold headed for its worst year since 2013, yet the market value of gold-backed tokens rose 27% and tokenized commodities nearly doubled. The growth is in the wrapper, not the metal — and it is still tiny next to the gold market itself.',
+    summary:
+      'Tether Gold and PAX Gold reached a combined $4.3 billion market value in 2026 while spot gold fell. What tokenized commodity growth does and does not prove, with RWA.xyz data.',
+    keyPoints: [
+      'Per RWA.xyz data reported 28 December 2026, Tether Gold (XAUt, $2.8B) and PAX Gold (PAXG, $1.5B) rose 27% in combined market cap to $4.3B even as spot gold fell.',
+      'Market-cap growth reflects faster net token issuance rather than holder price returns, and tokenized gold still equals less than 0.02% of above-ground gold value.',
+      'Tracker totals depend on methodology: a separate 5 December report measured tokenized commodities at $4.63B versus RWA.xyz’s ~$8B figure.',
+    ],
+    body: [
+      "One of 2026's stranger market stories sits at the edge of DeFi. Spot gold fell through the year, heading for its worst annual performance since 2013. Over the same period, the combined market capitalization of the two largest gold-backed tokens — Tether Gold (XAUt) and PAX Gold (PAXG) — rose 27% from early January to $4.3 billion, according to RWA.xyz data reported by Cointelegraph on 28 December. The broader tokenized commodities market, dominated by gold-backed assets, nearly doubled from about $4 billion to nearly $8 billion.",
+      "The split inside that total matters. Tether Gold's market value rose about 58% to $2.8 billion, while PAX Gold's fell about 7% to $1.5 billion. Market capitalization here measures the value of tokens outstanding, not the return earned by a holder. When the gold price falls but token supply grows faster, market value can rise while each token tracks a cheaper ounce. Headlines that call this \"gold tokens outperforming gold\" are describing issuance, not performance.",
+      "Why would supply grow into a falling market? Tokenized gold offers something physical metal and even gold ETFs do not: a bearer-style asset that moves on crypto rails, trades around the clock, and can sit in the same wallet — and potentially the same lending market — as stablecoins and ether. For crypto-native holders who want a hard-asset position without leaving the ecosystem, that convenience has value even in a down year. Institutions are exploring adjacent infrastructure too: the World Gold Council's wholesale digital gold initiative aims to improve digital transfer of physical gold ownership, and reporting in December noted the first legally binding wholesale digital gold trades completed by major banks and trading firms in November.",
+      'Scale keeps the story honest. Tokenized gold represents less than 0.02% of the estimated value of above-ground gold, based on World Gold Council supply data cited in year-end reporting. Tracker definitions also differ: another year-end report measured tokenized commodities at $4.63 billion as of 5 December, well below the RWA.xyz figure, because trackers count different products and chains. Readers should treat any single total as methodology-dependent.',
+      'Regulators, meanwhile, are making room. In late November, the CFTC updated staff guidance so supervised commodities firms can invest customer funds in tokenized forms of already-permitted investments, provided the tokens grant equivalent legal and economic rights, and confirmed blockchain records can satisfy recordkeeping obligations. That is staff guidance, not a new rule, but it removes a practical barrier for traditional firms.',
+    ],
+    whyItMatters:
+      "Tokenized commodities are where DeFi's infrastructure meets an asset older than money itself. The 2026 data show steady, unglamorous growth in the wrapper — more tokens, more venues, clearer regulatory treatment — without any of the mania of a price rally. For readers, the checks remain the same as for any backed token: who holds the metal, how redemption works, what audits exist, and whether the token in a lending pool can actually be redeemed under stress. Growth in market value answers none of those questions by itself.",
+    category: 'DeFi',
+    subcategory: 'RWAs / Commodities',
+    tags: ['tokenized gold', 'RWAs', 'commodities', 'Tether Gold', 'PAX Gold', 'RWA.xyz'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T18:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'Medium-High',
+    editorialNote:
+      'Figures reflect 28 Dec 2026 RWA.xyz data via Cointelegraph alongside a separate 5 Dec 2026 tracker snapshot to illustrate methodology differences.',
+    featuredImageUrl: '/news/defi-tokenized-gold.svg',
+    featuredImageAlt: 'Gold bars in secure storage, the asset behind gold-backed tokens.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: 'Cointelegraph — Gold, Bitcoin Face Annual Losses as Tokenized Gold Market Grows', url: 'https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses' },
+      { label: "Morgan Downey's Commodity News — Real-World Assets & On-Chain Commodities (31 Dec 2026)", url: 'https://commoditynews.morgandowney.com/news/on-chain' },
+      { label: 'BitRss — CFTC Updates FAQs on Tokenized Assets & Blockchain Recordkeeping', url: 'https://bitrss.com/cftc-updates-faqs-to-let-commodities-firms-invest-customer-funds-in-tokenized-assets-and-use-blockchain-recordkeeping-255174' },
+    ],
+    relatedSlugs: [
+      'blackrock-buidl-tenth-network-adi-chain-abu-dhabi',
+      'justoken-raises-10-million-ripple-visa',
+    ],
+  },
+  {
+    id: 'news-defi-759m-liquidations-stress-test',
+    slug: 'defi-lending-759-million-liquidations-29-cents-bad-debt',
+    headline: 'DeFi Lending Absorbed $759 Million of Liquidations and Recorded 29 Cents of Bad Debt',
+    seoTitle: 'DeFi Lending Absorbed $759 Million of Liquidations and Recorded 29 Cents of Bad Debt',
+    metaDescription:
+      "Galaxy Research: $759M liquidated across Aave, SparkLend and Morpho in December's sell-off, $726.5M repaid, $0.29 bad debt. How DeFi lending held up and where it strained.",
+    dek: "Galaxy Research reconstructed December's sell-off block by block across Aave, SparkLend and Morpho. The system deleveraged hard, liquidity held, and lenders were repaid almost to the cent. The limits of the study matter as much as the headline.",
+    summary:
+      'Between December 3 and 5, four Ethereum lending apps liquidated $759M of collateral and repaid $726.5M of debt with $0.29 of bad debt, Galaxy Research found. What held, what strained, and what the study does not show.',
+    keyPoints: [
+      'Across 100,425 Ethereum blocks (25 Nov–9 Dec 2026), Galaxy Research tracked 7,427 liquidations seizing $759.0M of collateral to repay $726.5M of debt between 3 and 5 December.',
+      'Total bad debt across Aave V3 Core, Aave V4, SparkLend, and five major Morpho markets was $0.29 across 27 dust-sized events.',
+      'Three of the five isolated Morpho markets briefly hit 100% utilization for up to seven minutes before higher borrow rates restored exit liquidity.',
+    ],
+    body: [
+      'Every market crash asks the same question of DeFi lending: when collateral values fall fast, does the automated machinery protect lenders, or does it break? December provided a hard test. Bitcoin fell 34% in eight days from 27 November to its 5 December low, including a 13% drop in a single hour, while ether fell 28%. Galaxy Research reconstructed what happened inside four Ethereum lending applications — Aave V3 Core, Aave V4, SparkLend and five of the largest Morpho markets — block by block, across 100,425 blocks from 25 November to 9 December.',
+      'The four venues entered the sell-off with $11.58 billion of loans against $18.88 billion of borrower collateral. Between 3 and 5 December, 7,427 liquidations seized $759.0 million of collateral and repaid $726.5 million of debt: $85 million on 3 December, $289 million on 4 December and $385 million on 5 December, arriving in waves that followed the price down. Aave V3 Core carried about 85% of the total. When collateral prices began recovering, total bad debt across the observed markets was $0.29 — twenty-nine cents, spread over 27 dust-sized events. No market on Aave V3 Core or SparkLend was paused or frozen, and every large stablecoin market kept funds available to withdraw.',
+      "Liquidity behaved differently by design. Pooled markets held deep buffers: withdrawable stablecoins on Aave V3 Core never fell below $1.68 billion, and its USDC borrow rate stayed under 4.7%. Morpho's isolated markets ran tighter. Three of the five were fully lent at some point — every supplied dollar out on loan, so lenders temporarily could not withdraw — for up to seven minutes at a time. As borrow rates rose toward 16%, each market restored withdrawable funds within minutes. That is the isolated-market trade-off working as designed: risk is contained per market, but exit liquidity can briefly disappear exactly when everyone wants it.",
+      'Leverage came out lower than it went in. The debt-weighted loan-to-value of ordinary loans fell below pre-crash levels on every venue Galaxy measured, even with bitcoin still down 14% at the end of the window. Liquidations repaid about 6.3% of debt outstanding at the start — painful for the borrowers liquidated, but orderly for the system.',
+      "The study's limits deserve equal billing. It covers four venues on one chain, Ethereum mainnet, and five Morpho markets. It does not measure whether liquidation selling pushed spot prices lower. It says nothing about smaller protocols, other chains, oracle failures or the exploits that hit DeFi elsewhere in December. A clean result in the largest, most battle-tested markets is not a certificate for the whole sector.",
+    ],
+    whyItMatters:
+      'For a mainstream audience deciding whether onchain lending is real financial infrastructure or an experiment, this is the strongest kind of evidence: a severe, dated stress event, measured transparently, with methodology published. The machinery worked where it was deepest. The honest caveats — brief withdrawal freezes in isolated markets, unmeasured price impact, everything outside the sample — are exactly what readers should carry into 2027. DeFi lending passed December\'s test. It will be tested again.',
+    category: 'DeFi',
+    subcategory: 'Lending / Markets',
+    tags: ['lending', 'liquidations', 'Aave', 'Morpho', 'SparkLend', 'Galaxy Research', 'risk'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T19:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'High',
+    editorialNote:
+      'Primary Galaxy Research study covering four Ethereum mainnet lending venues across 100,425 blocks (25 Nov–9 Dec 2026).',
+    featuredImageUrl: '/news/defi-liquidations-stress.svg',
+    featuredImageAlt: 'A sharp market decline followed by stabilization.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: "Galaxy Research — Block by Block: How DeFi Lending Markets Weathered 'Mathpocalypse'", url: 'https://www.galaxy.com/insights/research/defi-lending-resilience-mathpocalypse-aave-morpho-sparklend-liquidations-december-2026' },
+      { label: 'Galaxy — DeFi Resilience: Aave and Hyperliquid Weather Mass Liquidations', url: 'https://www.galaxy.com/insights/research/defi-resilience-aave-hyperliquid-liquidations' },
+      { label: 'ChainCatcher — Summary of Galaxy findings', url: 'https://www.chaincatcher.com/en/article/2313274' },
+    ],
+    relatedSlugs: [
+      'aave-frozen-staking-loans-unwind-proposal-477-million',
+      'sp-global-ethereum-lowest-blockchain-risk-score',
+    ],
+  },
+  {
+    id: 'news-defi-christmas-hacks-revoke-approvals',
+    slug: 'christmas-hacks-old-wallet-approvals-revoke',
+    headline: 'The Christmas Hacks Were a Warning About Old Wallet Approvals',
+    seoTitle: 'The Christmas Hacks Were a Warning About Old Wallet Approvals',
+    metaDescription:
+      'Christmas 2026 hacks drained wallets through old token approvals. Why approvals never expire, why disconnecting is not enough, and how to revoke them safely chain by chain.',
+    dek: 'At least 13 crypto projects were hacked over 24–26 December. Two of the incidents needed no new signature from victims at all — only token approvals granted long ago and never revoked.',
+    summary:
+      'Butter Network and SiFi losses over Christmas came through old token approvals. How approvals work, why disconnecting a wallet does not cancel them, and how to revoke safely.',
+    keyPoints: [
+      'Old, unrevoked token approvals enabled wallet drains in both the Butter Network ($3.2M–$4.3M estimated) and SiFi ($234K–$324K estimated) Christmas-week exploits without any new victim signatures.',
+      'Standard ERC-20 and TRC-20 approvals never expire, and disconnecting a wallet or blacklisting a contract address does not cancel existing allowances.',
+      'Revoking requires signing an onchain transaction per token and network via verified approval tools typed directly into the browser—never enter a seed phrase.',
+    ],
+    body: [
+      "The Christmas weekend of 2026 was, by one count, crypto's busiest ever for attacks: at least 13 projects and platforms hit over three days, with more than $8 million in estimated losses excluding a separate Coinbase incident, according to Cointelegraph reporting cited in security analyses. For DeFi users, two cases carry the practical lesson, because neither required victims to sign anything new.",
+      "On 24 December, an attacker exploited Butter Network's legacy Router contracts, the cross-chain swap infrastructure built on MAP Protocol. To swap, users had previously approved the router to spend tokens from their wallets. The attacker turned those standing permissions into withdrawals. Security firm Blockaid estimated about $2.8 million taken from roughly 179 wallets across Ethereum, BNB Chain, Arbitrum and Base, plus about $372,000 on Tron — around $3.2 million in total. Later estimates from other firms ranged higher, up to about $4.3 million, and wallet counts differ between reports. Butter urged anyone who had ever approved its router contracts to revoke immediately on every chain, and its documentation later widened the warning across several router versions, noting that even a currently empty wallet is at risk while an approval remains active, because tokens received later can also be taken.",
+      'A day later, the multichain trading protocol SiFi was hit for an estimated $234,000 to $324,000, reportedly through existing token approvals, with vulnerable contracts described as still unfixed in reporting at the time.',
+      'The mechanism is worth understanding plainly. A token approval is a permission recorded onchain that lets a contract move a token out of your wallet, up to the amount you allowed. Standard approvals do not expire. Disconnecting your wallet from a website does not cancel them. A legitimate contract you approved months ago can be exploited later, and the attacker inherits the permissions its users already granted. Blacklisting a contract, as Binance Wallet did for the Butter router, blocks new approvals; it does nothing about old ones.',
+      "Revoking is a transaction, not a settings toggle. The safe routine: open an approval checker by typing its address yourself — tools such as Revoke.cash for EVM chains, TronScan for Tron, or Etherscan's approval checker — connect the wallet, and repeat the check on every network you have used, because approvals are separate for every token on every chain. Revoke unknown contracts, apps you no longer use and unlimited approvals; keep only what you actively use. Never enter a seed phrase or private key into any checker, and treat anything asking you to transfer funds \"to revoke\" as a scam. Revoking costs gas and nothing else.",
+    ],
+    whyItMatters:
+      'Wallet safety advice usually focuses on not signing bad transactions. Christmas showed the quieter risk: good transactions signed long ago, to contracts that later became vulnerable. An approval review is the DeFi equivalent of cancelling old direct debits — unglamorous, quick, and the difference between an exploit headline and a near miss. Make it a quarterly habit, and do it now for any router, bridge or swap contract you no longer use.',
+    category: 'DeFi',
+    subcategory: 'Security',
+    tags: ['security', 'token approvals', 'revoke', 'Butter Network', 'wallet safety', 'exploits'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T20:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'Medium-High',
+    editorialNote:
+      'Approval drain mechanics are consistent across security alerts; loss estimates ($3.2M–$4.3M for Butter Network, $234K–$324K for SiFi) are shown as tracker ranges.',
+    featuredImageUrl: '/news/defi-revoke-approvals.svg',
+    featuredImageAlt: 'A padlock symbolizing wallet permissions that stay active until revoked.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: 'Trading Notified — Butter Network exploit: $3.2M taken via old approvals', url: 'https://tradingnotified.com/defi/butter-network-exploit-revoke-token-approvals/' },
+      { label: 'VoxTradePro — How to Revoke Token Approvals on Ethereum and Other Chains', url: 'https://voxtradepro.com/learn/how-to-revoke-token-approvals/' },
+      { label: 'SmartAlert — Christmas 2026: 13 hacks in three days', url: 'https://smart-alert.io/blog/christmas-2026-hacks' },
+      { label: 'DefiLlama — Hacks database (2026 loss context)', url: 'https://defillama.com/hacks' },
+    ],
+    relatedSlugs: [
+      'butter-network-old-token-approvals-drained-wallets',
+      'thirteen-crypto-projects-hacked-christmas-2026',
+    ],
+    relatedGuides: [
+      { label: 'Wallet Safety Checklist Before Connecting to a Protocol', href: '/guides/wallet-safety-checklist' },
+      { label: 'How to Spot a Fake Airdrop or Wallet Drainer', href: '/guides/spot-fake-airdrops-and-drainers' },
+    ],
+  },
+  {
+    id: 'news-defi-solana-save-shutting-down',
+    slug: 'solana-lender-save-shutting-down-january-12-deadline',
+    headline: 'Solana Lender Save Is Shutting Down. Borrowers Have Until January 12',
+    seoTitle: 'Solana Lender Save Is Shutting Down. Borrowers Have Until January 12',
+    metaDescription:
+      'Save (Solend) is shutting down: repay loans before January 12, 2027 and withdraw by March 1 via the website. Deadlines, the $10,000 exploit and what remains unspecified.',
+    dek: 'Save, formerly Solend, is winding down after more than five years, citing security risks that AI has made faster and cheaper to exploit. Deposits and new loans are paused; two deadlines now matter.',
+    summary:
+      'Save (formerly Solend) announced its shutdown on December 29. Borrowers must repay before January 12, 2027; depositors can withdraw via the website until March 1. What users should do, in order.',
+    keyPoints: [
+      'Save (formerly Solend) announced its orderly wind-down on 29 December 2026, citing changing security economics and following an ~$10,000 exploit on 28 December.',
+      'Borrowers must repay open loans before 12 January 2027 (before open borrow positions are closed), and depositors have until 1 March 2027 to withdraw via the web frontend.',
+      'Users who both deposited and borrowed must complete two separate transactions: repay the loan first, then withdraw collateral.',
+    ],
+    body: [
+      "One of Solana's oldest lending protocols is closing its doors in an orderly way, and its users have homework with dates attached. Save — launched as Solend in 2021 and rebranded in 2024 — announced on 29 December that it is shutting down after more than five years. New deposits and new borrowing are already paused. Withdrawals and repayments remain open.",
+      "Two deadlines structure the wind-down. Borrowers must repay any loans before 12 January 2027; borrow positions still open on that date will be closed. Depositors have until 1 March 2027 to withdraw through Save's website, when the frontend goes offline. After that date, Save says withdrawals remain possible directly onchain — interacting with the Solana program without the familiar interface. That is a fallback, not a plan: anyone who can use the website should.",
+      'The sequence matters for anyone who both deposited and borrowed. Repaying a loan clears the debt but leaves the collateral in the pool; withdrawing that collateral is a separate transaction. A borrower who repays on 11 January and forgets the second step still has funds sitting in a closing protocol. There is also a liquidity reality in any lending wind-down: if an asset has been lent out, depositors of that asset cannot all withdraw until borrowers repay. Early, calm action beats a last-day rush.',
+      "Save's stated reason is security economics. The team said advances in artificial intelligence over the past year have made it faster and cheaper to find and exploit software vulnerabilities, and that a team of its size chose an orderly wind-down over asking users to carry that risk. The announcement came hours after Save disclosed an exploit of about $10,000 across three lending pools on 28 December. The team did not claim that specific attacker used AI; the argument is about the general threat landscape. DefiLlama data cited at announcement put Save's total value locked at $48.6 million with $22.6 million in outstanding loans — figures that will shrink as users exit.",
+      'What Save has not specified is how positions left open on 12 January will be closed: at what price, with what fee or penalty, and by whom. The announcement also gives no hour or timezone for either deadline. Until those details exist, the only safe reading is to repay well before the date, not on it.',
+    ],
+    whyItMatters:
+      "Protocol shutdowns are becoming a normal part of DeFi's life cycle — more than 100 crypto projects announced closures during 2026 in year-end tallies — and Save is a relatively good example: clear dates, open withdrawals, a stated reason. The risk for users is rarely the announcement; it is inattention. Anyone who ever deposited into Solend or Save, including small or forgotten positions, should check the account now, repay first, withdraw second, and keep records of both transactions.",
+    category: 'DeFi',
+    subcategory: 'Lending / Protocols',
+    tags: ['Save', 'Solend', 'Solana', 'lending', 'shutdown', 'deadlines'],
+    author: 'Albert Gomez',
+    publishedAt: '2026-12-31T21:00:00Z',
+    featured: false,
+    status: 'published',
+    confidence: 'High',
+    editorialNote:
+      'Deadlines and shutdown terms come from Save’s 29 Dec 2026 announcement; TVL ($48.6M) and loan ($22.6M) figures are a 29 Dec DefiLlama snapshot.',
+    featuredImageUrl: '/news/defi-save-shutdown.svg',
+    featuredImageAlt: 'A calendar marking January 12 and March 1, 2027 deadlines for Save users.',
+    imageCredit: 'Dropty Editorial Graphic',
+    sources: [
+      { label: "Unchained — Solana Lender Save Is Closing, Citing Security Economics", url: 'https://unchainedcrypto.com/solana-lender-save-is-closing-saying-a-team-its-size-cant-keep-up-on-security/' },
+      { label: 'Cointelegraph — Solana DeFi Lender Save Shuts Down After Exploit', url: 'https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks' },
+      { label: 'Solana Compass — Solend (Save) Shutting Down: Deadlines Explained', url: 'https://solanacompass.com/news/solana-lender-save-formerly-solend-is-shutting-down-saying-ai-has-made-exploits-faster-and-cheaper' },
+    ],
+    relatedSlugs: [
+      'metamask-closing-staking-products-january-31-what-to-do',
+      'crypto-theft-record-10-billion-2026-chainalysis',
+      'christmas-hacks-old-wallet-approvals-revoke',
+    ],
+  },
+];

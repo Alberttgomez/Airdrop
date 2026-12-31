@@ -36,7 +36,7 @@ const INITIAL_UPDATES: PlatformUpdate[] = [...SAMPLE_UPDATES, ...CRYPTORANK_UPDA
 const KEYS = {
   projects: 'novadrop_projects_v4',
   updates: 'novadrop_updates_v4',
-  articles: 'dropty_news_articles_v3',
+  articles: 'dropty_news_articles_v4',
   newsletters: 'dropty_newsletters_v3',
   favorites: 'novadrop_favorites_v1',
   adsense: 'novadrop_adsense_v1',

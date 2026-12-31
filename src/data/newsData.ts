@@ -1,5 +1,6 @@
 import type { NewsArticle, NewsCategory } from '../types';
 import { ETHEREUM_NEWS_ARTICLES } from './ethereumNews';
+import { DEFI_NEWS_ARTICLES } from './defiNews';
 import { SECURITY_NEWS_ARTICLES } from './securityNews';
 import { BLOCKCHAIN_TECH_NEWS_ARTICLES } from './blockchainTechNews';
 import { FUNDING_NEWS_ARTICLES } from './fundingNews';
@@ -27,6 +28,7 @@ export const NEWS_CATEGORIES: NewsCategory[] = [
  */
 export const INITIAL_NEWS_ARTICLES: NewsArticle[] = [
   ...ETHEREUM_NEWS_ARTICLES,
+  ...DEFI_NEWS_ARTICLES,
   ...SECURITY_NEWS_ARTICLES,
   ...BLOCKCHAIN_TECH_NEWS_ARTICLES,
   ...FUNDING_NEWS_ARTICLES,

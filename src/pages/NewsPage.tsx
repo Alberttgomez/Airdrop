@@ -127,10 +127,14 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
       );
     }
 
-    const related = published
-      .filter((a) => a.id !== article.id && a.category === article.category)
-      .concat(published.filter((a) => a.id !== article.id && a.category !== article.category))
-      .slice(0, 3);
+    const explicitRelated = (article.relatedSlugs || [])
+      .map((s) => published.find((a) => a.slug === s && a.id !== article.id))
+      .filter((a): a is NewsArticle => Boolean(a));
+    const seenRelatedIds = new Set<string>([article.id, ...explicitRelated.map((a) => a.id)]);
+    const fallbackRelated = published
+      .filter((a) => !seenRelatedIds.has(a.id) && a.category === article.category)
+      .concat(published.filter((a) => !seenRelatedIds.has(a.id) && a.category !== article.category));
+    const related = [...explicitRelated, ...fallbackRelated].slice(0, 3);
 
     const handleCopy = async () => {
       try {
@@ -175,7 +179,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
           </button>
         </div>
 
-        <article className="t-card overflow-hidden rounded-2xl">
+        <article className="t-card overflow-hidden rounded-2xl break-words">
           {/* Hero Image + Credit */}
           <figure className="border-b border-white/10 bg-[#0b0c0b]">
             <div className="aspect-[16/9] w-full overflow-hidden">
@@ -264,7 +268,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             )}
 
             {/* Article Body */}
-            <div className="space-y-4 text-sm leading-relaxed text-[#cecece] sm:text-base">
+            <div className="space-y-4 text-sm leading-relaxed text-[#cecece] [overflow-wrap:anywhere] sm:text-base">
               {article.body.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
@@ -272,7 +276,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
 
             {/* Why It Matters */}
             {article.whyItMatters && (
-              <section className="rounded-xl border border-white/15 bg-[#141414] p-5">
+              <section className="rounded-xl border border-white/15 bg-[#141414] p-5 [overflow-wrap:anywhere]">
                 <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
                   Why It Matters
                 </h2>
@@ -321,6 +325,28 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
                     </li>
                   ))}
                 </ul>
+              </section>
+            )}
+
+            {/* Related Research Guides */}
+            {article.relatedGuides && article.relatedGuides.length > 0 && (
+              <section className="border-t border-white/10 pt-5">
+                <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                  Related Dropty Safety &amp; Research Guides
+                </h2>
+                <div className="mt-2.5 flex flex-wrap gap-2.5">
+                  {article.relatedGuides.map((g) => (
+                    <AppLink
+                      key={g.href}
+                      href={g.href}
+                      onNavigate={onNavigate}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#d3f372]/35 bg-[#d3f372]/10 px-3.5 py-1.5 text-xs font-medium text-[#d3f372] hover:bg-[#d3f372]/20"
+                    >
+                      <span>{g.label}</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </AppLink>
+                  ))}
+                </div>
               </section>
             )}
 

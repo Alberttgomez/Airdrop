@@ -175,6 +175,8 @@ export interface NewsArticle {
   featuredImageAlt: string;
   imageCredit?: string;
   sources: NewsSource[];
+  relatedSlugs?: string[];
+  relatedGuides?: { label: string; href: string }[];
 }
 
 /* --- Market Intelligence --- */

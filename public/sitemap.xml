@@ -7,6 +7,45 @@
   <url><loc>https://www.dropty.xyz/research</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.dropty.xyz/newsletter</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dropty.xyz/author/albert-gomez</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dropty.xyz/newsletter/dropty-briefing-2026-12-31</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ether-digital-commodity-regulation-2027-clarity-genius</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/metamask-closing-staking-products-january-31-what-to-do</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ethereum-half-of-tokenized-finance-blackrock-report</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ethereum-layer-2-base-dominance-value-accrual</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/sp-global-ethereum-lowest-blockchain-risk-score</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/bitmine-holds-five-percent-of-ether-supply-staking</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ethereum-staking-exit-queue-million-eth-december-2026</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ether-etfs-2026-outflows-staking-pivot</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ethereum-splits-post-quantum-plan-validators-before-wallets</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ethereum-glamsterdam-upgrade-january-26-2027-what-changes</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/crypto-theft-record-10-billion-2026-chainalysis</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/thirteen-crypto-projects-hacked-christmas-2026</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/butter-network-old-token-approvals-drained-wallets</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/bittensor-quantum-resistant-upgrade-exploit-tao</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/brasil-bitcoin-hot-wallet-hack-deposits-kept-flowing</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/paribu-hack-vendor-security-product-supply-chain</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/address-poisoning-industrial-scale-lookalike-addresses</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/antarctic-wallet-hack-deposit-addresses-emptied</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/singapore-police-tether-recover-stolen-usdt-six-hours</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ethereum-glamsterdam-l1-scaling-january-2027</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/stablecoin-rails-back-office-global-payments</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/zero-knowledge-proofs-privacy-bn254-warning</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/chainlink-ccip-2-0-cross-chain-verifiers-compliance</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/digital-identity-verifiable-credentials-wallets</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/tokenization-institutions-hold-assets-dtcc-banks</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/solana-alpenglow-consensus-finality-150ms</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/ai-crypto-decentralized-compute-agents-depin</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/governments-digital-money-cbdc-tokenized-bonds</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/circle-commits-300-million-variational-omni-arc</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/marex-agrees-buy-nomura-laser-digital</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/coinflow-raises-42-million-stablecoin-payments</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/karta-raises-50-million-series-b-norwest</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/arch-network-buys-velox-35-million</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/justoken-raises-10-million-ripple-visa</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/sterling-raises-30-million-ai-portfolio-agents</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/metalpha-launches-bitcoin-fund-100-million-target</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/crypto-ipo-queue-kraken-grayscale-2027</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/crypto-venture-funding-2026-fewer-deals-bigger-checks</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dropty.xyz/news/public-companies-1-28-million-bitcoin-strategy-concentration</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dropty.xyz/news/coinbase-christmas-day-exploit-87-5-million-customer-funds</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dropty.xyz/news/fed-minutes-rate-hikes-2027-bitcoin-macro-outlook</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

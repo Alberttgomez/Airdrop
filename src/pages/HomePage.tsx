@@ -178,8 +178,11 @@ export function HomePage({
       .slice(0, 6);
   }, [activeProjects, query]);
 
-  const featuredLead = matchingArticles[0];
-  const latestStories = matchingArticles.slice(1, 5);
+  const featuredLead =
+    (!query ? matchingArticles.find((a) => a.featured) : undefined) || matchingArticles[0];
+  const latestStories = matchingArticles
+    .filter((a) => a.id !== featuredLead?.id)
+    .slice(0, 4);
 
   return (
     <main className="relative overflow-hidden">

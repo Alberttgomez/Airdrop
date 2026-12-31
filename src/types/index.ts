@@ -1,0 +1,126 @@
+export type CampaignStatus =
+  | 'ACTIVE'
+  | 'UPCOMING'
+  | 'ENDED'
+  | 'CONFIRMED'
+  | 'UNCONFIRMED'
+  | 'POTENTIAL'
+  | 'UNDER REVIEW';
+
+export type AirdropCategory =
+  | 'Active Airdrops'
+  | 'Upcoming Airdrops'
+  | 'Confirmed Airdrops'
+  | 'Potential Airdrops'
+  | 'Testnets'
+  | 'Points Programs'
+  | 'Retroactive Opportunities'
+  | 'DeFi Campaigns'
+  | 'NFT Rewards'
+  | 'Layer 1 & Layer 2';
+
+export type RewardConfirmationStatus =
+  | 'Confirmed'
+  | 'Unconfirmed'
+  | 'Points Only'
+  | 'No Reward Announced'
+  | 'Speculative';
+
+export type OpenToNewUsers = 'Yes' | 'Mixed' | 'No';
+
+export type CostType = 'Free' | 'Gas / Bridge' | 'Deposit & Trading' | 'Hardware / Node';
+
+export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+
+export interface ParticipationStep {
+  stepNumber: number;
+  title: string;
+  description: string;
+}
+
+export interface OfficialLinks {
+  website: string;
+  participationUrl?: string;
+  blog?: string;
+  twitter?: string;
+  discord?: string;
+  telegram?: string;
+  docs?: string;
+  explorer?: string;
+}
+
+export interface AirdropProject {
+  id: string;
+  slug: string;
+  name: string;
+  logoUrl: string;
+  shortDescription: string;
+  fullDescription: string;
+  blockchain: string;
+  category: AirdropCategory;
+  tags?: string[];
+  status: CampaignStatus;
+  rewardConfirmation: RewardConfirmationStatus;
+  tokenSymbol: string;
+  rewardInfo: string;
+  vestingInfo?: string;
+  snapshotInfo?: string;
+  tgeInfo?: string;
+  kycRequirement?: string;
+  geoRestrictions?: string;
+  openToNewUsers?: OpenToNewUsers;
+  costType?: CostType;
+  requirements: string[];
+  possibleCosts: string;
+  riskWarnings: string[];
+  contradictions?: string;
+  unconfirmedInfo?: string;
+  discoverySource?: string;
+  officialSources?: string[];
+  riskLevel?: RiskLevel;
+  startDate: string;
+  endDate: string;
+  publishedAt: string;
+  lastUpdated: string;
+  lastVerified: string;
+  popularityScore: number;
+  featured: boolean;
+  sponsored: boolean;
+  archived: boolean;
+  isSampleData: boolean;
+  steps: ParticipationStep[];
+  officialLinks: OfficialLinks;
+}
+
+export interface PlatformUpdate {
+  id: string;
+  title: string;
+  summary: string;
+  projectSlug?: string;
+  projectName?: string;
+  tag: 'New Listing' | 'Requirement Change' | 'Snapshot Alert' | 'Status Update';
+  date: string;
+}
+
+export interface AdPlacementConfig {
+  id:
+    | 'home-top-discreet'
+    | 'home-between-sections'
+    | 'home-after-cards'
+    | 'project-detail-bottom'
+    | 'guide-inline';
+  label: string;
+  enabled: boolean;
+  slotId: string;
+}
+
+export interface AdSenseSettings {
+  clientId: string;
+  placements: AdPlacementConfig[];
+}
+
+export type SortOption =
+  | 'most-recent'
+  | 'most-popular'
+  | 'ending-soon'
+  | 'recently-updated';

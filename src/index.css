@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-neutral-1: #ffffff;
+    --color-neutral-2: #cecece;
+    --color-neutral-3: #9a9a9a;
+    --color-neutral-4: #262826;
+    --color-neutral-4-5: #0f100f;
+    --color-neutral-5: #0b0c0b;
+    --color-surface-dark: #141414;
+    --color-highlight-lime: #d3f372;
+    --color-highlight-lime-hover: #e1f99a;
+    --color-accent-cyan: #93c4ce;
+  }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    background-color: #0b0c0b;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+}
+
+/* Teneo-style Surfaces & Hairlines */
+.t-card {
+  background-color: #0f100f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.t-card:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.t-card-lime {
+  background: radial-gradient(
+      90% 70% at 50% 0%,
+      rgba(211, 243, 114, 0.11) 0%,
+      rgba(15, 16, 15, 0) 70%
+    ),
+    #0f100f;
+  border: 1px solid rgba(211, 243, 114, 0.38);
+  transition: border-color 0.2s ease;
+}
+
+.t-card-lime:hover {
+  border-color: rgba(211, 243, 114, 0.65);
+}
+
+.t-card-danger {
+  background: radial-gradient(
+      90% 70% at 50% 0%,
+      rgba(244, 63, 94, 0.12) 0%,
+      rgba(15, 16, 15, 0) 70%
+    ),
+    #0f100f;
+  border: 1px solid rgba(244, 63, 94, 0.42);
+}
+
+.t-eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.t-eyebrow-lime {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d3f372;
+}
+
+/* Marquee Animation */
+@keyframes t-mq {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-t-mq {
+  display: flex;
+  width: max-content;
+  animation: t-mq 38s linear infinite;
+}
+
+.animate-t-mq:hover {
+  animation-play-state: paused;
+}
+
+.t-mq-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Flow Arrow Animated Dots */
+@keyframes t-fwd {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes t-back {
+  0% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 0%;
+    opacity: 0;
+  }
+}
+
+.t-dot-fwd {
+  position: absolute;
+  top: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #d3f372;
+  box-shadow: 0 0 12px 2px rgba(211, 243, 114, 0.55);
+  animation: t-fwd 2.8s linear infinite;
+}
+
+.t-dot-back {
+  position: absolute;
+  top: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #93c4ce;
+  box-shadow: 0 0 12px 2px rgba(147, 196, 206, 0.55);
+  animation: t-back 2.8s linear infinite;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Solana Wallet Adapter Modal Overrides to match Teneo Obsidian + Lime */
+.wallet-adapter-modal-wrapper {
+  background: #141414 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #ffffff !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: #0f100f !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 0.75rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background: rgba(211, 243, 114, 0.08) !important;
+  border-color: rgba(211, 243, 114, 0.45) !important;
+}

@@ -1,0 +1,250 @@
+import { useCallback, useEffect, useState } from 'react';
+import { APP_CONFIG } from './config/env';
+import { usePlatformStore } from './store/platformStore';
+import {
+  type CookiePreferences,
+  getStoredConsent,
+  saveStoredConsent,
+} from './utils/consent';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { CookieConsent } from './components/CookieConsent';
+import { HomePage } from './pages/HomePage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { InfoPage } from './pages/InfoPages';
+import { LegalPage } from './pages/LegalPages';
+import { TrustPage } from './pages/TrustPages';
+import { SafetyGuidePage } from './pages/SafetyGuidePage';
+import { AdminPage } from './pages/AdminPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+function getNormalizedPath(): string {
+  const path = window.location.pathname || '/';
+  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+}
+
+export function App() {
+  const [currentPath, setCurrentPath] = useState<string>(getNormalizedPath);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [consent, setConsent] = useState<CookiePreferences | null>(getStoredConsent);
+  const [cookieModalOpen, setCookieModalOpen] = useState(false);
+
+  const {
+    projects,
+    updates,
+    favorites,
+    compareIds,
+    adSense,
+    toggleFavorite,
+    toggleCompare,
+    setCompareIds,
+    upsertProject,
+    deleteProject,
+    addUpdate,
+    deleteUpdate,
+    setAdSense,
+    resetToSampleData,
+  } = usePlatformStore();
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(getNormalizedPath());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Load Google-certified CMP script only if configured
+  useEffect(() => {
+    if (!APP_CONFIG.cmpScriptUrl) return;
+    if (document.querySelector(`script[src="${APP_CONFIG.cmpScriptUrl}"]`)) return;
+    const script = document.createElement('script');
+    script.src = APP_CONFIG.cmpScriptUrl;
+    script.async = true;
+    document.head.appendChild(script);
+  }, []);
+
+  // Load Google Analytics 4 (gtag.js) strictly when configured AND analytics consent is granted
+  useEffect(() => {
+    const gaId = APP_CONFIG.ga4MeasurementId;
+    if (!gaId || !consent?.analytics) return;
+    const src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    if (!document.querySelector(`script[src="${src}"]`)) {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      document.head.appendChild(s);
+
+      const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function gtag(...args: unknown[]) {
+        w.dataLayer?.push(args);
+      };
+      w.gtag('js', new Date());
+      w.gtag('config', gaId, { anonymize_ip: true });
+    }
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.('event', 'page_view', { page_path: currentPath });
+  }, [consent?.analytics, currentPath]);
+
+  const handleSaveConsent = useCallback((prefs: CookiePreferences) => {
+    saveStoredConsent(prefs);
+    setConsent(prefs);
+    setCookieModalOpen(false);
+  }, []);
+
+  const navigate = useCallback((path: string) => {
+    window.history.pushState({}, '', path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const openProject = useCallback(
+    (slug: string) => {
+      navigate(`/airdrop/${slug}`);
+    },
+    [navigate]
+  );
+
+  const openFavorites = useCallback(() => {
+    setShowFavoritesOnly(true);
+    if (currentPath !== '/') {
+      navigate('/');
+    }
+    setTimeout(() => {
+      document.getElementById('explorer')?.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  }, [currentPath, navigate]);
+
+  const renderPage = () => {
+    if (currentPath === '/') {
+      return (
+        <HomePage
+          projects={projects}
+          updates={updates}
+          favorites={favorites}
+          compareIds={compareIds}
+          adSense={adSense}
+          showFavoritesOnly={showFavoritesOnly}
+          onSetShowFavoritesOnly={setShowFavoritesOnly}
+          onToggleFavorite={toggleFavorite}
+          onToggleCompare={toggleCompare}
+          onClearCompare={() => setCompareIds([])}
+          onOpenProject={openProject}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath.startsWith('/airdrop/')) {
+      const slug = currentPath.replace('/airdrop/', '');
+      const project = projects.find((p) => p.slug === slug && !p.archived);
+      return (
+        <ProjectDetailPage
+          project={project}
+          isFavorite={project ? favorites.includes(project.id) : false}
+          adSense={adSense}
+          onToggleFavorite={toggleFavorite}
+          onBack={() => navigate('/')}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath === '/safety-guide') {
+      return <SafetyGuidePage adSense={adSense} onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/admin') {
+      return (
+        <AdminPage
+          projects={projects}
+          updates={updates}
+          adSense={adSense}
+          onUpsertProject={upsertProject}
+          onDeleteProject={deleteProject}
+          onAddUpdate={addUpdate}
+          onDeleteUpdate={deleteUpdate}
+          onUpdateAdSense={setAdSense}
+          onResetSampleData={resetToSampleData}
+        />
+      );
+    }
+
+    if (
+      currentPath === '/privacy' ||
+      currentPath === '/cookies' ||
+      currentPath === '/terms' ||
+      currentPath === '/disclaimer'
+    ) {
+      const legalKey = currentPath.slice(1) as
+        | 'privacy'
+        | 'cookies'
+        | 'terms'
+        | 'disclaimer';
+      return (
+        <LegalPage
+          page={legalKey}
+          onOpenCookieSettings={() => setCookieModalOpen(true)}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (
+      currentPath === '/editorial-policy' ||
+      currentPath === '/listing-criteria' ||
+      currentPath === '/sponsored-content' ||
+      currentPath === '/corrections-policy' ||
+      currentPath === '/affiliate-disclosure'
+    ) {
+      const trustKey = currentPath.slice(1) as
+        | 'editorial-policy'
+        | 'listing-criteria'
+        | 'sponsored-content'
+        | 'corrections-policy'
+        | 'affiliate-disclosure';
+      return <TrustPage page={trustKey} onNavigate={navigate} />;
+    }
+
+    if (
+      currentPath === '/about' ||
+      currentPath === '/contact' ||
+      currentPath === '/how-airdrops-work'
+    ) {
+      const pageKey = currentPath.slice(1) as
+        | 'about'
+        | 'contact'
+        | 'how-airdrops-work';
+      return <InfoPage page={pageKey} adSense={adSense} onNavigate={navigate} />;
+    }
+
+    return <NotFoundPage onNavigate={navigate} />;
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
+      <Navbar
+        currentPath={currentPath}
+        favoritesCount={favorites.length}
+        onNavigate={navigate}
+        onOpenFavorites={openFavorites}
+      />
+      <div className="flex-1">{renderPage()}</div>
+      <Footer
+        onNavigate={navigate}
+        onOpenCookieSettings={() => setCookieModalOpen(true)}
+      />
+      <CookieConsent
+        consent={consent}
+        isModalOpen={cookieModalOpen}
+        onOpenModal={() => setCookieModalOpen(true)}
+        onCloseModal={() => setCookieModalOpen(false)}
+        onSaveConsent={handleSaveConsent}
+        onNavigate={navigate}
+      />
+    </div>
+  );
+}
+
+export default App;

@@ -14,12 +14,12 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
   const metaMap = {
     'editorial-policy': {
       title: 'Editorial Policy',
-      description: 'How NovaDrop researches, verifies, labels, and updates cryptocurrency airdrop listings.',
+      description: 'How Dropty researches, verifies, labels, and updates cryptocurrency airdrop listings.',
       path: '/editorial-policy',
     },
     'listing-criteria': {
       title: 'Listing Criteria',
-      description: 'Standards and transparency requirements projects must meet to be listed on NovaDrop.',
+      description: 'Standards and transparency requirements projects must meet to be listed on Dropty.',
       path: '/listing-criteria',
     },
     'sponsored-content': {
@@ -52,7 +52,7 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
           <span className="t-eyebrow-lime">TRUST &amp; TRANSPARENCY</span>
           <h1 className="font-display text-3xl font-medium text-white">Editorial Policy</h1>
           <p>
-            NovaDrop evaluates airdrop and Web3 reward opportunities using publicly available
+            Dropty evaluates airdrop and Web3 reward opportunities using publicly available
             documentation, official announcements, and on-chain verification.
           </p>
           <ul className="list-disc space-y-2 pl-5 text-xs">
@@ -77,7 +77,7 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
           <span className="t-eyebrow-lime">STANDARDS</span>
           <h1 className="font-display text-3xl font-medium text-white">Listing Criteria</h1>
           <p>
-            To be listed on NovaDrop, a campaign or protocol must meet baseline transparency and
+            To be listed on Dropty, a campaign or protocol must meet baseline transparency and
             safety criteria:
           </p>
           <ul className="list-disc space-y-2 pl-5 text-xs">
@@ -96,7 +96,7 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             Sponsored Content Policy
           </h1>
           <p>
-            Any paid placement, featured sponsorship, or promotional campaign on NovaDrop is
+            Any paid placement, featured sponsorship, or promotional campaign on Dropty is
             explicitly labeled with a visible <strong>SPONSORED</strong> badge.
           </p>
           <p>
@@ -137,7 +137,7 @@ export function TrustPage({ page, onNavigate }: TrustPageProps) {
             Affiliate Disclosure
           </h1>
           <p>
-            NovaDrop may include referral or affiliate links to third-party tools or platforms in
+            Dropty may include referral or affiliate links to third-party tools or platforms in
             the future, from which the site could earn a commission at no extra cost to users.
           </p>
           <p>

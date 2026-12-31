@@ -1,72 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://novadrop.example.com/</loc>
+    <loc>https://dropty.example.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/how-airdrops-work</loc>
+    <loc>https://dropty.example.com/how-airdrops-work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/safety-guide</loc>
+    <loc>https://dropty.example.com/safety-guide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/about</loc>
+    <loc>https://dropty.example.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/contact</loc>
+    <loc>https://dropty.example.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/editorial-policy</loc>
+    <loc>https://dropty.example.com/editorial-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/listing-criteria</loc>
+    <loc>https://dropty.example.com/listing-criteria</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/sponsored-content</loc>
+    <loc>https://dropty.example.com/sponsored-content</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/corrections-policy</loc>
+    <loc>https://dropty.example.com/corrections-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/affiliate-disclosure</loc>
+    <loc>https://dropty.example.com/affiliate-disclosure</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/privacy</loc>
+    <loc>https://dropty.example.com/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/cookies</loc>
+    <loc>https://dropty.example.com/cookies</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/terms</loc>
+    <loc>https://dropty.example.com/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://novadrop.example.com/disclaimer</loc>
+    <loc>https://dropty.example.com/disclaimer</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

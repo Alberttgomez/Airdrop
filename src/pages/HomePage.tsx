@@ -84,7 +84,7 @@ export function HomePage({
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'NovaDrop',
+      name: 'Dropty',
       description: 'Cryptocurrency airdrop discovery and Web3 security research platform.',
     },
   });

@@ -474,5 +474,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`NovaDrop private admin API listening on http://localhost:${PORT}`);
+  console.log(`Dropty private admin API listening on http://localhost:${PORT}`);
 });

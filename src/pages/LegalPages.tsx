@@ -17,7 +17,7 @@ export function LegalPage({
     privacy: {
       title: 'Privacy Policy',
       description:
-        'Comprehensive Privacy Policy explaining data handling, local browser storage, Google AdSense cookies, and user privacy rights on NovaDrop.',
+        'Comprehensive Privacy Policy explaining data handling, local browser storage, Google AdSense cookies, and user privacy rights on Dropty.',
       path: '/privacy',
     },
     cookies: {
@@ -67,7 +67,7 @@ export function LegalPage({
               1. Information We Collect &amp; Store
             </h2>
             <p>
-              NovaDrop is designed to minimize data collection. We do not require user accounts,
+              Dropty is designed to minimize data collection. We do not require user accounts,
               and we never request, collect, or store cryptocurrency seed phrases, private keys, or
               custodial wallet credentials.
             </p>
@@ -107,7 +107,7 @@ export function LegalPage({
               3. Google AdSense &amp; Third-Party Advertising
             </h2>
             <p>
-              Where enabled by the site administrator and consented to by the visitor, NovaDrop
+              Where enabled by the site administrator and consented to by the visitor, Dropty
               uses Google AdSense to display advertisements. Third-party vendors, including Google,
               use cookies or similar technologies to serve ads based on a user’s prior visits to
               this website or other websites.
@@ -178,7 +178,7 @@ export function LegalPage({
           </header>
 
           <p>
-            This Cookie Policy explains how NovaDrop uses cookies and browser storage technologies,
+            This Cookie Policy explains how Dropty uses cookies and browser storage technologies,
             consistent with our active consent implementation.
           </p>
 
@@ -252,7 +252,7 @@ export function LegalPage({
               1. Purpose &amp; Scope of Service
             </h2>
             <p>
-              NovaDrop provides informational listings, educational guides, and security resources
+              Dropty provides informational listings, educational guides, and security resources
               related to cryptocurrency airdrops, testnets, and Web3 campaigns. We do not operate
               a wallet, exchange, or token distribution contract.
             </p>
@@ -274,7 +274,7 @@ export function LegalPage({
               3. Third-Party Links &amp; Content Accuracy
             </h2>
             <p>
-              Listings include links to external websites operated by third parties. NovaDrop does
+              Listings include links to external websites operated by third parties. Dropty does
               not control third-party sites and makes no warranties regarding their availability,
               security, or reward distributions. Campaign details may change without notice.
             </p>
@@ -285,9 +285,9 @@ export function LegalPage({
               4. Intellectual Property &amp; Limitation of Liability
             </h2>
             <p>
-              Platform text, layout, and original guides belong to NovaDrop; third-party project
+              Platform text, layout, and original guides belong to Dropty; third-party project
               names and logos remain the property of their respective owners. To the fullest extent
-              permitted by law, NovaDrop shall not be liable for any direct, indirect, or
+              permitted by law, Dropty shall not be liable for any direct, indirect, or
               consequential losses arising from use of this website or third-party protocols.
             </p>
           </section>
@@ -321,7 +321,7 @@ export function LegalPage({
 
           <ul className="space-y-3 text-sm leading-relaxed text-[#cecece]">
             <li>
-              <strong className="text-white">Informational Only:</strong> All content on NovaDrop
+              <strong className="text-white">Informational Only:</strong> All content on Dropty
               is provided strictly for informational and educational purposes. Nothing on this
               website constitutes financial, investment, legal, or tax advice.
             </li>
@@ -348,7 +348,7 @@ export function LegalPage({
             </li>
             <li>
               <strong className="text-white">Independent Research (DYOR):</strong> Users are solely
-              responsible for conducting independent research. NovaDrop is not responsible for
+              responsible for conducting independent research. Dropty is not responsible for
               losses resulting from third-party projects or protocols.
             </li>
           </ul>

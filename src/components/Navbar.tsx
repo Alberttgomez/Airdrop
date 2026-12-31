@@ -67,7 +67,7 @@ export function Navbar({
           >
             <StarburstMark className="h-6 w-6 text-white" />
             <span className="font-display text-xl font-bold tracking-tight text-white">
-              novadrop
+              Dropty
             </span>
           </button>
 

@@ -8,7 +8,7 @@ interface NotFoundPageProps {
 export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   usePageMeta({
     title: 'Page Not Found (404)',
-    description: 'The requested page could not be found on NovaDrop.',
+    description: 'The requested page could not be found on Dropty.',
     canonicalPath: '/404',
   });
 

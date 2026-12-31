@@ -32,13 +32,13 @@ export function InfoPage({ page, adSense, onNavigate }: InfoPageProps) {
     about: {
       title: 'About Us',
       description:
-        'Learn about NovaDrop, an independent cryptocurrency airdrop discovery and Web3 security research resource.',
+        'Learn about Dropty, an independent cryptocurrency airdrop discovery and Web3 security research resource.',
       path: '/about',
     },
     contact: {
       title: 'Contact Us',
       description:
-        'Contact NovaDrop for general inquiries, listing corrections, partnerships, advertising, or security reports.',
+        'Contact Dropty for general inquiries, listing corrections, partnerships, advertising, or security reports.',
       path: '/contact',
     },
     'how-airdrops-work': {
@@ -83,7 +83,7 @@ export function InfoPage({ page, adSense, onNavigate }: InfoPageProps) {
             Independent Airdrop Discovery &amp; Research
           </h1>
           <p>
-            NovaDrop is an independent cryptocurrency airdrop discovery and educational resource
+            Dropty is an independent cryptocurrency airdrop discovery and educational resource
             built to help Web3 users find, evaluate, and understand token opportunities across
             multiple blockchain ecosystems.
           </p>

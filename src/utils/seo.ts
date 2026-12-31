@@ -17,7 +17,7 @@ export function usePageMeta({
   structuredData,
 }: PageMetaOptions) {
   useEffect(() => {
-    const fullTitle = `${title} | ${APP_CONFIG.appName.toUpperCase()}`;
+    const fullTitle = `${title} | ${APP_CONFIG.appName}`;
     document.title = fullTitle;
 
     const setMeta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
@@ -37,7 +37,7 @@ export function usePageMeta({
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', APP_CONFIG.appName.toUpperCase());
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', APP_CONFIG.appName);
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);

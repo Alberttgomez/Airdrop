@@ -180,7 +180,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-[#9a9a9a] sm:flex-row">
           <span>
-            © {currentYear} {APP_CONFIG.appName.toUpperCase()} — Independent Airdrop Discovery
+            © {currentYear} {APP_CONFIG.appName} — Independent Airdrop Discovery
           </span>
           <span className="font-mono text-[11px] text-[#9a9a9a]">
             INFORMATIONAL ONLY • NOT FINANCIAL ADVICE • DYOR{' '}

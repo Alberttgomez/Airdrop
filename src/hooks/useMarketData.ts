@@ -27,11 +27,45 @@ interface CoinGeckoRawCoin {
 async function fetchDirectCoinGecko(): Promise<MarketOverviewData> {
   const url =
     'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h';
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!res.ok) {
-    throw new Error(`CoinGecko returned HTTP ${res.status}`);
+  const globalUrl = 'https://api.coingecko.com/api/v3/global';
+
+  const [marketsResult, globalResult] = await Promise.allSettled([
+    fetch(url, { headers: { Accept: 'application/json' } }),
+    fetch(globalUrl, { headers: { Accept: 'application/json' } }),
+  ]);
+
+  if (marketsResult.status !== 'fulfilled' || !marketsResult.value.ok) {
+    const status = marketsResult.status === 'fulfilled' ? marketsResult.value.status : 'network';
+    throw new Error(`CoinGecko returned HTTP ${status}`);
   }
-  const raw = (await res.json()) as CoinGeckoRawCoin[];
+  const raw = (await marketsResult.value.json()) as CoinGeckoRawCoin[];
+
+  let globalMarketCapUsd: number | undefined;
+  let btcDominancePct: number | undefined;
+  let totalVolume24hUsd: number | undefined;
+  if (globalResult.status === 'fulfilled' && globalResult.value.ok) {
+    try {
+      const globalJson = (await globalResult.value.json()) as {
+        data?: {
+          total_market_cap?: { usd?: number };
+          market_cap_percentage?: { btc?: number };
+          total_volume?: { usd?: number };
+        };
+      };
+      if (globalJson.data?.total_market_cap?.usd) {
+        globalMarketCapUsd = Number(globalJson.data.total_market_cap.usd);
+      }
+      if (globalJson.data?.market_cap_percentage?.btc) {
+        btcDominancePct = Number(globalJson.data.market_cap_percentage.btc);
+      }
+      if (globalJson.data?.total_volume?.usd) {
+        totalVolume24hUsd = Number(globalJson.data.total_volume.usd);
+      }
+    } catch {
+      // Optional global metrics
+    }
+  }
+
   const assets: MarketAsset[] = (Array.isArray(raw) ? raw : []).map((c) => ({
     id: String(c.id || ''),
     symbol: String(c.symbol || '').toUpperCase(),
@@ -60,6 +94,10 @@ async function fetchDirectCoinGecko(): Promise<MarketOverviewData> {
     attributionUrl: 'https://www.coingecko.com/',
     lastUpdated: new Date().toISOString(),
     cached: false,
+    cacheTtlSeconds: 90,
+    globalMarketCapUsd,
+    btcDominancePct,
+    totalVolume24hUsd,
     assets,
   };
 }

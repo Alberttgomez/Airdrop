@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { HomePage } from './pages/HomePage';
 import { NewsPage } from './pages/NewsPage';
+import { AuthorPage } from './pages/AuthorPage';
 import { MarketsPage } from './pages/MarketsPage';
 import { AirdropsPage } from './pages/AirdropsPage';
 import { NewsletterPage } from './pages/NewsletterPage';
@@ -154,6 +155,10 @@ export function App() {
           onNavigate={navigate}
         />
       );
+    }
+
+    if (currentPath === '/author/albert-gomez') {
+      return <AuthorPage articles={articles} onNavigate={navigate} />;
     }
 
     if (currentPath === '/markets') {

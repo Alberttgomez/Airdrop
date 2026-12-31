@@ -86,10 +86,46 @@ export function AirdropsPage({
 
   const activeProjects = useMemo(() => projects.filter((p) => !p.archived), [projects]);
 
-  const blockchains = useMemo(
-    () => ['All', ...Array.from(new Set(activeProjects.map((p) => p.blockchain)))],
+  const nonEndedCount = useMemo(
+    () => activeProjects.filter((p) => p.status !== 'ENDED').length,
     [activeProjects]
   );
+  const endedCount = activeProjects.length - nonEndedCount;
+
+  const blockchains = useMemo(() => {
+    const known = [
+      'Ethereum',
+      'Base',
+      'Solana',
+      'Arbitrum',
+      'Optimism',
+      'Polygon',
+      'Aptos',
+      'Sui',
+      'Canton Network',
+      'Hyperliquid',
+      'Bitcoin',
+      'ARC',
+      'Monad',
+      'Berachain',
+      'MegaETH',
+      'Abstract',
+    ];
+    const found = new Set<string>();
+    for (const p of activeProjects) {
+      let matched = false;
+      for (const net of known) {
+        if (p.blockchain.toLowerCase().includes(net.toLowerCase())) {
+          found.add(net);
+          matched = true;
+        }
+      }
+      if (!matched && !p.blockchain.includes('(') && !p.blockchain.includes(',')) {
+        found.add(p.blockchain.trim());
+      }
+    }
+    return ['All', ...Array.from(found).sort()];
+  }, [activeProjects]);
 
   const hasActiveFilter = Boolean(
     searchQuery.trim() ||
@@ -105,7 +141,9 @@ export function AirdropsPage({
     const q = searchQuery.trim().toLowerCase();
     const list = activeProjects.filter((p) => {
       if (showFavoritesOnly && !favorites.includes(p.id)) return false;
-      if (selectedChain !== 'All' && p.blockchain !== selectedChain) return false;
+      if (selectedChain !== 'All' && !p.blockchain.toLowerCase().includes(selectedChain.toLowerCase())) {
+        return false;
+      }
       if (selectedStatus !== 'All' && p.status !== selectedStatus) return false;
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
       if (selectedCost !== 'All' && p.costType !== (selectedCost as CostType)) return false;
@@ -176,8 +214,8 @@ export function AirdropsPage({
             Verified Crypto <span className="text-[#d3f372]">Airdrops &amp; Testnets.</span>
           </h1>
           <p className="mt-2 font-mono text-xs text-[#9a9a9a]">
-            Showing <strong className="text-white">{filteredProjects.length}</strong> of{' '}
-            {activeProjects.length} verified opportunities
+            Showing <strong className="text-white">{filteredProjects.length}</strong> listings ·{' '}
+            {nonEndedCount} active/upcoming · {endedCount} ended
           </p>
         </div>
 

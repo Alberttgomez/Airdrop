@@ -3,15 +3,18 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Clock,
   ExternalLink,
   Newspaper,
   Search,
   Share2,
+  ShieldAlert,
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/env';
 import { NEWS_CATEGORIES } from '../data/newsData';
 import type { AdSenseSettings, NewsArticle } from '../types';
 import { usePageMeta } from '../utils/seo';
+import { formatUtcDateTime } from '../utils/date';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 import { NewsletterBox } from '../components/NewsletterBox';
@@ -23,6 +26,14 @@ interface NewsPageProps {
   onNavigate: (path: string) => void;
 }
 
+function estimateReadingTime(article: NewsArticle): string {
+  if (article.readingTime) return article.readingTime;
+  const text = [article.headline, article.dek || '', article.summary, ...article.body, article.whyItMatters || '', article.closing || ''].join(' ');
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(2, Math.round(words / 210));
+  return `${mins} min read`;
+}
+
 export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
@@ -32,9 +43,18 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
     () =>
       articles
         .filter((a) => a.status === 'published')
-        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+        .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()),
     [articles]
   );
+
+  // Only show categories that have at least 1 published article
+  const activeCategories = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const a of published) {
+      counts.set(a.category, (counts.get(a.category) || 0) + 1);
+    }
+    return NEWS_CATEGORIES.filter((cat) => (counts.get(cat) || 0) > 0);
+  }, [published]);
 
   const article = useMemo(
     () => (slug ? published.find((a) => a.slug === slug) : undefined),
@@ -47,7 +67,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
     title: article ? article.seoTitle : 'Crypto News & Market Briefings',
     description: article
       ? article.metaDescription
-      : 'Original, source-verified cryptocurrency news covering DeFi, Ethereum, Solana, Layer 2s, funding, and Web3 security.',
+      : 'Original, source-verified cryptocurrency news covering Bitcoin, DeFi, Ethereum, funding, and Web3 security.',
     canonicalPath: slug ? `/news/${slug}` : '/news',
     ogType: article ? 'article' : 'website',
     noIndex: Boolean(slug && !article),
@@ -60,7 +80,12 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             description: article.metaDescription,
             datePublished: article.publishedAt,
             dateModified: article.updatedAt || article.publishedAt,
-            author: { '@type': 'Person', name: article.author, url: `${baseUrl}/about` },
+            image: `${baseUrl}${article.featuredImageUrl}`,
+            author: {
+              '@type': 'Person',
+              name: article.author,
+              url: `${baseUrl}/author/albert-gomez`,
+            },
             publisher: {
               '@type': 'Organization',
               name: APP_CONFIG.appName,
@@ -103,7 +128,8 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
     }
 
     const related = published
-      .filter((a) => a.id !== article.id)
+      .filter((a) => a.id !== article.id && a.category === article.category)
+      .concat(published.filter((a) => a.id !== article.id && a.category !== article.category))
       .slice(0, 3);
 
     const handleCopy = async () => {
@@ -115,6 +141,8 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
         // Ignore clipboard errors
       }
     };
+
+    const readingTime = estimateReadingTime(article);
 
     return (
       <main className="mx-auto max-w-[960px] space-y-8 px-5 py-12 sm:px-8 animate-fade-slide">
@@ -147,80 +175,169 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
           </button>
         </div>
 
-        <article className="t-card rounded-2xl p-7 sm:p-10 space-y-6">
-          <header className="border-b border-white/10 pb-6">
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[#9a9a9a]">
-              <span className="rounded-full border border-[#d3f372]/40 px-2.5 py-0.5 text-[#d3f372]">
-                {article.category}
-              </span>
-              <span>Published {article.publishedAt}</span>
-              {article.updatedAt && article.updatedAt !== article.publishedAt && (
-                <span>• Updated {article.updatedAt}</span>
-              )}
-              {article.confidence && <span>• Confidence: {article.confidence}</span>}
+        <article className="t-card overflow-hidden rounded-2xl">
+          {/* Hero Image + Credit */}
+          <figure className="border-b border-white/10 bg-[#0b0c0b]">
+            <div className="aspect-[16/9] w-full overflow-hidden">
+              <img
+                src={article.featuredImageUrl}
+                alt={article.featuredImageAlt}
+                className="h-full w-full object-cover"
+              />
             </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 px-6 py-2.5 text-[11px] text-[#9a9a9a]">
+              <span>{article.featuredImageAlt}</span>
+              <span>Credit: {article.imageCredit || 'Dropty Editorial Graphic'}</span>
+            </figcaption>
+          </figure>
 
-            <h1 className="mt-4 font-display text-3xl font-medium leading-tight text-white sm:text-4xl">
-              {article.headline}
-            </h1>
-
-            <p className="mt-3 text-base leading-relaxed text-[#cecece]">{article.summary}</p>
-
-            <p className="mt-4 font-mono text-xs text-[#9a9a9a]">
-              Edited by{' '}
-              <AppLink
-                href="/about"
-                onNavigate={onNavigate}
-                className="text-white underline hover:text-[#d3f372]"
-              >
-                {article.author}
-              </AppLink>
-            </p>
-          </header>
-
-          <div className="space-y-4 text-sm leading-relaxed text-[#cecece] sm:text-base">
-            {article.body.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
-
-          {/* Sources & References */}
-          {article.sources.length > 0 && (
-            <section className="border-t border-white/10 pt-6">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
-                Sources &amp; Primary References
-              </h2>
-              <ul className="mt-3 space-y-2">
-                {article.sources.map((src) => (
-                  <li key={src.url} className="text-xs">
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#93c4ce] hover:text-[#d3f372] hover:underline"
-                    >
-                      <span>{src.label}</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* Tags */}
-          {article.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-              {article.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 font-mono text-[10px] text-[#9a9a9a]"
-                >
-                  #{tag}
+          <div className="space-y-6 p-7 sm:p-10">
+            <header className="border-b border-white/10 pb-6">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[#9a9a9a]">
+                <span className="rounded-full border border-[#d3f372]/40 bg-[#d3f372]/10 px-2.5 py-0.5 text-[#d3f372]">
+                  {article.category}
+                  {article.subcategory ? ` · ${article.subcategory}` : ''}
                 </span>
+                <span>{formatUtcDateTime(article.publishedAt)}</span>
+                {article.updatedAt && article.updatedAt !== article.publishedAt && (
+                  <span>• Updated {formatUtcDateTime(article.updatedAt)}</span>
+                )}
+                <span className="inline-flex items-center gap-1">
+                  • <Clock className="h-3 w-3" /> {readingTime}
+                </span>
+              </div>
+
+              <h1 className="mt-4 font-display text-3xl font-medium leading-tight text-white sm:text-4xl">
+                {article.headline}
+              </h1>
+
+              <p className="mt-3 text-base leading-relaxed text-[#cecece]">
+                {article.dek || article.summary}
+              </p>
+
+              {/* Author Byline */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <AppLink
+                  href="/author/albert-gomez"
+                  onNavigate={onNavigate}
+                  className="group inline-flex items-center gap-3"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d3f372]/40 bg-[#d3f372]/15 font-display text-xs font-semibold text-[#d3f372]"
+                  >
+                    AG
+                  </span>
+                  <span className="text-xs">
+                    <span className="block font-medium text-white group-hover:text-[#d3f372]">
+                      By {article.author}
+                    </span>
+                    <span className="block text-[11px] text-[#9a9a9a]">
+                      Founder &amp; Editor · Edited by {article.author}
+                    </span>
+                  </span>
+                </AppLink>
+
+                {article.confidence && (
+                  <span className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 font-mono text-[11px] text-[#cecece]">
+                    Verification confidence: <strong className="text-[#d3f372]">{article.confidence}</strong>
+                  </span>
+                )}
+              </div>
+            </header>
+
+            {/* Key Points Box */}
+            {article.keyPoints && article.keyPoints.length > 0 && (
+              <section
+                aria-label="Key points"
+                className="rounded-xl border border-[#d3f372]/25 bg-[#0f130d] p-5"
+              >
+                <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                  Key Points
+                </h2>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#e4e4e7]">
+                  {article.keyPoints.map((point, idx) => (
+                    <li key={idx}>{point}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Article Body */}
+            <div className="space-y-4 text-sm leading-relaxed text-[#cecece] sm:text-base">
+              {article.body.map((para, i) => (
+                <p key={i}>{para}</p>
               ))}
             </div>
-          )}
+
+            {/* Why It Matters */}
+            {article.whyItMatters && (
+              <section className="rounded-xl border border-white/15 bg-[#141414] p-5">
+                <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                  Why It Matters
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#e4e4e7]">
+                  {article.whyItMatters}
+                </p>
+              </section>
+            )}
+
+            {article.closing && (
+              <p className="text-sm leading-relaxed text-[#cecece] sm:text-base">
+                {article.closing}
+              </p>
+            )}
+
+            {/* Verification & Not Financial Advice Note */}
+            <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0f100f] p-4 text-xs text-[#9a9a9a]">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#d3f372]" />
+              <div>
+                {article.editorialNote && <p className="text-[#cecece]">{article.editorialNote}</p>}
+                <p className="mt-1">
+                  Informational reporting only — not financial, investment, or legal advice. Never
+                  send cryptocurrency to unverified addresses or share wallet recovery phrases.
+                </p>
+              </div>
+            </div>
+
+            {/* Sources & References */}
+            {article.sources.length > 0 && (
+              <section className="border-t border-white/10 pt-6">
+                <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                  Primary Sources &amp; References
+                </h2>
+                <ul className="mt-3 space-y-2">
+                  {article.sources.map((src) => (
+                    <li key={src.url} className="text-xs">
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[#93c4ce] hover:text-[#d3f372] hover:underline"
+                      >
+                        <span>{src.label}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Tags */}
+            {article.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                {article.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 font-mono text-[10px] text-[#9a9a9a]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         </article>
 
         <NewsletterBox compact onNavigate={onNavigate} />
@@ -231,17 +348,31 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             <h2 className="font-display text-xl font-medium text-white">Related Stories</h2>
             <div className="grid gap-4 md:grid-cols-3">
               {related.map((rel) => (
-                <article key={rel.id} className="t-card rounded-2xl p-5">
-                  <span className="font-mono text-[10px] text-[#d3f372]">{rel.category}</span>
-                  <h3 className="mt-1.5 font-display text-sm font-medium text-white">
-                    <AppLink
-                      href={`/news/${rel.slug}`}
-                      onNavigate={onNavigate}
-                      className="hover:text-[#d3f372]"
-                    >
-                      {rel.headline}
-                    </AppLink>
-                  </h3>
+                <article key={rel.id} className="t-card overflow-hidden rounded-2xl">
+                  <AppLink href={`/news/${rel.slug}`} onNavigate={onNavigate} className="block">
+                    <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
+                      <img
+                        src={rel.featuredImageUrl}
+                        alt={rel.featuredImageAlt}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </AppLink>
+                  <div className="p-4">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
+                      <span className="text-[#d3f372]">{rel.category}</span>
+                      <span>{formatUtcDateTime(rel.publishedAt)}</span>
+                    </div>
+                    <h3 className="mt-2 font-display text-sm font-medium leading-snug text-white">
+                      <AppLink
+                        href={`/news/${rel.slug}`}
+                        onNavigate={onNavigate}
+                        className="hover:text-[#d3f372]"
+                      >
+                        {rel.headline}
+                      </AppLink>
+                    </h3>
+                  </div>
                 </article>
               ))}
             </div>
@@ -257,7 +388,7 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
   const filtered = published.filter((a) => {
     if (selectedCategory !== 'All' && a.category !== selectedCategory) return false;
     if (query.trim()) {
-      const hay = `${a.headline} ${a.summary} ${a.category} ${a.tags.join(' ')}`.toLowerCase();
+      const hay = `${a.headline} ${a.summary} ${a.category} ${a.subcategory || ''} ${a.tags.join(' ')}`.toLowerCase();
       if (!hay.includes(query.trim().toLowerCase())) return false;
     }
     return true;
@@ -275,8 +406,8 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
             Latest Crypto <span className="text-[#d3f372]">News.</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#cecece]">
-            Source-verified reporting across DeFi, Layer 2 ecosystems, token launches, security
-            incidents, and funding.
+            Source-verified reporting across Bitcoin, DeFi, Layer 2 ecosystems, regulation, security
+            incidents, and institutional flows.
           </p>
         </div>
 
@@ -292,9 +423,9 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
         </div>
       </header>
 
-      {/* Category Filter Pills */}
+      {/* Dynamic Category Filter Pills (only categories with >= 1 article) */}
       <div className="flex flex-wrap gap-2">
-        {['All', ...NEWS_CATEGORIES].map((cat) => (
+        {['All', ...activeCategories].map((cat) => (
           <button
             key={cat}
             type="button"
@@ -314,26 +445,46 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
       {filtered.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
-            <article key={item.id} className="t-card flex flex-col justify-between rounded-2xl p-6">
+            <article key={item.id} className="t-card flex flex-col justify-between overflow-hidden rounded-2xl">
               <div>
-                <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
-                  <span className="text-[#d3f372]">{item.category}</span>
-                  <span>{item.publishedAt}</span>
+                <AppLink href={`/news/${item.slug}`} onNavigate={onNavigate} className="block">
+                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
+                    <img
+                      src={item.featuredImageUrl}
+                      alt={item.featuredImageAlt}
+                      className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                    />
+                  </div>
+                </AppLink>
+                <div className="p-6 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9a9a9a]">
+                    <span className="text-[#d3f372]">
+                      {item.category}
+                      {item.subcategory ? ` · ${item.subcategory}` : ''}
+                    </span>
+                    <span>{formatUtcDateTime(item.publishedAt)}</span>
+                  </div>
+                  <h2 className="mt-3 font-display text-xl font-medium leading-snug text-white">
+                    <AppLink
+                      href={`/news/${item.slug}`}
+                      onNavigate={onNavigate}
+                      className="hover:text-[#d3f372]"
+                    >
+                      {item.headline}
+                    </AppLink>
+                  </h2>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#cecece]">{item.summary}</p>
                 </div>
-                <h2 className="mt-3 font-display text-xl font-medium leading-snug text-white">
-                  <AppLink
-                    href={`/news/${item.slug}`}
-                    onNavigate={onNavigate}
-                    className="hover:text-[#d3f372]"
-                  >
-                    {item.headline}
-                  </AppLink>
-                </h2>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#cecece]">{item.summary}</p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
-                <span className="font-mono text-[11px] text-[#9a9a9a]">{item.author}</span>
+              <div className="flex items-center justify-between border-t border-white/10 px-6 py-4 text-xs">
+                <AppLink
+                  href="/author/albert-gomez"
+                  onNavigate={onNavigate}
+                  className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372]"
+                >
+                  By {item.author}
+                </AppLink>
                 <AppLink
                   href={`/news/${item.slug}`}
                   onNavigate={onNavigate}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dropty — Crypto Media, Market Intelligence &amp; Airdrop Research</title>
+    <link>https://www.dropty.xyz/</link>
+    <description>Source-verified cryptocurrency news, live market data, briefings, and airdrop research edited by Albert Gomez.</description>
+    <language>en-us</language>
+    <atom:link href="https://www.dropty.xyz/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Public Companies Now Hold About 1.28 Million Bitcoin — and One Company Holds Two-Thirds of It</title>
+      <link>https://www.dropty.xyz/news/public-companies-1-28-million-bitcoin-strategy-concentration</link>
+      <guid>https://www.dropty.xyz/news/public-companies-1-28-million-bitcoin-strategy-concentration</guid>
+      <pubDate>Thu, 31 Dec 2026 23:00:00 GMT</pubDate>
+      <description>Tracked public companies held roughly 1.28 million BTC at year-end, about 6.1% of all bitcoin that will ever exist. Strategy alone accounts for about two-thirds of the corporate total.</description>
+    </item>
+    <item>
+      <title>Coinbase Lost $87.5 Million of Its Own Money on Christmas Day. Customer Funds Were Not Touched, It Says</title>
+      <link>https://www.dropty.xyz/news/coinbase-christmas-day-exploit-87-5-million-customer-funds</link>
+      <guid>https://www.dropty.xyz/news/coinbase-christmas-day-exploit-87-5-million-customer-funds</guid>
+      <pubDate>Thu, 31 Dec 2026 21:30:00 GMT</pubDate>
+      <description>Attackers exploited a flaw in how Coinbase processes Solana deposits to steal an estimated $87.5 million in corporate funds. Coinbase says no customer assets were impacted.</description>
+    </item>
+    <item>
+      <title>Fed Minutes Point to More Rate Hikes in 2027. Bitcoin Rallied Anyway</title>
+      <link>https://www.dropty.xyz/news/fed-minutes-rate-hikes-2027-bitcoin-macro-outlook</link>
+      <guid>https://www.dropty.xyz/news/fed-minutes-rate-hikes-2027-bitcoin-macro-outlook</guid>
+      <pubDate>Thu, 31 Dec 2026 20:00:00 GMT</pubDate>
+      <description>Minutes from the Federal Reserve's December meeting show almost all officials expected further rate increases in 2027. Bitcoin climbed above $51,000 regardless.</description>
+    </item>
+    <item>
+      <title>Washington Wrote Crypto's Rulebook Without Congress in 2026. 2027 Tests Whether It Lasts</title>
+      <link>https://www.dropty.xyz/news/washington-crypto-rulebook-2026-clarity-act-sec-cftc-2027</link>
+      <guid>https://www.dropty.xyz/news/washington-crypto-rulebook-2026-clarity-act-sec-cftc-2027</guid>
+      <pubDate>Thu, 31 Dec 2026 18:30:00 GMT</pubDate>
+      <description>Congress failed to pass market-structure legislation in 2026, so the SEC, CFTC and banking regulators wrote the rules themselves.</description>
+    </item>
+    <item>
+      <title>Bitcoin Mining Difficulty Posts Its First Annual Decline in Network History</title>
+      <link>https://www.dropty.xyz/news/bitcoin-mining-difficulty-first-annual-decline-2026</link>
+      <guid>https://www.dropty.xyz/news/bitcoin-mining-difficulty-first-annual-decline-2026</guid>
+      <pubDate>Thu, 31 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Bitcoin's mining difficulty fell 5.94% on December 27 to 126.67 trillion, locking in the first calendar-year decline since the network launched in 2009.</description>
+    </item>
+    <item>
+      <title>Bitcoin ETFs Add $53 Million, but 2026 Is Set to Be Their First Year of Net Outflows</title>
+      <link>https://www.dropty.xyz/news/bitcoin-etfs-53-million-inflows-first-net-outflow-year-2026</link>
+      <guid>https://www.dropty.xyz/news/bitcoin-etfs-53-million-inflows-first-net-outflow-year-2026</guid>
+      <pubDate>Thu, 31 Dec 2026 15:30:00 GMT</pubDate>
+      <description>U.S. spot Bitcoin ETFs took in $53 million on December 30, led by Fidelity, while remaining on course for about $7.34 billion in net withdrawals for 2026.</description>
+    </item>
+    <item>
+      <title>Bitcoin Developers Reach a Compromise on Quantum-Resistant Signatures</title>
+      <link>https://www.dropty.xyz/news/bitcoin-developers-compromise-quantum-resistant-signatures-waystone</link>
+      <guid>https://www.dropty.xyz/news/bitcoin-developers-compromise-quantum-resistant-signatures-waystone</guid>
+      <pubDate>Thu, 31 Dec 2026 14:00:00 GMT</pubDate>
+      <description>Bitcoin's two rival quantum-resistance proposals converged on December 30, when the Waystone team agreed that new addresses may still use today's signatures.</description>
+    </item>
+  </channel>
+</rss>

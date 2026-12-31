@@ -205,16 +205,37 @@ async function fetchLiveMarkets() {
 
   const endpoint =
     'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h';
+  const globalEndpoint = 'https://api.coingecko.com/api/v3/global';
   const headers = { Accept: 'application/json' };
   if (COINGECKO_API_KEY) {
     headers['x-cg-demo-api-key'] = COINGECKO_API_KEY;
   }
 
-  const response = await fetch(endpoint, { headers });
-  if (!response.ok) {
-    throw new Error(`Market provider returned HTTP ${response.status}`);
+  const [marketsResult, globalResult] = await Promise.allSettled([
+    fetch(endpoint, { headers }),
+    fetch(globalEndpoint, { headers }),
+  ]);
+
+  if (marketsResult.status !== 'fulfilled' || !marketsResult.value.ok) {
+    const status = marketsResult.status === 'fulfilled' ? marketsResult.value.status : 'network';
+    throw new Error(`Market provider returned HTTP ${status}`);
   }
-  const rawList = await response.json();
+  const rawList = await marketsResult.value.json();
+
+  let globalMarketCapUsd;
+  let btcDominancePct;
+  let totalVolume24hUsd;
+  if (globalResult.status === 'fulfilled' && globalResult.value.ok) {
+    try {
+      const globalJson = await globalResult.value.json();
+      const g = globalJson?.data;
+      if (g?.total_market_cap?.usd) globalMarketCapUsd = Number(g.total_market_cap.usd);
+      if (g?.market_cap_percentage?.btc) btcDominancePct = Number(g.market_cap_percentage.btc);
+      if (g?.total_volume?.usd) totalVolume24hUsd = Number(g.total_volume.usd);
+    } catch {
+      // Optional global metrics; omit if unparseable
+    }
+  }
   const assets = (Array.isArray(rawList) ? rawList : []).map((c) => ({
     id: String(c.id),
     symbol: String(c.symbol || '').toUpperCase(),
@@ -243,6 +264,10 @@ async function fetchLiveMarkets() {
     attributionUrl: 'https://www.coingecko.com/',
     lastUpdated: new Date().toISOString(),
     cached: false,
+    cacheTtlSeconds: Math.round(MARKET_TTL_MS / 1000),
+    globalMarketCapUsd,
+    btcDominancePct,
+    totalVolume24hUsd,
     assets,
   };
   marketCache = { data: payload, expiresAt: now + MARKET_TTL_MS };

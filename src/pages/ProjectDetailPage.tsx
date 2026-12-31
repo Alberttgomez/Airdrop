@@ -15,6 +15,7 @@ import {
 import { APP_CONFIG } from '../config/env';
 import type { AdSenseSettings, AirdropProject } from '../types';
 import { usePageMeta } from '../utils/seo';
+import { formatUtcDate } from '../utils/date';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 import { StatusBadge } from '../components/StatusBadge';
@@ -273,11 +274,17 @@ export function ProjectDetailPage({
             </div>
           </div>
           <div>
-            <div className="t-eyebrow">LAST VERIFIED</div>
-            <div className="mt-1 font-mono text-xs text-[#93c4ce]">{project.lastVerified}</div>
+            <div className="t-eyebrow">LISTING VERIFIED</div>
+            <div className="mt-1 font-mono text-xs text-[#93c4ce]">
+              {formatUtcDate(project.lastVerified)}
+            </div>
             <div className="mt-0.5 text-[11px] text-[#9a9a9a]">
               Reviewed by{' '}
-              <AppLink href="/about" onNavigate={onNavigate} className="text-[#cecece] underline hover:text-[#d3f372]">
+              <AppLink
+                href="/author/albert-gomez"
+                onNavigate={onNavigate}
+                className="text-[#cecece] underline hover:text-[#d3f372]"
+              >
                 {APP_CONFIG.editorName}
               </AppLink>
             </div>
@@ -290,8 +297,15 @@ export function ProjectDetailPage({
         <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
         <div className="space-y-1.5 text-xs leading-relaxed text-[#cecece]">
           <p>
-            <strong className="text-white">Reward Status ({project.rewardConfirmation}):</strong>{' '}
+            <strong className="text-white">
+              Reward Confirmation ({project.rewardConfirmation}):
+            </strong>{' '}
             {project.rewardInfo}
+            {project.rewardConfirmation !== 'Confirmed' && (
+              <span className="ml-1 text-amber-300">
+                — Listing verification does not guarantee a future token or reward.
+              </span>
+            )}
           </p>
           {project.vestingInfo && project.vestingInfo !== 'Not publicly confirmed' && (
             <p>
@@ -421,8 +435,12 @@ export function ProjectDetailPage({
               Official Sources &amp; Verification
             </h2>
             <p className="mt-1 font-mono text-[11px] text-[#9a9a9a]">
-              Last verified: {project.lastVerified} · Reviewed by{' '}
-              <AppLink href="/about" onNavigate={onNavigate} className="text-[#cecece] underline hover:text-[#d3f372]">
+              Listing verified: {formatUtcDate(project.lastVerified)} · Reviewed by{' '}
+              <AppLink
+                href="/author/albert-gomez"
+                onNavigate={onNavigate}
+                className="text-[#cecece] underline hover:text-[#d3f372]"
+              >
                 {APP_CONFIG.editorName}
               </AppLink>
             </p>

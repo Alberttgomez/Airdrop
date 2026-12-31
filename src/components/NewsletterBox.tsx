@@ -73,11 +73,11 @@ export function NewsletterBox({ compact = false, onNavigate }: NewsletterBoxProp
               compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
             }`}
           >
-            Your daily edge in <span className="text-[#d3f372]">crypto.</span>
+            Your edge in <span className="text-[#d3f372]">crypto intelligence.</span>
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-[#cecece] sm:text-sm">
-            Get the most important crypto news, live market updates, and verified emerging
-            opportunities delivered to your inbox. Unsubscribe anytime.
+            Get verified crypto news, live market updates, and airdrop research written by Albert
+            Gomez—delivered to your inbox when briefings publish. Unsubscribe anytime.
           </p>
         </div>
 

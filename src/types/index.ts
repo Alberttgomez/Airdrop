@@ -163,10 +163,17 @@ export interface NewsArticle {
   updatedAt?: string;
   featured: boolean;
   status: 'published' | 'draft';
+  subcategory?: string;
+  dek?: string;
+  keyPoints?: string[];
+  whyItMatters?: string;
+  closing?: string;
+  readingTime?: string;
   editorialNote?: string;
-  confidence?: 'High' | 'Medium' | 'Developing';
+  confidence?: 'High' | 'Medium-High' | 'Medium' | 'Developing';
   featuredImageUrl: string;
   featuredImageAlt: string;
+  imageCredit?: string;
   sources: NewsSource[];
 }
 
@@ -193,6 +200,10 @@ export interface MarketOverviewData {
   attributionUrl: string;
   lastUpdated: string;
   cached: boolean;
+  cacheTtlSeconds?: number;
+  globalMarketCapUsd?: number;
+  btcDominancePct?: number;
+  totalVolume24hUsd?: number;
   assets: MarketAsset[];
 }
 

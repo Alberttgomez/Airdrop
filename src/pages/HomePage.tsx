@@ -21,9 +21,9 @@ import type {
   PlatformUpdate,
 } from '../types';
 import { usePageMeta } from '../utils/seo';
+import { formatUtcDateTime, formatUtcTime } from '../utils/date';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
-import { DottedGlobe } from '../components/DottedGlobe';
 import { NewsletterBox } from '../components/NewsletterBox';
 import { ProjectCard } from '../components/ProjectCard';
 
@@ -98,6 +98,36 @@ export function HomePage({
   });
 
   const [globalQuery, setGlobalQuery] = useState('');
+  const [heroEmail, setHeroEmail] = useState('');
+  const [heroSubState, setHeroSubState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [heroSubMsg, setHeroSubMsg] = useState('');
+
+  const handleHeroSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = heroEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setHeroSubState('error');
+      setHeroSubMsg('Enter a valid email address.');
+      return;
+    }
+    setHeroSubState('loading');
+    setHeroSubMsg('');
+    try {
+      const res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, format: 'Both' }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(json.error || 'Subscription failed.');
+      setHeroSubState('success');
+      setHeroSubMsg('Subscribed to Dropty Briefings.');
+      setHeroEmail('');
+    } catch (err) {
+      setHeroSubState('error');
+      setHeroSubMsg(err instanceof Error ? err.message : 'Unable to subscribe right now.');
+    }
+  };
 
   const publishedArticles = useMemo(
     () =>
@@ -111,6 +141,12 @@ export function HomePage({
     () => projects.filter((p) => !p.archived),
     [projects]
   );
+
+  const nonEndedCount = useMemo(
+    () => activeProjects.filter((p) => p.status !== 'ENDED').length,
+    [activeProjects]
+  );
+  const endedCount = activeProjects.length - nonEndedCount;
 
   const keyMarkets: MarketAsset[] = useMemo(() => {
     if (!marketData) return [];
@@ -185,9 +221,18 @@ export function HomePage({
                   </AppLink>
                 );
               })
+            ) : marketLoading ? (
+              <div className="flex items-center gap-4" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    className="inline-block h-3.5 w-24 animate-pulse rounded bg-white/10"
+                  />
+                ))}
+              </div>
             ) : (
               <span className="font-mono text-[11px] text-[#9a9a9a]">
-                {marketLoading ? 'Loading live CoinGecko prices...' : 'Market feed temporarily unavailable'}
+                Live feed temporarily unavailable
               </span>
             )}
           </div>
@@ -195,7 +240,7 @@ export function HomePage({
           <div className="flex items-center gap-3 font-mono text-[10px] text-[#9a9a9a]">
             {marketData && (
               <span>
-                via CoinGecko • {new Date(marketData.lastUpdated).toLocaleTimeString()}
+                via CoinGecko · Updated {formatUtcTime(marketData.lastUpdated)}
               </span>
             )}
             <AppLink href="/markets" onNavigate={onNavigate} className="text-[#d3f372] hover:underline">
@@ -205,60 +250,184 @@ export function HomePage({
         </div>
       </div>
 
-      {/* 2. EDITORIAL HERO */}
-      <section className="relative mx-auto flex min-h-[480px] max-w-[1280px] items-center px-5 py-14 sm:px-8 lg:px-12">
+      {/* 2. TWO-COLUMN EDITORIAL MEDIA HERO */}
+      <section className="relative mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div
           className="pointer-events-none absolute inset-0 -z-10"
           style={{
             background:
-              'radial-gradient(46% 62% at 84% 52%, rgba(211, 243, 114, 0.12) 0%, rgba(211, 243, 114, 0) 72%)',
+              'radial-gradient(46% 62% at 84% 35%, rgba(211, 243, 114, 0.1) 0%, rgba(211, 243, 114, 0) 72%)',
           }}
         />
-        <div className="pointer-events-none absolute -right-40 top-0 -z-10 opacity-70 md:-right-24 lg:right-0">
-          <DottedGlobe size={580} />
-          <div
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(180deg, rgba(11,12,11,0) 55%, #0b0c0b 94%)' }}
-          />
-        </div>
 
-        <div className="relative z-10 max-w-[680px]">
-          <span className="t-eyebrow-lime mb-4 inline-block">
-            CRYPTO MEDIA • MARKET INTELLIGENCE • AIRDROP RADAR
-          </span>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Headline, Subheadline, Inline Newsletter + Global Search */}
+          <div className="lg:col-span-6">
+            <span className="t-eyebrow-lime mb-3 inline-block">
+              INDEPENDENT CRYPTO MEDIA • LIVE MARKETS • AIRDROP RESEARCH
+            </span>
 
-          <h1 className="font-display text-[40px] font-medium leading-[1.05] tracking-tight text-white sm:text-[56px] lg:text-[68px]">
-            Your daily edge in
-            <br />
-            <span className="text-[#d3f372]">crypto intelligence.</span>
-          </h1>
+            <h1 className="font-display text-[38px] font-medium leading-[1.06] tracking-tight text-white sm:text-[50px] lg:text-[56px]">
+              Your daily edge in
+              <br />
+              <span className="text-[#d3f372]">crypto intelligence.</span>
+            </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#cecece] sm:text-lg">
-            Verified crypto news, live market data, independent research, and transparent airdrop
-            tracking—without hype or guaranteed-profit claims.
-          </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#cecece]">
+              Source-verified crypto news, live CoinGecko market data, and transparent airdrop
+              research—edited by Albert Gomez without hype or guaranteed-reward claims.
+            </p>
 
-          {/* Global Cross-Platform Search */}
-          <div className="mt-7 flex max-w-xl flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9a9a9a]" />
-              <input
-                type="search"
-                aria-label="Search Dropty news and airdrops"
-                value={globalQuery}
-                onChange={(e) => setGlobalQuery(e.target.value)}
-                placeholder="Search news, ecosystems, or airdrop listings..."
-                className="w-full rounded-full border border-white/20 bg-[#141414] py-3.5 pl-11 pr-4 text-sm text-white placeholder-[#9a9a9a] focus:border-[#d3f372] focus:outline-none"
-              />
+            {/* Inline Newsletter Subscribe */}
+            <form onSubmit={handleHeroSubscribe} className="mt-6 max-w-lg">
+              <div className="flex flex-col gap-2.5 sm:flex-row">
+                <input
+                  type="email"
+                  required
+                  aria-label="Email address for Dropty Briefings"
+                  value={heroEmail}
+                  onChange={(e) => setHeroEmail(e.target.value)}
+                  placeholder="Enter your email for Dropty Briefings..."
+                  className="flex-1 rounded-full border border-white/20 bg-[#141414] px-4 py-3 text-sm text-white placeholder-[#9a9a9a] focus:border-[#d3f372] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={heroSubState === 'loading'}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d3f372] px-6 py-3 text-sm font-semibold text-[#09090a] transition hover:bg-[#e1f99a] disabled:opacity-60"
+                >
+                  <span>{heroSubState === 'loading' ? 'Subscribing...' : 'Subscribe'}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+              {heroSubMsg && (
+                <p
+                  className={`mt-2 text-xs ${
+                    heroSubState === 'success' ? 'text-[#d3f372]' : 'text-rose-400'
+                  }`}
+                >
+                  {heroSubMsg}
+                </p>
+              )}
+            </form>
+
+            {/* Global Search */}
+            <div className="mt-5 max-w-lg">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9a9a9a]" />
+                <input
+                  type="search"
+                  aria-label="Search Dropty news and airdrops"
+                  value={globalQuery}
+                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  placeholder="Search news, ecosystems, or airdrop listings..."
+                  className="w-full rounded-full border border-white/15 bg-[#0f100f] py-2.5 pl-11 pr-4 text-xs text-white placeholder-[#9a9a9a] focus:border-[#d3f372] focus:outline-none"
+                />
+              </div>
             </div>
-            <AppLink
-              href="/newsletter"
-              onNavigate={onNavigate}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d3f372] px-6 py-3.5 text-sm font-semibold text-[#09090a] transition hover:bg-[#e1f99a]"
-            >
-              <span>Join Newsletter</span>
-              <ArrowRight className="h-4 w-4" />
-            </AppLink>
+          </div>
+
+          {/* Right Column: Lead Story + Mini Market Panel */}
+          <div className="space-y-4 lg:col-span-6">
+            {featuredLead && (
+              <article className="t-card-lime overflow-hidden rounded-2xl">
+                <AppLink href={`/news/${featuredLead.slug}`} onNavigate={onNavigate} className="block">
+                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
+                    <img
+                      src={featuredLead.featuredImageUrl}
+                      alt={featuredLead.featuredImageAlt}
+                      className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                    />
+                  </div>
+                </AppLink>
+                <div className="p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#9a9a9a]">
+                    <span className="rounded-full border border-[#d3f372]/40 bg-[#d3f372]/10 px-2.5 py-0.5 text-[#d3f372]">
+                      LEAD STORY · {featuredLead.category}
+                    </span>
+                    <span>{formatUtcDateTime(featuredLead.publishedAt)}</span>
+                  </div>
+                  <h2 className="mt-2.5 font-display text-xl font-medium leading-snug text-white sm:text-2xl">
+                    <AppLink
+                      href={`/news/${featuredLead.slug}`}
+                      onNavigate={onNavigate}
+                      className="hover:text-[#d3f372]"
+                    >
+                      {featuredLead.headline}
+                    </AppLink>
+                  </h2>
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#cecece]">
+                    {featuredLead.summary}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+                    <AppLink
+                      href="/author/albert-gomez"
+                      onNavigate={onNavigate}
+                      className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372]"
+                    >
+                      By {featuredLead.author}
+                    </AppLink>
+                    <AppLink
+                      href={`/news/${featuredLead.slug}`}
+                      onNavigate={onNavigate}
+                      className="inline-flex items-center gap-1 font-semibold text-[#d3f372] hover:underline"
+                    >
+                      <span>Read</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </AppLink>
+                  </div>
+                </div>
+              </article>
+            )}
+
+            {/* Mini Market Panel */}
+            <div className="rounded-2xl border border-white/12 bg-[#0f100f] p-4">
+              <div className="mb-3 flex items-center justify-between text-[11px]">
+                <span className="font-mono uppercase tracking-wider text-[#d3f372]">
+                  Market Snapshot
+                </span>
+                <span className="font-mono text-[#9a9a9a]">
+                  {marketData ? `Updated ${formatUtcTime(marketData.lastUpdated)}` : 'CoinGecko USD'}
+                </span>
+              </div>
+              {keyMarkets.length > 0 ? (
+                <div className="grid grid-cols-3 gap-2.5">
+                  {keyMarkets.map((m) => {
+                    const up = (m.priceChangePercentage24h ?? 0) >= 0;
+                    return (
+                      <AppLink
+                        key={m.id}
+                        href={`/markets/${m.id}`}
+                        onNavigate={onNavigate}
+                        className="rounded-xl border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#d3f372]/40"
+                      >
+                        <div className="font-mono text-[11px] font-semibold text-white">
+                          {m.symbol}
+                        </div>
+                        <div className="mt-0.5 font-mono text-xs text-[#cecece]">
+                          {formatPrice(m.currentPrice)}
+                        </div>
+                        {m.priceChangePercentage24h !== null && (
+                          <div
+                            className={`mt-0.5 font-mono text-[10px] ${
+                              up ? 'text-[#d3f372]' : 'text-rose-400'
+                            }`}
+                          >
+                            {up ? '+' : ''}
+                            {m.priceChangePercentage24h.toFixed(2)}%
+                          </div>
+                        )}
+                      </AppLink>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-3 gap-2.5" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="h-16 animate-pulse rounded-xl bg-white/5" />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -267,16 +436,16 @@ export function HomePage({
         <AdSlot placementId="home-top-discreet" adSense={adSense} />
       </div>
 
-      {/* 3. FEATURED & LATEST CRYPTO NEWS */}
-      <section className="mx-auto max-w-[1280px] border-t border-white/10 px-5 py-14 sm:px-8 lg:px-12">
+      {/* 3. TODAY IN CRYPTO + LATEST STORIES */}
+      <section className="mx-auto max-w-[1280px] border-t border-white/10 px-5 py-12 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="t-eyebrow-lime inline-flex items-center gap-1.5">
               <Newspaper className="h-3.5 w-3.5" />
-              CRYPTO NEWS &amp; BRIEFINGS
+              TODAY IN CRYPTO
             </span>
             <h2 className="mt-2 font-display text-3xl font-medium text-white">
-              Featured &amp; Latest <span className="text-[#d3f372]">Stories.</span>
+              Latest Verified <span className="text-[#d3f372]">Headlines.</span>
             </h2>
           </div>
           <AppLink href="/news" onNavigate={onNavigate} className="text-xs font-semibold text-[#d3f372] hover:underline">
@@ -284,67 +453,90 @@ export function HomePage({
           </AppLink>
         </div>
 
-        {featuredLead ? (
-          <div className="mt-8 grid gap-6 lg:grid-cols-12">
-            {/* Lead Story */}
-            <article className="t-card-lime flex flex-col justify-between rounded-2xl p-7 lg:col-span-7">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#9a9a9a]">
-                  <span className="rounded-full border border-[#d3f372]/40 px-2.5 py-0.5 text-[#d3f372]">
-                    {featuredLead.category}
-                  </span>
-                  <span>{featuredLead.publishedAt}</span>
-                  <span>•</span>
-                  <span>By {featuredLead.author}</span>
-                </div>
-                <h3 className="mt-4 font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
-                  <AppLink
-                    href={`/news/${featuredLead.slug}`}
-                    onNavigate={onNavigate}
-                    className="hover:text-[#d3f372]"
-                  >
-                    {featuredLead.headline}
-                  </AppLink>
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#cecece]">
-                  {featuredLead.summary}
-                </p>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="font-mono text-[11px] text-[#9a9a9a]">
-                  {featuredLead.sources.length} primary sources linked
-                </span>
-                <AppLink
-                  href={`/news/${featuredLead.slug}`}
-                  onNavigate={onNavigate}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#09090a] hover:bg-[#d3f372]"
-                >
-                  <span>Read Article</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </AppLink>
-              </div>
-            </article>
-
-            {/* Latest Stories List */}
-            <div className="divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#0f100f] lg:col-span-5">
-              {latestStories.map((story) => (
-                <article key={story.id} className="p-5">
-                  <div className="flex items-center gap-2 font-mono text-[10px] text-[#9a9a9a]">
-                    <span className="text-[#d3f372]">{story.category}</span>
-                    <span>•</span>
-                    <span>{story.publishedAt}</span>
-                  </div>
-                  <h3 className="mt-1.5 font-display text-base font-medium text-white">
+        {matchingArticles.length > 0 ? (
+          <div className="mt-7 grid gap-6 lg:grid-cols-12">
+            {/* Today in Crypto Headline Wire (3–5 short headlines with UTC times) */}
+            <div className="rounded-2xl border border-white/12 bg-[#0f100f] p-5 lg:col-span-4">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                Today in Crypto
+              </h3>
+              <ul className="mt-4 divide-y divide-white/10">
+                {matchingArticles.slice(0, 5).map((story) => (
+                  <li key={story.id} className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#9a9a9a]">
+                      <span className="text-[#d3f372]">{story.category}</span>
+                      <span>·</span>
+                      <span>{formatUtcDateTime(story.publishedAt)}</span>
+                    </div>
                     <AppLink
                       href={`/news/${story.slug}`}
                       onNavigate={onNavigate}
-                      className="hover:text-[#d3f372]"
+                      className="mt-1 block text-sm font-medium leading-snug text-white hover:text-[#d3f372]"
                     >
                       {story.headline}
                     </AppLink>
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-xs text-[#9a9a9a]">{story.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Latest News Cards with Hero Images */}
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+              {latestStories.map((story) => (
+                <article
+                  key={story.id}
+                  className="t-card flex flex-col justify-between overflow-hidden rounded-2xl"
+                >
+                  <div>
+                    <AppLink href={`/news/${story.slug}`} onNavigate={onNavigate} className="block">
+                      <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0c0b]">
+                        <img
+                          src={story.featuredImageUrl}
+                          alt={story.featuredImageAlt}
+                          className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                        />
+                      </div>
+                    </AppLink>
+                    <div className="p-5 pb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9a9a9a]">
+                        <span className="text-[#d3f372]">
+                          {story.category}
+                          {story.subcategory ? ` · ${story.subcategory}` : ''}
+                        </span>
+                        <span>{formatUtcDateTime(story.publishedAt)}</span>
+                      </div>
+                      <h3 className="mt-2 font-display text-lg font-medium leading-snug text-white">
+                        <AppLink
+                          href={`/news/${story.slug}`}
+                          onNavigate={onNavigate}
+                          className="hover:text-[#d3f372]"
+                        >
+                          {story.headline}
+                        </AppLink>
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#cecece]">
+                        {story.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 text-xs">
+                    <AppLink
+                      href="/author/albert-gomez"
+                      onNavigate={onNavigate}
+                      className="font-mono text-[11px] text-[#9a9a9a] hover:text-[#d3f372]"
+                    >
+                      By {story.author}
+                    </AppLink>
+                    <AppLink
+                      href={`/news/${story.slug}`}
+                      onNavigate={onNavigate}
+                      className="inline-flex items-center gap-1 font-semibold text-[#d3f372] hover:underline"
+                    >
+                      <span>Read</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </AppLink>
+                  </div>
                 </article>
               ))}
             </div>
@@ -367,13 +559,16 @@ export function HomePage({
             <h2 className="mt-2 font-display text-3xl font-medium text-white">
               Active Campaigns, Testnets &amp; <span className="text-[#d3f372]">Points.</span>
             </h2>
+            <p className="mt-1 font-mono text-xs text-[#9a9a9a]">
+              {nonEndedCount} active/upcoming tracked · {endedCount} ended archived
+            </p>
           </div>
           <AppLink
             href="/airdrops"
             onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-[#d3f372] hover:text-[#d3f372]"
           >
-            <span>Explore All {activeProjects.length} Airdrops</span>
+            <span>Explore {nonEndedCount} Active Airdrops</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </AppLink>
         </div>

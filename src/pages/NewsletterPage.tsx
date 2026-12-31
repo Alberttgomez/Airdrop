@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Mail } from 'lucide-react';
 import type { NewsletterEdition } from '../types';
 import { usePageMeta } from '../utils/seo';
+import { formatUtcDateTime } from '../utils/date';
 import { AppLink } from '../components/AppLink';
 import { NewsletterBox } from '../components/NewsletterBox';
 
@@ -22,10 +23,10 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
   const edition = slug ? published.find((e) => e.slug === slug) : undefined;
 
   usePageMeta({
-    title: edition ? edition.title : 'Dropty Daily & Weekly Crypto Newsletter',
+    title: edition ? edition.title : 'Dropty Briefings & Weekly Crypto Newsletter',
     description: edition
       ? edition.summary
-      : 'Subscribe to Dropty Daily and Dropty Weekly for concise crypto news, live market updates, and verified airdrop radar briefings.',
+      : 'Subscribe to Dropty Briefings and Dropty Weekly for concise crypto news, live market updates, and verified airdrop research written by Albert Gomez.',
     canonicalPath: slug ? `/newsletter/${slug}` : '/newsletter',
     ogType: edition ? 'article' : 'website',
     noIndex: Boolean(slug && !edition),
@@ -82,9 +83,18 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
               <span className="rounded-full border border-[#d3f372]/40 px-2.5 py-0.5 text-[#d3f372]">
                 {edition.format}
               </span>
-              <span>Published {edition.publishedAt}</span>
+              <span>Published {formatUtcDateTime(edition.publishedAt)}</span>
               <span>•</span>
-              <span>Edited by {edition.author}</span>
+              <span>
+                Written by{' '}
+                <AppLink
+                  href="/author/albert-gomez"
+                  onNavigate={onNavigate}
+                  className="text-white underline hover:text-[#d3f372]"
+                >
+                  {edition.author}
+                </AppLink>
+              </span>
             </div>
             <h1 className="mt-4 font-display text-3xl font-medium text-white sm:text-4xl">
               {edition.title}
@@ -131,22 +141,60 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
       {/* Formats Overview */}
       <section className="grid gap-6 md:grid-cols-2">
         <div className="t-card rounded-2xl p-6">
-          <span className="t-eyebrow-lime">FORMAT 1</span>
-          <h2 className="mt-2 font-display text-xl font-medium text-white">Dropty Daily</h2>
+          <span className="t-eyebrow-lime">FORMAT 1 · MARKET BRIEFINGS</span>
+          <h2 className="mt-2 font-display text-xl font-medium text-white">Dropty Briefings</h2>
           <p className="mt-2 text-xs leading-relaxed text-[#cecece]">
-            A concise daily briefing covering: Market Overview (BTC, ETH, SOL), Top Crypto
-            Stories, Ecosystem Updates, Airdrop Radar, and Upcoming Deadlines.
+            Concise briefings written by Albert Gomez (targeted at 14:00 UTC on active news days)
+            covering BTC, ETH, and SOL market moves, verified crypto headlines, and airdrop
+            deadlines.
           </p>
         </div>
         <div className="t-card rounded-2xl p-6">
-          <span className="t-eyebrow">FORMAT 2</span>
+          <span className="t-eyebrow">FORMAT 2 · SUNDAY DIGEST</span>
           <h2 className="mt-2 font-display text-xl font-medium text-white">Dropty Weekly</h2>
           <p className="mt-2 text-xs leading-relaxed text-[#cecece]">
-            A deeper weekly edition featuring: Weekly Market Recap, Major Industry Developments,
-            Emerging Projects, Verified Airdrop Opportunities, and Security Highlights.
+            A deeper weekly synthesis sent Sundays at 16:00 UTC featuring: Weekly Market Recap,
+            Major Regulatory &amp; Protocol Developments, Verified Airdrop Opportunities, and
+            Security Highlights.
           </p>
         </div>
       </section>
+
+      {/* Complete Sample Edition */}
+      {published[0] && (
+        <section className="t-card rounded-2xl p-7 sm:p-9 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div>
+              <span className="t-eyebrow-lime">SAMPLE EDITION</span>
+              <h2 className="mt-1 font-display text-2xl font-medium text-white">
+                {published[0].title}
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] text-[#9a9a9a]">
+              {formatUtcDateTime(published[0].publishedAt)} · By{' '}
+              <AppLink
+                href="/author/albert-gomez"
+                onNavigate={onNavigate}
+                className="text-[#d3f372] hover:underline"
+              >
+                {published[0].author}
+              </AppLink>
+            </span>
+          </div>
+          <p className="text-sm leading-relaxed text-[#cecece]">{published[0].summary}</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {published[0].sections.map((sec) => (
+              <div
+                key={sec.heading}
+                className="rounded-xl border border-white/10 bg-[#141414] p-4 space-y-2"
+              >
+                <h3 className="font-display text-sm font-medium text-[#d3f372]">{sec.heading}</h3>
+                <p className="text-xs leading-relaxed text-[#cecece]">{sec.content}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Public Archive */}
       <section className="space-y-5">
@@ -163,7 +211,7 @@ export function NewsletterPage({ slug, editions, onNavigate }: NewsletterPagePro
               <div>
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#9a9a9a]">
                   <span className="text-[#d3f372]">{ed.format}</span>
-                  <span>{ed.publishedAt}</span>
+                  <span>{formatUtcDateTime(ed.publishedAt)}</span>
                 </div>
                 <h3 className="mt-3 font-display text-xl font-medium text-white">
                   <AppLink

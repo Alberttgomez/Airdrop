@@ -93,7 +93,7 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
           <header className="border-b border-white/10 pb-6">
             <span className="t-eyebrow-lime">ABOUT DROPTY</span>
             <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
-              Independent Crypto Airdrop Discovery &amp; Safety Research
+              Independent Crypto Media, Market Intelligence &amp; Airdrop Research
             </h1>
           </header>
 
@@ -135,11 +135,12 @@ export function InfoPage({ page, onNavigate }: InfoPageProps) {
               Why Dropty Exists
             </h2>
             <p>
-              Cryptocurrency airdrop hunters routinely face two problems: hype-driven aggregators
-              that blur unconfirmed points programs with guaranteed token payouts, and phishing
-              sites designed to drain wallets. Dropty was built as an independent, sober research
-              directory that documents multi-chain opportunities alongside plain-English wallet
-              security education.
+              Dropty is an independent cryptocurrency media and intelligence platform covering
+              source-verified crypto news, live market data, briefings, and airdrop research.
+              Readers routinely face two problems online: hype-driven aggregators that blur
+              speculative points programs with guaranteed payouts, and unverified links that put
+              wallets at risk. Dropty publishes plain-English reporting, primary-source links, and
+              safety guidance without profit promises.
             </p>
           </section>
 

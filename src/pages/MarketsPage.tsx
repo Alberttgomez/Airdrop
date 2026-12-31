@@ -10,7 +10,32 @@ import {
 } from 'lucide-react';
 import type { MarketAsset, MarketOverviewData } from '../types';
 import { usePageMeta } from '../utils/seo';
+import { formatUtcTime } from '../utils/date';
 import { AppLink } from '../components/AppLink';
+
+function CoinIcon({ src, name, symbol, size = 'md' }: { src: string; name: string; symbol: string; size?: 'sm' | 'md' | 'lg' }) {
+  const [failed, setFailed] = useState(false);
+  const dim = size === 'lg' ? 'h-12 w-12 text-sm' : size === 'sm' ? 'h-6 w-6 text-[10px]' : 'h-9 w-9 text-xs';
+  if (!src || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#d3f372]/30 bg-[#1c2119] font-mono font-semibold text-[#d3f372] ${dim}`}
+      >
+        {symbol.slice(0, 3)}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={`${name} icon`}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={`shrink-0 rounded-full bg-[#1a1c1a] object-cover ${dim}`}
+    />
+  );
+}
 
 interface MarketsPageProps {
   assetId?: string;
@@ -145,10 +170,11 @@ export function MarketsPage({
           <section className="t-card-lime rounded-2xl p-7 sm:p-10 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <img
+                <CoinIcon
                   src={selectedAsset.image}
-                  alt={`${selectedAsset.name} icon`}
-                  className="h-12 w-12 rounded-full bg-[#141414]"
+                  name={selectedAsset.name}
+                  symbol={selectedAsset.symbol}
+                  size="lg"
                 />
                 <div>
                   <span className="font-mono text-xs text-[#9a9a9a]">
@@ -225,10 +251,8 @@ export function MarketsPage({
                 {marketData?.provider || 'CoinGecko'}
               </a>
               . Last updated:{' '}
-              {marketData?.lastUpdated
-                ? new Date(marketData.lastUpdated).toLocaleTimeString()
-                : 'N/A'}
-              . Dropty does not offer trading, custody, or investment advice.
+              {marketData?.lastUpdated ? formatUtcTime(marketData.lastUpdated) : 'N/A'}. Dropty
+              does not offer trading, custody, or investment advice.
             </p>
           </section>
         ) : (
@@ -257,7 +281,8 @@ export function MarketsPage({
         <div className="flex items-center gap-3 text-xs text-[#9a9a9a]">
           {marketData && (
             <span className="font-mono text-[11px]">
-              Updated {new Date(marketData.lastUpdated).toLocaleTimeString()} • Currency: USD
+              Cached for {marketData.cacheTtlSeconds ?? 90}s · Updated{' '}
+              {formatUtcTime(marketData.lastUpdated)} · USD
             </span>
           )}
           <button
@@ -271,6 +296,48 @@ export function MarketsPage({
           </button>
         </div>
       </header>
+
+      {/* Global Market Summary Strip */}
+      {marketData && (
+        <section
+          aria-label="Global crypto market summary"
+          className="grid gap-4 rounded-2xl border border-white/12 bg-[#0f100f] p-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <div>
+            <div className="t-eyebrow">TOTAL MARKET CAP</div>
+            <div className="mt-1 font-display text-xl font-medium text-white">
+              {marketData.globalMarketCapUsd
+                ? formatCompactUsd(marketData.globalMarketCapUsd)
+                : 'Unavailable'}
+            </div>
+          </div>
+          <div>
+            <div className="t-eyebrow">BTC DOMINANCE</div>
+            <div className="mt-1 font-display text-xl font-medium text-[#d3f372]">
+              {marketData.btcDominancePct !== undefined
+                ? `${marketData.btcDominancePct.toFixed(1)}%`
+                : 'Unavailable'}
+            </div>
+          </div>
+          <div>
+            <div className="t-eyebrow">24H TOTAL VOLUME</div>
+            <div className="mt-1 font-display text-xl font-medium text-white">
+              {marketData.totalVolume24hUsd
+                ? formatCompactUsd(marketData.totalVolume24hUsd)
+                : 'Unavailable'}
+            </div>
+          </div>
+          <div>
+            <div className="t-eyebrow">SOURCE &amp; CACHE</div>
+            <div className="mt-1 font-mono text-xs text-[#cecece]">
+              CoinGecko · Cached for {marketData.cacheTtlSeconds ?? 90}s
+            </div>
+            <div className="mt-0.5 font-mono text-[11px] text-[#9a9a9a]">
+              Updated {formatUtcTime(marketData.lastUpdated)}
+            </div>
+          </div>
+        </section>
+      )}
 
       {error && !marketData && (
         <div className="t-card-danger rounded-2xl p-6 text-sm text-rose-300">{error}</div>
@@ -290,10 +357,11 @@ export function MarketsPage({
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <img
+                    <CoinIcon
                       src={asset.image}
-                      alt={`${asset.name} icon`}
-                      className="h-9 w-9 rounded-full bg-[#141414]"
+                      name={asset.name}
+                      symbol={asset.symbol}
+                      size="md"
                     />
                     <div>
                       <div className="font-display text-lg font-medium text-white">
@@ -384,11 +452,11 @@ export function MarketsPage({
                         onNavigate={onNavigate}
                         className="inline-flex items-center gap-2.5 font-medium text-white hover:text-[#d3f372]"
                       >
-                        <img
+                        <CoinIcon
                           src={asset.image}
-                          alt={`${asset.name} logo`}
-                          loading="lazy"
-                          className="h-6 w-6 rounded-full"
+                          name={asset.name}
+                          symbol={asset.symbol}
+                          size="sm"
                         />
                         <span>{asset.name}</span>
                         <span className="font-mono text-[10px] text-[#9a9a9a]">{asset.symbol}</span>

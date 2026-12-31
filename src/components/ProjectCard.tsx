@@ -1,5 +1,6 @@
 import { ArrowRight, Bookmark, GitCompare, ShieldAlert } from 'lucide-react';
 import type { AirdropProject } from '../types';
+import { formatUtcDate } from '../utils/date';
 import { AppLink } from './AppLink';
 import { StatusBadge } from './StatusBadge';
 
@@ -142,7 +143,7 @@ export function ProjectCard({
       {/* Footer Meta + View Details CTA */}
       <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
         <span className="font-mono text-[11px] text-[#9a9a9a]">
-          Last verified {project.lastVerified}
+          Last verified {formatUtcDate(project.lastVerified)}
         </span>
 
         <AppLink

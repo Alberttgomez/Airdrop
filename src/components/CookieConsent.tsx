@@ -67,7 +67,7 @@ export function CookieConsent({
             setShowCustomize(true);
             onOpenModal();
           }}
-          className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#141414]/95 px-3.5 py-1.5 text-xs font-medium text-[#cecece] shadow-lg backdrop-blur-md transition hover:border-[#d3f372]/60 hover:text-white"
+          className="fixed bottom-3 left-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#141414]/85 px-3 py-1 text-[11px] font-medium text-[#cecece] opacity-85 shadow-lg backdrop-blur-md transition hover:border-[#d3f372]/60 hover:text-white hover:opacity-100"
         >
           <Cookie className="h-3.5 w-3.5 text-[#d3f372]" />
           <span>Cookies</span>

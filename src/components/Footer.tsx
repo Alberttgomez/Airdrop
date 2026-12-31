@@ -26,13 +26,17 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
               </span>
             </AppLink>
             <p className="mt-3 text-xs leading-relaxed text-[#9a9a9a]">
-              Independent cryptocurrency airdrop discovery, verification, and Web3 security
-              research platform. All content is informational only and does not guarantee rewards
-              or constitute financial advice.
+              Independent crypto media covering verified news, live market data, briefings, and
+              airdrop research. All content is informational only and does not guarantee rewards or
+              constitute financial advice.
             </p>
             <p className="mt-3 text-xs text-[#cecece]">
               Edited by{' '}
-              <AppLink href="/about" onNavigate={onNavigate} className="text-white underline hover:text-[#d3f372]">
+              <AppLink
+                href="/author/albert-gomez"
+                onNavigate={onNavigate}
+                className="text-white underline hover:text-[#d3f372]"
+              >
                 {APP_CONFIG.editorName}
               </AppLink>{' '}
               ·{' '}
@@ -82,6 +86,11 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                   >
                     Airdrop Safety Guide
                   </AppLink>
+                </li>
+                <li>
+                  <a href="/rss.xml" className="hover:text-[#d3f372]">
+                    RSS Feed
+                  </a>
                 </li>
               </ul>
             </div>

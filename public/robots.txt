@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://dropty.example.com/sitemap.xml
+Sitemap: https://dropty.xyz/sitemap.xml

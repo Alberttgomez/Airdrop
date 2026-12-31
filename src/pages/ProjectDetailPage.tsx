@@ -15,7 +15,7 @@ import {
 import { APP_CONFIG } from '../config/env';
 import type { AdSenseSettings, AirdropProject } from '../types';
 import { usePageMeta } from '../utils/seo';
-import { formatUtcDate } from '../utils/date';
+import { formatUtcDate, getActiveUrgentDeadline } from '../utils/date';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 import { StatusBadge } from '../components/StatusBadge';
@@ -98,6 +98,7 @@ export function ProjectDetailPage({
   }
 
   const isEnded = project.status === 'ENDED';
+  const urgentInfo = getActiveUrgentDeadline(project);
   const externalRel = project.sponsored
     ? 'nofollow sponsored noopener noreferrer'
     : 'noopener noreferrer';
@@ -192,6 +193,29 @@ export function ProjectDetailPage({
         </div>
       )}
 
+      {/* Auto-Expiring URGENT / Post-Deadline Continuation Notice */}
+      {!isEnded && urgentInfo?.isUrgent && (
+        <div className="flex items-start gap-3 rounded-2xl border border-rose-400/40 bg-rose-500/10 p-5">
+          <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-rose-300" />
+          <div className="text-xs leading-relaxed text-[#e5e5e5]">
+            <strong className="text-rose-300">
+              URGENT · Deadline {urgentInfo.deadlineLabel}:
+            </strong>{' '}
+            This verified window closes in under 48 hours. After the cutoff, the urgency badge
+            removes automatically.
+          </div>
+        </div>
+      )}
+      {!isEnded && urgentInfo?.hasPassed && urgentInfo.postDeadlineNote && (
+        <div className="flex items-start gap-3 rounded-2xl border border-[#93c4ce]/35 bg-[#93c4ce]/10 p-5">
+          <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-[#93c4ce]" />
+          <div className="text-xs leading-relaxed text-[#e5e5e5]">
+            <strong className="text-[#93c4ce]">Campaign Continuation Update:</strong>{' '}
+            {urgentInfo.postDeadlineNote}
+          </div>
+        </div>
+      )}
+
       {/* Project Header Card */}
       <section className={`${isEnded ? 't-card' : 't-card-lime'} rounded-2xl p-6 sm:p-8`}>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
@@ -204,6 +228,11 @@ export function ProjectDetailPage({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={project.status} />
+                {urgentInfo?.isUrgent && (
+                  <span className="rounded-full border border-rose-400/45 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-rose-300">
+                    URGENT · {urgentInfo.deadlineLabel}
+                  </span>
+                )}
                 {project.sponsored && (
                   <span className="rounded-full border border-white/25 bg-[#141414] px-2.5 py-0.5 font-mono text-[10px] uppercase text-white">
                     SPONSORED CAMPAIGN

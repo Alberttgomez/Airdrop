@@ -1,3 +1,5 @@
+import { MAINSTREAM_GUIDES } from './mainstreamGuides';
+
 export interface GuideSection {
   heading: string;
   paragraphs: string[];
@@ -9,16 +11,33 @@ export interface GuideFaq {
   answer: string;
 }
 
+export interface GuideRelatedLink {
+  label: string;
+  href: string;
+}
+
+export type GuideGroup = 'Start Here' | 'Bitcoin & Markets' | 'Airdrops & Safety' | 'Glossary';
+
 export interface EditorialGuide {
   slug: string;
   path: string;
+  group?: GuideGroup;
   title: string;
   shortTitle: string;
+  dek?: string;
   description: string;
+  seoDescription?: string;
   readTime: string;
   publishedAt: string;
   updatedAt: string;
   editor: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  tags?: string[];
+  isSafety?: boolean;
+  keyPoints?: string[];
+  relatedLinks?: GuideRelatedLink[];
   relatedProjectSlugs: string[];
   sections: GuideSection[];
   faqs: GuideFaq[];
@@ -26,18 +45,40 @@ export interface EditorialGuide {
 
 const EDITOR_NAME = 'Albert Gomez';
 
-export const EDITORIAL_GUIDES: EditorialGuide[] = [
+const AIRDROP_AND_SAFETY_GUIDES: EditorialGuide[] = [
   {
     slug: 'how-airdrops-work',
     path: '/how-airdrops-work',
+    group: 'Airdrops & Safety',
     title: 'How Crypto Airdrops Work: A Complete Beginner Guide',
     shortTitle: 'How Airdrops Work',
+    dek: 'Airdrops distribute tokens to wallets that used, tested, or held something early. Here is how snapshots, eligibility rules, and confirmed versus speculative labels actually work.',
     description:
-      'Learn how cryptocurrency airdrops work, including snapshots, points programs, testnets, Sybil filtering, gas costs, record-keeping, and how to evaluate campaigns honestly.',
+      'Airdrops distribute tokens to wallets that used, tested, or held something early. This guide explains the main types, how eligibility and snapshots work, and why most rumored airdrops should be treated as speculative until officially confirmed.',
+    seoDescription:
+      'Learn how crypto airdrops work: retroactive rewards, points programs, testnets, snapshots, Sybil filtering, and why unconfirmed airdrops should be treated as speculative.',
     readTime: '8 min read',
-    publishedAt: '2026-12-30',
-    updatedAt: '2026-12-30',
+    publishedAt: '2026-12-30T14:00:00Z',
+    updatedAt: '2026-12-31T22:25:00Z',
     editor: EDITOR_NAME,
+    imageUrl: '/research/how-airdrops-work.webp',
+    imageAlt:
+      'Digital token blocks descending toward a dark grid of blockchain wallet nodes illuminated with lime-green accents.',
+    imageCredit: 'Dropty / Albert Gomez',
+    tags: ['airdrops', 'snapshots', 'points', 'testnets', 'Sybil filtering', 'beginners'],
+    keyPoints: [
+      'An airdrop is a token distribution, not free money falling from the sky; eligibility rules decide who receives anything.',
+      'Common types: retroactive rewards for past use, task-based campaigns, testnet participation, and points programs that may or may not convert.',
+      'Snapshots freeze eligibility at a moment in time; activity after the snapshot usually does not count.',
+      'Until a project confirms a token and criteria through official channels, any airdrop is speculative, however confident social media sounds.',
+      'Claiming should only ever happen through official links, and never requires sending funds or sharing a recovery phrase.',
+    ],
+    relatedLinks: [
+      { label: 'Points vs Testnets vs Retroactive', href: '/guides/points-testnets-retroactive-airdrops' },
+      { label: 'Spot Fake Airdrops & Drainers', href: '/guides/spot-fake-airdrops-and-drainers' },
+      { label: 'Crypto Glossary', href: '/guides/crypto-glossary-essential-terms' },
+      { label: 'Airdrops Directory', href: '/airdrops' },
+    ],
     relatedProjectSlugs: ['variational', 'genlayer', 'orbinum', 'teneo-protocol'],
     sections: [
       {
@@ -100,14 +141,37 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: 'spot-fake-airdrops-and-drainers',
     path: '/guides/spot-fake-airdrops-and-drainers',
+    group: 'Airdrops & Safety',
     title: 'How to Spot a Fake Airdrop or Wallet Drainer',
     shortTitle: 'Spot Fake Airdrops & Drainers',
+    dek: 'Fake airdrop claims are one of the most effective ways to empty a wallet. Learn the warning signs, dangerous approvals, and the verification routine to run before signing.',
     description:
-      'Practical red flags for identifying fraudulent crypto airdrops, lookalike phishing domains, fake claim portals, and malicious wallet approval prompts.',
+      'Fake airdrop claims are one of the most effective ways to empty a wallet. Learn the signs of a drainer site, the approvals that put funds at risk, and the verification routine to run before connecting or signing anything.',
+    seoDescription:
+      'How to spot fake crypto airdrops and wallet drainers: phishing domains, unlimited approvals, pre-signing checks, and what to do after a bad signature.',
     readTime: '6 min read',
-    publishedAt: '2026-12-30',
-    updatedAt: '2026-12-30',
+    publishedAt: '2026-12-30T14:15:00Z',
+    updatedAt: '2026-12-31T22:25:00Z',
     editor: EDITOR_NAME,
+    imageUrl: '/research/spot-fake-airdrops-and-drainers.webp',
+    imageAlt:
+      'A dark phishing warning shield intercepting a glowing suspicious wallet signature line on a dark charcoal background.',
+    imageCredit: 'Dropty / Albert Gomez',
+    tags: ['security', 'phishing', 'wallet drainers', 'approvals', 'airdrops'],
+    isSafety: true,
+    keyPoints: [
+      'A drainer steals through signatures and approvals you authorize yourself; the transaction looks routine and the loss is immediate.',
+      'Urgency, surprise eligibility, and links from replies, DMs, or ads are classic bait. Official announcements come from official accounts and sites.',
+      'No legitimate claim requires your recovery phrase, a payment to "unlock" tokens, or connecting to a site you cannot verify.',
+      'Old token approvals can be abused later; review and revoke approvals you no longer need.',
+      'When in doubt, verify on a separate device, check the domain character by character, and walk away. Missing an airdrop costs nothing; signing a drainer costs everything in the wallet.',
+    ],
+    relatedLinks: [
+      { label: 'Wallet Safety Checklist', href: '/guides/wallet-safety-checklist' },
+      { label: 'Interactive Airdrop Safety Simulator', href: '/safety-guide' },
+      { label: 'Security News', href: '/news?category=Security' },
+      { label: 'Crypto Glossary', href: '/guides/crypto-glossary-essential-terms' },
+    ],
     relatedProjectSlugs: ['variational', 'cancore', 'polymarket'],
     sections: [
       {
@@ -148,14 +212,37 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: 'wallet-safety-checklist',
     path: '/guides/wallet-safety-checklist',
+    group: 'Airdrops & Safety',
     title: 'Wallet Safety Checklist Before Connecting to a New Protocol',
     shortTitle: 'Wallet Safety Checklist',
+    dek: 'Most crypto losses come from preventable mistakes, not broken blockchains. Use this practical checklist for wallets, backups, approvals, and daily habits.',
     description:
-      'A step-by-step operational security checklist for separating burner wallets, verifying URLs, reading transaction simulations, and revoking approvals.',
+      'Most crypto losses come from preventable mistakes, not broken blockchains. A practical checklist for hot and hardware wallets, recovery-phrase backups, approvals, and the habits that keep funds yours.',
+    seoDescription:
+      'A practical crypto wallet safety checklist covering hardware vs hot wallets, offline seed phrase backups, pre-connection verification, and revoking approvals.',
     readTime: '5 min read',
-    publishedAt: '2026-12-30',
-    updatedAt: '2026-12-30',
+    publishedAt: '2026-12-30T14:30:00Z',
+    updatedAt: '2026-12-31T22:25:00Z',
     editor: EDITOR_NAME,
+    imageUrl: '/research/wallet-safety-checklist.webp',
+    imageAlt:
+      'A glowing lime-green security checklist overlaid next to a minimalist dark hardware wallet icon.',
+    imageCredit: 'Dropty / Albert Gomez',
+    tags: ['wallet safety', 'checklist', 'hardware wallet', 'approvals', 'security'],
+    isSafety: true,
+    keyPoints: [
+      'Savings belong in a hardware wallet with keys offline; hot wallets are for small, spending amounts.',
+      'The recovery phrase is the master key: offline only, two copies in separate places, never photographed or typed into any website or app that asks for it.',
+      'Verify receiving addresses on the hardware device screen, send a small test first, and test your backup restore before trusting it with serious money.',
+      'Review and revoke old approvals, keep software updated through official channels, and bookmark the sites you actually use.',
+      'Write recovery instructions a trusted person could follow, stored apart from the phrase itself.',
+    ],
+    relatedLinks: [
+      { label: 'How to Buy and Store Bitcoin Safely', href: '/guides/how-to-buy-and-store-bitcoin-safely' },
+      { label: 'Spot Fake Airdrops & Drainers', href: '/guides/spot-fake-airdrops-and-drainers' },
+      { label: 'Security News', href: '/news?category=Security' },
+      { label: 'Crypto Glossary', href: '/guides/crypto-glossary-essential-terms' },
+    ],
     relatedProjectSlugs: ['vperp', 'flop-labs', 'orbinum'],
     sections: [
       {
@@ -189,14 +276,36 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: 'points-testnets-retroactive-airdrops',
     path: '/guides/points-testnets-retroactive-airdrops',
+    group: 'Airdrops & Safety',
     title: 'Points, Testnets, and Retroactive Airdrops: What Actually Matters',
     shortTitle: 'Points vs. Testnets vs. Retroactive',
+    dek: 'Three different bets on a future token, with different costs and different odds. Here is how to tell them apart honestly.',
     description:
-      'Understand the practical differences between points programs, testnets, and retroactive airdrops so you can weigh time, capital risk, and reward certainty.',
+      'Points, testnets, and retroactive rewards are three different bets on a future token, with different costs and different odds. This guide compares them honestly so you can judge where your time is actually going.',
+    seoDescription:
+      'Compare points programs, crypto testnets, and retroactive airdrops honestly—costs, reward certainty, Sybil risks, and how Dropty labels unconfirmed campaigns.',
     readTime: '6 min read',
-    publishedAt: '2026-12-30',
-    updatedAt: '2026-12-30',
+    publishedAt: '2026-12-30T14:45:00Z',
+    updatedAt: '2026-12-31T22:25:00Z',
     editor: EDITOR_NAME,
+    imageUrl: '/research/points-vs-testnets-vs-retroactive-airdrops.webp',
+    imageAlt:
+      'Three glowing geometric pathways representing points programs, testnets, and retroactive snapshots converging on a dark grid.',
+    imageCredit: 'Dropty / Albert Gomez',
+    tags: ['points', 'testnets', 'retroactive', 'airdrops', 'research'],
+    keyPoints: [
+      'Retroactive airdrops reward past genuine use, decided by a snapshot you usually learn about afterwards.',
+      'Points are an off-chain score with no guaranteed conversion to tokens or value; the rules can change at any time.',
+      'Testnet activity costs time rather than money, but testnet coins are worthless and many testnets never lead to a token.',
+      'None of the three is income. Treat time and fees spent as the price of a lottery ticket you chose to buy, and keep records for tax purposes where required.',
+      'Projects that promise specific future value for points or tasks are making a claim Dropty treats as unverified until officially confirmed.',
+    ],
+    relatedLinks: [
+      { label: 'How Airdrops Work', href: '/how-airdrops-work' },
+      { label: 'Airdrops Directory', href: '/airdrops' },
+      { label: 'DeFi News', href: '/news?category=DeFi' },
+      { label: 'Crypto Glossary', href: '/guides/crypto-glossary-essential-terms' },
+    ],
     relatedProjectSlugs: ['metric', 'pacifica', 'decibel', 'dfusion-ai'],
     sections: [
       {
@@ -234,14 +343,31 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: 'how-snapshots-and-eligibility-work',
     path: '/guides/how-snapshots-and-eligibility-work',
+    group: 'Airdrops & Safety',
     title: 'How Snapshots and Airdrop Eligibility Usually Work',
     shortTitle: 'Snapshots & Eligibility Explained',
+    dek: 'A snapshot freezes eligibility at a specific block or timestamp. Here is why wallets get excluded and how vesting and claim rules work.',
     description:
       'Learn what blockchain snapshots are, why some wallets are excluded, how vesting and one-time claims work, and how to check eligibility safely.',
+    seoDescription:
+      'How crypto airdrop snapshots, eligibility thresholds, vesting lockups, and one-time claim mechanics work—plus how to check eligibility safely.',
     readTime: '6 min read',
-    publishedAt: '2026-12-30',
-    updatedAt: '2026-12-30',
+    publishedAt: '2026-12-30T15:00:00Z',
+    updatedAt: '2026-12-31T22:25:00Z',
     editor: EDITOR_NAME,
+    tags: ['snapshots', 'eligibility', 'vesting', 'airdrops'],
+    keyPoints: [
+      'A snapshot freezes wallet eligibility at a specific block height or UTC timestamp—later activity usually does not count for that round.',
+      'Common criteria include minimum points or loyalty thresholds, consistent organic usage, and jurisdiction compliance.',
+      'Many distributions vest over months or impose irreversible one-time claim rules; always read official terms before signing.',
+      'Never connect to an unofficial claim checker or share a recovery phrase to check snapshot eligibility.',
+    ],
+    relatedLinks: [
+      { label: 'How Airdrops Work', href: '/how-airdrops-work' },
+      { label: 'Spot Fake Airdrops & Drainers', href: '/guides/spot-fake-airdrops-and-drainers' },
+      { label: 'Airdrops Directory', href: '/airdrops' },
+      { label: 'Crypto Glossary', href: '/guides/crypto-glossary-essential-terms' },
+    ],
     relatedProjectSlugs: ['jumper-exchange', 'genlayer', 'variational', 'cancore'],
     sections: [
       {
@@ -277,6 +403,11 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       },
     ],
   },
+];
+
+export const EDITORIAL_GUIDES: EditorialGuide[] = [
+  ...MAINSTREAM_GUIDES,
+  ...AIRDROP_AND_SAFETY_GUIDES,
 ];
 
 export function getGuideByPath(path: string): EditorialGuide | undefined {

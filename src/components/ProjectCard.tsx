@@ -1,6 +1,6 @@
 import { ArrowRight, Bookmark, GitCompare, ShieldAlert } from 'lucide-react';
 import type { AirdropProject } from '../types';
-import { formatUtcDate } from '../utils/date';
+import { formatUtcDate, getActiveUrgentDeadline } from '../utils/date';
 import { AppLink } from './AppLink';
 import { StatusBadge } from './StatusBadge';
 
@@ -23,6 +23,7 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const isEnded = project.status === 'ENDED';
   const projectPath = `/airdrop/${project.slug}`;
+  const urgentInfo = getActiveUrgentDeadline(project);
 
   return (
     <article
@@ -91,6 +92,11 @@ export function ProjectCard({
         {/* Status + Transparency Chips */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <StatusBadge status={project.status} />
+          {urgentInfo?.isUrgent && (
+            <span className="rounded-full border border-rose-400/45 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-rose-300">
+              URGENT · {urgentInfo.deadlineLabel}
+            </span>
+          )}
           {project.costType && (
             <span className="rounded-full border border-white/15 bg-[#141414] px-2.5 py-0.5 font-mono text-[10px] text-[#cecece]">
               {project.costType}
@@ -129,6 +135,11 @@ export function ProjectCard({
           <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#9a9a9a]">
             <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
             <span>Campaign ended — not open for new participation</span>
+          </div>
+        ) : urgentInfo?.hasPassed && urgentInfo.postDeadlineNote ? (
+          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#93c4ce]">
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+            <span>{urgentInfo.postDeadlineNote}</span>
           </div>
         ) : (
           project.rewardConfirmation !== 'Confirmed' && (

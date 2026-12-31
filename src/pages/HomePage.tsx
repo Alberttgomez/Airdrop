@@ -218,7 +218,7 @@ export function HomePage({
     ? crossCategoryNewest.slice(1, 5)
     : matchingArticles.filter((a) => a.id !== featuredLead?.id).slice(0, 4);
   const todayWireStories = !query
-    ? crossCategoryNewest.slice(5, 10)
+    ? publishedArticles.slice(0, 5)
     : matchingArticles.slice(0, 5);
 
   return (
@@ -362,6 +362,70 @@ export function HomePage({
                   placeholder="Search news, ecosystems, or airdrop listings..."
                   className="w-full rounded-full border border-white/15 bg-[#0f100f] py-2.5 pl-11 pr-4 text-xs text-white placeholder-[#9a9a9a] focus:border-[#d3f372] focus:outline-none"
                 />
+              </div>
+            </div>
+
+            {/* Start Here Quick Links + Editorial Stats (Balances Hero Column) */}
+            <div className="mt-7 max-w-lg space-y-4 border-t border-white/10 pt-5">
+              <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                <span className="font-mono uppercase tracking-wider text-[#9a9a9a]">
+                  Start here:
+                </span>
+                <AppLink
+                  href="/guides/bitcoin-basics-what-it-is-how-it-works"
+                  onNavigate={onNavigate}
+                  className="rounded-full border border-white/15 bg-[#0f100f] px-3 py-1 text-[#cecece] hover:border-[#d3f372] hover:text-[#d3f372]"
+                >
+                  Bitcoin Basics
+                </AppLink>
+                <AppLink
+                  href="/guides/how-to-buy-and-store-bitcoin-safely"
+                  onNavigate={onNavigate}
+                  className="rounded-full border border-white/15 bg-[#0f100f] px-3 py-1 text-[#cecece] hover:border-[#d3f372] hover:text-[#d3f372]"
+                >
+                  Buy &amp; Store BTC
+                </AppLink>
+                <AppLink
+                  href="/guides/crypto-glossary-essential-terms"
+                  onNavigate={onNavigate}
+                  className="rounded-full border border-white/15 bg-[#0f100f] px-3 py-1 text-[#cecece] hover:border-[#d3f372] hover:text-[#d3f372]"
+                >
+                  Glossary
+                </AppLink>
+                <AppLink
+                  href="/safety-guide"
+                  onNavigate={onNavigate}
+                  className="rounded-full border border-[#d3f372]/35 bg-[#121710] px-3 py-1 text-[#d3f372] hover:bg-[#d3f372]/10"
+                >
+                  Safety Lab
+                </AppLink>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-[#0f100f] p-4">
+                <div>
+                  <div className="font-display text-xl font-medium text-white">
+                    {publishedArticles.length}
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#9a9a9a]">
+                    Published Stories
+                  </div>
+                </div>
+                <div className="border-l border-white/10 pl-3">
+                  <div className="font-display text-xl font-medium text-white">
+                    {nonEndedCount}
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#9a9a9a]">
+                    Active Listings
+                  </div>
+                </div>
+                <div className="border-l border-white/10 pl-3">
+                  <div className="font-display text-xl font-medium text-white">
+                    {EDITORIAL_GUIDES.length}
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#9a9a9a]">
+                    Research Guides
+                  </div>
+                </div>
               </div>
             </div>
           </div>

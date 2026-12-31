@@ -11,6 +11,7 @@ import {
 import type { AdSenseSettings } from '../types';
 import { usePageMeta } from '../utils/seo';
 import { AdSlot } from '../components/AdSlot';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { SecurityDemo } from '../components/SecurityDemo';
 
 interface SafetyGuidePageProps {
@@ -63,19 +64,34 @@ export function SafetyGuidePage({ adSense, onNavigate }: SafetyGuidePageProps) {
 
   return (
     <main className="mx-auto max-w-[1280px] space-y-10 px-5 py-12 sm:px-8 lg:px-12 animate-fade-slide">
-      <div className="t-card-lime rounded-2xl p-6 sm:p-8">
-        <div className="flex items-center gap-2 text-[#d3f372]">
-          <ShieldCheck className="h-5 w-5" />
-          <span className="t-eyebrow-lime">WEB3 SECURITY EDUCATION</span>
+      <div className="t-card-lime overflow-hidden rounded-2xl">
+        <div className="grid items-center gap-6 md:grid-cols-12">
+          <div className="p-6 sm:p-8 md:col-span-7">
+            <div className="flex items-center gap-2 text-[#d3f372]">
+              <ShieldCheck className="h-5 w-5" />
+              <span className="t-eyebrow-lime">WEB3 SECURITY EDUCATION · INTERACTIVE LAB</span>
+            </div>
+            <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
+              Airdrop Safety Guide
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#cecece]">
+              Participating in Web3 campaigns requires strict operational security. Review these
+              essential wallet protection practices and explore the interactive phishing
+              simulation below. Educational only — no real funds, wallet connections, or
+              signatures are involved.
+            </p>
+          </div>
+          <figure className="border-t border-white/10 bg-[#141713] md:col-span-5 md:border-l md:border-t-0">
+            <OptimizedImage
+              src="/research/airdrop-safety-simulator.webp"
+              alt="Split interface illustrating a safe wallet connection contrasted with a suspicious simulated approval warning."
+              priority
+            />
+            <figcaption className="px-4 py-2 font-mono text-[10px] text-[#9a9a9a]">
+              Educational simulation preview — Credit: Dropty / Albert Gomez
+            </figcaption>
+          </figure>
         </div>
-        <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
-          Airdrop Safety Guide
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#cecece]">
-          Participating in Web3 campaigns requires strict operational security. Review these
-          essential wallet protection practices and explore the interactive phishing simulation
-          below.
-        </p>
       </div>
 
       {/* 6 Core Educational Cards */}

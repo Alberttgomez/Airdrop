@@ -15,7 +15,7 @@ import { NEWS_CATEGORIES } from '../data/newsData';
 import type { AdSenseSettings, NewsArticle } from '../types';
 import { usePageMeta } from '../utils/seo';
 import { formatUtcDateTime, isPublishedNow } from '../utils/date';
-import { sortSourcesPrimaryFirst } from '../utils/sources';
+import { getArticleSources } from '../data/sourceMap';
 import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../components/AppLink';
 import { NewsletterBox } from '../components/NewsletterBox';
@@ -304,6 +304,50 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
               </p>
             )}
 
+            {/* Related Coverage Cross-Link for Complementary Angles */}
+            {article.slug === 'ethereum-glamsterdam-upgrade-january-26-2027-what-changes' && (
+              <div className="rounded-xl border border-[#93c4ce]/30 bg-[#101416] p-4 text-xs leading-relaxed text-[#cecece]">
+                <strong className="font-mono text-[10px] uppercase tracking-wider text-[#93c4ce]">
+                  Related Coverage · Technical Scaling Angle
+                </strong>
+                <p className="mt-1">
+                  This piece focuses on Glamsterdam’s mainnet schedule, gas repricing, and
+                  validator/holder actions. For a deeper look at the underlying base-layer scaling
+                  architecture (ePBS, BALs, and PeerDAS context), read{' '}
+                  <AppLink
+                    href="/news/ethereum-glamsterdam-l1-scaling-january-2027"
+                    onNavigate={onNavigate}
+                    className="font-medium text-[#d3f372] underline hover:text-white"
+                  >
+                    Ethereum’s Next Upgrade Tries to Scale the Base Layer Without Pricing Out Its
+                    Validators
+                  </AppLink>
+                  .
+                </p>
+              </div>
+            )}
+            {article.slug === 'ethereum-glamsterdam-l1-scaling-january-2027' && (
+              <div className="rounded-xl border border-[#93c4ce]/30 bg-[#101416] p-4 text-xs leading-relaxed text-[#cecece]">
+                <strong className="font-mono text-[10px] uppercase tracking-wider text-[#93c4ce]">
+                  Related Coverage · Network &amp; Upgrade Checklist
+                </strong>
+                <p className="mt-1">
+                  This piece examines Glamsterdam’s base-layer scaling design and validator
+                  decentralization trade-offs. For the mainnet activation checklist covering node
+                  operators, stakers, and developers, read{' '}
+                  <AppLink
+                    href="/news/ethereum-glamsterdam-upgrade-january-26-2027-what-changes"
+                    onNavigate={onNavigate}
+                    className="font-medium text-[#d3f372] underline hover:text-white"
+                  >
+                    Ethereum’s Glamsterdam Upgrade Is Scheduled for 26 January. Here Is What
+                    Changes
+                  </AppLink>
+                  .
+                </p>
+              </div>
+            )}
+
             {/* Verification & Not Financial Advice Note */}
             <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0f100f] p-4 text-xs text-[#9a9a9a]">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#d3f372]" />
@@ -316,34 +360,45 @@ export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps)
               </div>
             </div>
 
-            {/* Sources & Further Reading */}
-            {article.sources.length > 0 && (
-              <section className="border-t border-white/10 pt-6">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
-                  Sources &amp; Further Reading
-                </h2>
-                <ul className="mt-3 space-y-2">
-                  {sortSourcesPrimaryFirst(article.sources).map((src) => (
-                    <li key={src.url} className="flex flex-wrap items-center gap-2 text-xs">
-                      {src.isPrimary && (
-                        <span className="rounded border border-[#d3f372]/35 bg-[#d3f372]/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#d3f372]">
-                          Primary
-                        </span>
-                      )}
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#93c4ce] hover:text-[#d3f372] hover:underline"
-                      >
-                        <span>{src.label}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            {/* Sources & Further Reading (exact classification from primary-sources-map.csv) */}
+            {(() => {
+              const sourceInfo = getArticleSources(article.slug, article.sources);
+              if (sourceInfo.sources.length === 0) return null;
+              return (
+                <section className="border-t border-white/10 pt-6">
+                  <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
+                    {sourceInfo.sectionLabel}
+                  </h2>
+                  <ul className="mt-4 space-y-3">
+                    {sourceInfo.sources.map((src) => (
+                      <li key={`${src.url}-${src.label}`} className="rounded-xl border border-white/10 bg-[#0f100f] p-3.5 text-xs">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {src.isPrimary && (
+                            <span className="rounded border border-[#d3f372]/40 bg-[#d3f372]/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-[#d3f372]">
+                              PRIMARY
+                            </span>
+                          )}
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#93c4ce] hover:text-[#d3f372] hover:underline"
+                          >
+                            <span>{src.label}</span>
+                            <ExternalLink className="h-3 w-3 shrink-0" />
+                          </a>
+                        </div>
+                        {src.summary && (
+                          <p className="mt-1.5 text-[11px] leading-relaxed text-[#9a9a9a]">
+                            {src.summary}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })()}
 
             {/* Related Research Guides */}
             {article.relatedGuides && article.relatedGuides.length > 0 && (

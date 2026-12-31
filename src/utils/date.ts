@@ -67,3 +67,61 @@ export function isPublishedNow(dateStr?: string): boolean {
   return parsed.getTime() <= Date.now();
 }
 
+export interface UrgentDeadlineInfo {
+  deadlineIso: string;
+  deadlineLabel: string;
+  isUrgent: boolean;
+  hasPassed: boolean;
+  postDeadlineNote?: string;
+}
+
+const KNOWN_URGENT_DEADLINES: Record<
+  string,
+  { deadlineIso: string; postDeadlineNote: string }
+> = {
+  orbinum: {
+    deadlineIso: '2026-12-31T23:59:00Z',
+    postDeadlineNote:
+      'Orbinum Genesis pool closed 31 Dec 2026, 23:59 UTC. The campaign continues with monthly reward pools in January 2027.',
+  },
+  cancore: {
+    deadlineIso: '2026-12-31T23:59:00Z',
+    postDeadlineNote:
+      'Cancore 2x Canton Week closed 31 Dec 2026, 23:59 UTC. Season 1 continues with the Genesis Drop opening 1 Jan 2027.',
+  },
+};
+
+/**
+ * Automatically computes URGENT badge eligibility strictly from a listing's
+ * verified deadline: true only when the deadline is in the future and < 48h away.
+ */
+export function getActiveUrgentDeadline(
+  project: { slug: string; endDate?: string; status?: string },
+  nowTs: number = Date.now()
+): UrgentDeadlineInfo | null {
+  if (project.status === 'ENDED') return null;
+
+  const known = KNOWN_URGENT_DEADLINES[project.slug];
+  const rawDeadline = known?.deadlineIso || project.endDate;
+  if (!rawDeadline) return null;
+
+  // Only treat ISO datetime or YYYY-MM-DD strings as real deadlines
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(rawDeadline.trim())
+    ? `${rawDeadline.trim()}T23:59:00Z`
+    : rawDeadline.trim();
+
+  const deadlineMs = Date.parse(normalized);
+  if (Number.isNaN(deadlineMs)) return null;
+
+  const diffMs = deadlineMs - nowTs;
+  const fortyEightHoursMs = 48 * 60 * 60 * 1000;
+
+  return {
+    deadlineIso: normalized,
+    deadlineLabel: formatUtcDateTime(normalized),
+    isUrgent: diffMs > 0 && diffMs <= fortyEightHoursMs,
+    hasPassed: diffMs <= 0,
+    postDeadlineNote: known?.postDeadlineNote,
+  };
+}
+

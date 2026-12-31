@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.dropty.xyz/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.dropty.xyz/guides</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.dropty.xyz/</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.dropty.xyz/news</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.dropty.xyz/markets</loc><lastmod>2026-12-31</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.dropty.xyz/airdrops</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.dropty.xyz/research</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.dropty.xyz/newsletter</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/variational-omni-migrates-to-circle-arc-ahead-of-var-tge</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/genlayer-launches-gen-token-and-season-2-testnet-clarke</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/risex-resumes-withdrawals-with-temporary-daily-limit-after-security-incident</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/kraken-backed-ink-layer-2-outlines-q1-2027-ink-token-plan</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/news/vperp-announces-15m-funding-and-post-quantum-l1-perpetuals-testnet</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dropty.xyz/newsletter/dropty-daily-2026-12-30</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dropty.xyz/newsletter/dropty-weekly-year-end-2026</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dropty.xyz/guides</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dropty.xyz/how-airdrops-work</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.dropty.xyz/guides/spot-fake-airdrops-and-drainers</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dropty.xyz/guides/wallet-safety-checklist</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>

@@ -21,19 +21,30 @@ import type {
   AirdropCategory,
   AirdropProject,
   CampaignStatus,
+  MarketOverviewData,
+  NewsArticle,
+  NewsletterEdition,
   PlatformUpdate,
   RewardConfirmationStatus,
 } from '../types';
 import { usePageMeta } from '../utils/seo';
 import { StatusBadge } from '../components/StatusBadge';
-import { AiAirdropImporter } from '../components/AiAirdropImporter';
+import { AiEditorialAssistant } from '../components/AiEditorialAssistant';
+import { NewsletterAdmin } from '../components/NewsletterAdmin';
 
 interface AdminPageProps {
   projects: AirdropProject[];
+  articles: NewsArticle[];
+  newsletters: NewsletterEdition[];
   updates: PlatformUpdate[];
+  marketData: MarketOverviewData | null;
   adSense: AdSenseSettings;
   onUpsertProject: (project: AirdropProject) => void;
   onDeleteProject: (id: string) => void;
+  onUpsertArticle: (article: NewsArticle) => void;
+  onDeleteArticle: (id: string) => void;
+  onUpsertNewsletter: (edition: NewsletterEdition) => void;
+  onDeleteNewsletter: (id: string) => void;
   onAddUpdate: (update: PlatformUpdate) => void;
   onDeleteUpdate: (id: string) => void;
   onUpdateAdSense: (settings: AdSenseSettings) => void;
@@ -129,10 +140,17 @@ function createEmptyProject(): AirdropProject {
 
 export function AdminPage({
   projects,
+  articles,
+  newsletters,
   updates,
+  marketData,
   adSense,
   onUpsertProject,
   onDeleteProject,
+  onUpsertArticle,
+  onDeleteArticle,
+  onUpsertNewsletter,
+  onDeleteNewsletter,
   onAddUpdate,
   onDeleteUpdate,
   onUpdateAdSense,
@@ -151,7 +169,7 @@ export function AdminPage({
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'importer' | 'listings' | 'updates' | 'adsense'
+    'overview' | 'editorial' | 'news' | 'listings' | 'newsletter' | 'updates' | 'adsense'
   >('overview');
 
   useEffect(() => {
@@ -437,11 +455,13 @@ export function AdminPage({
       <div className="flex flex-wrap gap-2">
         {(
           [
-            { id: 'overview', label: 'Overview & Analytics' },
-            { id: 'importer', label: 'AI Airdrop Importer' },
-            { id: 'listings', label: `Listings (${projects.length})` },
-            { id: 'updates', label: `Updates (${updates.length})` },
-            { id: 'adsense', label: 'AdSense Settings' },
+            { id: 'overview', label: 'Overview' },
+            { id: 'editorial', label: 'AI Editorial' },
+            { id: 'news', label: `News (${articles.length})` },
+            { id: 'listings', label: `Airdrops (${projects.length})` },
+            { id: 'newsletter', label: `Newsletter (${newsletters.length})` },
+            { id: 'updates', label: `Alerts (${updates.length})` },
+            { id: 'adsense', label: 'AdSense' },
           ] as const
         ).map((tab) => (
           <button
@@ -565,12 +585,12 @@ export function AdminPage({
             </h2>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
               {[
+                { label: 'Published News', val: articles.filter((a) => a.status === 'published').length },
+                { label: 'Draft News', val: articles.filter((a) => a.status === 'draft').length },
                 { label: 'Total Airdrops', val: contentStats.total },
-                { label: 'Active', val: contentStats.active },
-                { label: 'Upcoming', val: contentStats.upcoming },
-                { label: 'Potential', val: contentStats.potential },
-                { label: 'Ended', val: contentStats.ended },
-                { label: 'Guides / Articles', val: contentStats.articles },
+                { label: 'Active Airdrops', val: contentStats.active },
+                { label: 'Ended Airdrops', val: contentStats.ended },
+                { label: 'Newsletters', val: newsletters.length },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -722,13 +742,74 @@ export function AdminPage({
         </div>
       )}
 
-      {/* TAB: AI AIRDROP IMPORTER */}
-      {activeTab === 'importer' && (
-        <AiAirdropImporter
+      {/* TAB: AI EDITORIAL ASSISTANT */}
+      {activeTab === 'editorial' && (
+        <AiEditorialAssistant
           onPublishProject={(project) => {
             onUpsertProject(project);
-            setSaveNotice(`Published "${project.name}" to the public directory.`);
+            setSaveNotice(`Published airdrop "${project.name}" to the public directory.`);
           }}
+          onPublishArticle={(article) => {
+            onUpsertArticle(article);
+            setSaveNotice(`Published article "${article.headline}" to Crypto News.`);
+          }}
+        />
+      )}
+
+      {/* TAB: NEWS MANAGEMENT */}
+      {activeTab === 'news' && (
+        <div className="divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#0f100f]">
+          {articles.map((art) => (
+            <div
+              key={art.id}
+              className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                  <span className="text-[#d3f372]">{art.category}</span>
+                  <span className="text-[#9a9a9a]">• {art.status.toUpperCase()}</span>
+                  <span className="text-[#9a9a9a]">• {art.publishedAt}</span>
+                </div>
+                <div className="mt-1 font-display text-base font-medium text-white">
+                  {art.headline}
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onUpsertArticle({
+                      ...art,
+                      status: art.status === 'published' ? 'draft' : 'published',
+                    })
+                  }
+                  className="rounded-full border border-white/20 px-3.5 py-1.5 text-xs text-white hover:border-[#d3f372]"
+                >
+                  {art.status === 'published' ? 'Move to Draft' : 'Publish'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDeleteArticle(art.id)}
+                  className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 px-3 py-1.5 text-xs text-rose-400"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Delete</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* TAB: NEWSLETTER & SUBSCRIBERS */}
+      {activeTab === 'newsletter' && (
+        <NewsletterAdmin
+          editions={newsletters}
+          articles={articles}
+          projects={projects}
+          marketData={marketData}
+          onUpsertEdition={onUpsertNewsletter}
+          onDeleteEdition={onDeleteNewsletter}
         />
       )}
 

@@ -124,3 +124,127 @@ export type SortOption =
   | 'most-popular'
   | 'ending-soon'
   | 'recently-updated';
+
+/* --- Crypto News & Media --- */
+export type NewsCategory =
+  | 'Bitcoin'
+  | 'Ethereum'
+  | 'Solana'
+  | 'Altcoins'
+  | 'DeFi'
+  | 'NFTs'
+  | 'Web3'
+  | 'Regulation'
+  | 'Exchanges'
+  | 'Market Analysis'
+  | 'Blockchain Technology'
+  | 'Security'
+  | 'Funding and Investments'
+  | 'Industry News';
+
+export interface NewsSource {
+  label: string;
+  url: string;
+}
+
+export interface NewsArticle {
+  id: string;
+  slug: string;
+  headline: string;
+  alternativeHeadline?: string;
+  seoTitle: string;
+  metaDescription: string;
+  summary: string;
+  body: string[];
+  category: NewsCategory;
+  tags: string[];
+  author: string;
+  publishedAt: string;
+  updatedAt?: string;
+  featured: boolean;
+  status: 'published' | 'draft';
+  editorialNote?: string;
+  confidence?: 'High' | 'Medium' | 'Developing';
+  featuredImageUrl: string;
+  featuredImageAlt: string;
+  sources: NewsSource[];
+}
+
+/* --- Market Intelligence --- */
+export interface MarketAsset {
+  id: string;
+  symbol: string;
+  name: string;
+  image: string;
+  currentPrice: number;
+  marketCap: number;
+  marketCapRank: number;
+  totalVolume: number;
+  priceChangePercentage24h: number | null;
+  high24h: number | null;
+  low24h: number | null;
+  circulatingSupply: number | null;
+  sparkline7d: number[];
+}
+
+export interface MarketOverviewData {
+  currency: 'USD';
+  provider: string;
+  attributionUrl: string;
+  lastUpdated: string;
+  cached: boolean;
+  assets: MarketAsset[];
+}
+
+/* --- Newsletter System --- */
+export type NewsletterFormat = 'Dropty Daily' | 'Dropty Weekly';
+
+export interface NewsletterSection {
+  heading: string;
+  content: string;
+  links?: { label: string; url: string }[];
+}
+
+export interface NewsletterEdition {
+  id: string;
+  slug: string;
+  format: NewsletterFormat;
+  title: string;
+  summary: string;
+  publishedAt: string;
+  scheduledFor?: string;
+  status: 'published' | 'draft' | 'scheduled';
+  author: string;
+  sections: NewsletterSection[];
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  format: NewsletterFormat | 'Both';
+  subscribedAt: string;
+  status: 'active' | 'unsubscribed';
+  unsubscribedAt?: string;
+}
+
+/* --- Unified AI Editorial System --- */
+export type EditorialContentType =
+  | 'Breaking News'
+  | 'General Crypto News'
+  | 'Market Update'
+  | 'Project Announcement'
+  | 'Ecosystem Update'
+  | 'Funding Announcement'
+  | 'Security Alert'
+  | 'Research Article'
+  | 'Airdrop Opportunity'
+  | 'Testnet'
+  | 'Points Campaign'
+  | 'Newsletter Content';
+
+export type EditorialReviewStatus =
+  | 'NEEDS RESEARCH'
+  | 'NEEDS INFORMATION'
+  | 'READY FOR REVIEW'
+  | 'REJECTED'
+  | 'PUBLISHED';

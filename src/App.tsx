@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { APP_CONFIG } from './config/env';
 import { getGuideByPath } from './data/guidesData';
+import { useMarketData } from './hooks/useMarketData';
 import { usePlatformStore } from './store/platformStore';
 import {
   type CookiePreferences,
@@ -11,6 +12,10 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { HomePage } from './pages/HomePage';
+import { NewsPage } from './pages/NewsPage';
+import { MarketsPage } from './pages/MarketsPage';
+import { AirdropsPage } from './pages/AirdropsPage';
+import { NewsletterPage } from './pages/NewsletterPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { InfoPage } from './pages/InfoPages';
 import { LegalPage } from './pages/LegalPages';
@@ -31,9 +36,13 @@ export function App() {
   const [consent, setConsent] = useState<CookiePreferences | null>(getStoredConsent);
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
 
+  const market = useMarketData();
+
   const {
     projects,
     updates,
+    articles,
+    newsletters,
     favorites,
     compareIds,
     adSense,
@@ -42,6 +51,10 @@ export function App() {
     setCompareIds,
     upsertProject,
     deleteProject,
+    upsertArticle,
+    deleteArticle,
+    upsertNewsletter,
+    deleteNewsletter,
     addUpdate,
     deleteUpdate,
     setAdSense,
@@ -108,22 +121,70 @@ export function App() {
     [navigate]
   );
 
-  const openFavorites = useCallback(() => {
-    setShowFavoritesOnly(true);
-    if (currentPath !== '/') {
-      navigate('/');
-    }
-    setTimeout(() => {
-      document.getElementById('explorer')?.scrollIntoView({ behavior: 'smooth' });
-    }, 80);
-  }, [currentPath, navigate]);
-
   const renderPage = () => {
     if (currentPath === '/') {
       return (
         <HomePage
           projects={projects}
+          articles={articles}
           updates={updates}
+          marketData={market.data}
+          marketLoading={market.loading}
+          favorites={favorites}
+          compareIds={compareIds}
+          adSense={adSense}
+          onToggleFavorite={toggleFavorite}
+          onToggleCompare={toggleCompare}
+          onOpenProject={openProject}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath === '/news') {
+      return <NewsPage articles={articles} adSense={adSense} onNavigate={navigate} />;
+    }
+
+    if (currentPath.startsWith('/news/')) {
+      return (
+        <NewsPage
+          slug={currentPath.replace('/news/', '')}
+          articles={articles}
+          adSense={adSense}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath === '/markets') {
+      return (
+        <MarketsPage
+          marketData={market.data}
+          loading={market.loading}
+          error={market.error}
+          onRefresh={market.refresh}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath.startsWith('/markets/')) {
+      return (
+        <MarketsPage
+          assetId={currentPath.replace('/markets/', '')}
+          marketData={market.data}
+          loading={market.loading}
+          error={market.error}
+          onRefresh={market.refresh}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath === '/airdrops') {
+      return (
+        <AirdropsPage
+          projects={projects}
           favorites={favorites}
           compareIds={compareIds}
           adSense={adSense}
@@ -133,7 +194,6 @@ export function App() {
           onToggleCompare={toggleCompare}
           onClearCompare={() => setCompareIds([])}
           onOpenProject={openProject}
-          onNavigate={navigate}
         />
       );
     }
@@ -147,13 +207,27 @@ export function App() {
           isFavorite={project ? favorites.includes(project.id) : false}
           adSense={adSense}
           onToggleFavorite={toggleFavorite}
-          onBack={() => navigate('/')}
+          onBack={() => navigate('/airdrops')}
           onNavigate={navigate}
         />
       );
     }
 
-    if (currentPath === '/guides') {
+    if (currentPath === '/newsletter') {
+      return <NewsletterPage editions={newsletters} onNavigate={navigate} />;
+    }
+
+    if (currentPath.startsWith('/newsletter/')) {
+      return (
+        <NewsletterPage
+          slug={currentPath.replace('/newsletter/', '')}
+          editions={newsletters}
+          onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath === '/guides' || currentPath === '/research') {
       return <GuidesIndexPage onNavigate={navigate} />;
     }
 
@@ -177,10 +251,17 @@ export function App() {
       return (
         <AdminPage
           projects={projects}
+          articles={articles}
+          newsletters={newsletters}
           updates={updates}
+          marketData={market.data}
           adSense={adSense}
           onUpsertProject={upsertProject}
           onDeleteProject={deleteProject}
+          onUpsertArticle={upsertArticle}
+          onDeleteArticle={deleteArticle}
+          onUpsertNewsletter={upsertNewsletter}
+          onDeleteNewsletter={deleteNewsletter}
           onAddUpdate={addUpdate}
           onDeleteUpdate={deleteUpdate}
           onUpdateAdSense={setAdSense}
@@ -235,12 +316,7 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
-      <Navbar
-        currentPath={currentPath}
-        favoritesCount={favorites.length}
-        onNavigate={navigate}
-        onOpenFavorites={openFavorites}
-      />
+      <Navbar currentPath={currentPath} onNavigate={navigate} />
       <div className="flex-1">{renderPage()}</div>
       <Footer
         onNavigate={navigate}

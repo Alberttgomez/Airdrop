@@ -1,0 +1,442 @@
+import { useMemo, useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowLeft,
+  ArrowUpRight,
+  ExternalLink,
+  RefreshCw,
+  Search,
+  TrendingUp,
+} from 'lucide-react';
+import type { MarketAsset, MarketOverviewData } from '../types';
+import { usePageMeta } from '../utils/seo';
+import { AppLink } from '../components/AppLink';
+
+interface MarketsPageProps {
+  assetId?: string;
+  marketData: MarketOverviewData | null;
+  loading: boolean;
+  error: string;
+  onRefresh: () => void;
+  onNavigate: (path: string) => void;
+}
+
+function formatUsd(val: number): string {
+  if (val >= 1000) {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 2,
+    }).format(val);
+  }
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: val < 1 ? 4 : 2,
+  }).format(val);
+}
+
+function formatCompactUsd(val: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    notation: 'compact',
+    maximumFractionDigits: 2,
+  }).format(val);
+}
+
+function Sparkline({ points, positive }: { points: number[]; positive: boolean }) {
+  if (!points || points.length < 2) return null;
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const range = max - min || 1;
+  const width = 120;
+  const height = 36;
+  const coords = points
+    .map((p, i) => {
+      const x = (i / (points.length - 1)) * width;
+      const y = height - ((p - min) / range) * (height - 6) - 3;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <polyline
+        fill="none"
+        stroke={positive ? '#d3f372' : '#fb7185'}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={coords}
+      />
+    </svg>
+  );
+}
+
+export function MarketsPage({
+  assetId,
+  marketData,
+  loading,
+  error,
+  onRefresh,
+  onNavigate,
+}: MarketsPageProps) {
+  const [search, setSearch] = useState('');
+  const [sortKey, setSortKey] = useState<'rank' | 'change' | 'volume'>('rank');
+
+  const selectedAsset: MarketAsset | undefined = useMemo(
+    () => (assetId && marketData ? marketData.assets.find((a) => a.id === assetId) : undefined),
+    [assetId, marketData]
+  );
+
+  usePageMeta({
+    title: selectedAsset
+      ? `${selectedAsset.name} (${selectedAsset.symbol}) Price & Market Data`
+      : 'Live Crypto Markets & Prices (BTC, ETH, SOL)',
+    description: selectedAsset
+      ? `Track live ${selectedAsset.name} (${selectedAsset.symbol}) USD price, 24h change, market cap, and trading volume on Dropty.`
+      : 'Live cryptocurrency prices, 24-hour percentage changes, market capitalization, trading volume, and 7-day trends powered by CoinGecko.',
+    canonicalPath: assetId ? `/markets/${assetId}` : '/markets',
+  });
+
+  const priorityAssets = useMemo(() => {
+    if (!marketData) return [];
+    const ids = ['bitcoin', 'ethereum', 'solana'];
+    return ids
+      .map((id) => marketData.assets.find((a) => a.id === id))
+      .filter((a): a is MarketAsset => Boolean(a));
+  }, [marketData]);
+
+  const filteredAssets = useMemo(() => {
+    if (!marketData) return [];
+    const q = search.trim().toLowerCase();
+    const list = marketData.assets.filter(
+      (a) =>
+        !q ||
+        a.name.toLowerCase().includes(q) ||
+        a.symbol.toLowerCase().includes(q) ||
+        a.id.toLowerCase().includes(q)
+    );
+    return [...list].sort((a, b) => {
+      if (sortKey === 'change') {
+        return (b.priceChangePercentage24h ?? -999) - (a.priceChangePercentage24h ?? -999);
+      }
+      if (sortKey === 'volume') return b.totalVolume - a.totalVolume;
+      return a.marketCapRank - b.marketCapRank;
+    });
+  }, [marketData, search, sortKey]);
+
+  // Individual Asset Detail View
+  if (assetId) {
+    return (
+      <main className="mx-auto max-w-[1280px] space-y-8 px-5 py-10 sm:px-8 lg:px-12 animate-fade-slide">
+        <AppLink
+          href="/markets"
+          onNavigate={onNavigate}
+          className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-[#cecece] hover:border-white/50 hover:text-white"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          <span>Back to Markets</span>
+        </AppLink>
+
+        {selectedAsset ? (
+          <section className="t-card-lime rounded-2xl p-7 sm:p-10 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <img
+                  src={selectedAsset.image}
+                  alt={`${selectedAsset.name} icon`}
+                  className="h-12 w-12 rounded-full bg-[#141414]"
+                />
+                <div>
+                  <span className="font-mono text-xs text-[#9a9a9a]">
+                    Rank #{selectedAsset.marketCapRank} • {selectedAsset.symbol}
+                  </span>
+                  <h1 className="font-display text-3xl font-medium text-white">
+                    {selectedAsset.name}
+                  </h1>
+                </div>
+              </div>
+
+              <div className="text-right">
+                <div className="font-display text-3xl font-semibold text-white">
+                  {formatUsd(selectedAsset.currentPrice)}
+                </div>
+                {selectedAsset.priceChangePercentage24h !== null && (
+                  <div
+                    className={`mt-1 inline-flex items-center gap-1 font-mono text-sm ${
+                      selectedAsset.priceChangePercentage24h >= 0
+                        ? 'text-[#d3f372]'
+                        : 'text-rose-400'
+                    }`}
+                  >
+                    {selectedAsset.priceChangePercentage24h >= 0 ? (
+                      <ArrowUpRight className="h-4 w-4" />
+                    ) : (
+                      <ArrowDownRight className="h-4 w-4" />
+                    )}
+                    <span>{selectedAsset.priceChangePercentage24h.toFixed(2)}% (24h)</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
+                <div className="t-eyebrow">MARKET CAP (USD)</div>
+                <div className="mt-1 font-display text-xl text-white">
+                  {formatCompactUsd(selectedAsset.marketCap)}
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
+                <div className="t-eyebrow">24H VOLUME (USD)</div>
+                <div className="mt-1 font-display text-xl text-white">
+                  {formatCompactUsd(selectedAsset.totalVolume)}
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
+                <div className="t-eyebrow">24H HIGH / LOW</div>
+                <div className="mt-1 font-mono text-xs text-[#cecece]">
+                  {selectedAsset.high24h ? formatUsd(selectedAsset.high24h) : 'N/A'} /{' '}
+                  {selectedAsset.low24h ? formatUsd(selectedAsset.low24h) : 'N/A'}
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
+                <div className="t-eyebrow">7-DAY TREND</div>
+                <div className="mt-1">
+                  <Sparkline
+                    points={selectedAsset.sparkline7d}
+                    positive={(selectedAsset.priceChangePercentage24h ?? 0) >= 0}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs text-[#9a9a9a]">
+              Informational market data in USD via{' '}
+              <a
+                href={marketData?.attributionUrl || 'https://www.coingecko.com/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#d3f372] underline"
+              >
+                {marketData?.provider || 'CoinGecko'}
+              </a>
+              . Last updated:{' '}
+              {marketData?.lastUpdated
+                ? new Date(marketData.lastUpdated).toLocaleTimeString()
+                : 'N/A'}
+              . Dropty does not offer trading, custody, or investment advice.
+            </p>
+          </section>
+        ) : (
+          <div className="t-card rounded-2xl p-8 text-center text-sm text-[#9a9a9a]">
+            {loading ? 'Loading live asset data...' : error || 'Asset not found in top 20 list.'}
+          </div>
+        )}
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-[1280px] space-y-10 px-5 py-12 sm:px-8 lg:px-12 animate-fade-slide">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="t-eyebrow-lime">MARKET INTELLIGENCE</span>
+          <h1 className="mt-2 font-display text-3xl font-medium text-white sm:text-4xl">
+            Live Cryptocurrency <span className="text-[#d3f372]">Markets.</span>
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-[#cecece]">
+            Real-time USD prices, 24-hour moves, market cap, and trading volume for leading
+            networks. Cached for reliability; informational only.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 text-xs text-[#9a9a9a]">
+          {marketData && (
+            <span className="font-mono text-[11px]">
+              Updated {new Date(marketData.lastUpdated).toLocaleTimeString()} • Currency: USD
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={onRefresh}
+            disabled={loading}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs text-white hover:border-[#d3f372] disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      {error && !marketData && (
+        <div className="t-card-danger rounded-2xl p-6 text-sm text-rose-300">{error}</div>
+      )}
+
+      {/* Priority Assets: BTC, ETH, SOL */}
+      {priorityAssets.length > 0 && (
+        <section className="grid gap-5 md:grid-cols-3">
+          {priorityAssets.map((asset) => {
+            const up = (asset.priceChangePercentage24h ?? 0) >= 0;
+            return (
+              <AppLink
+                key={asset.id}
+                href={`/markets/${asset.id}`}
+                onNavigate={onNavigate}
+                className="t-card-lime block rounded-2xl p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={asset.image}
+                      alt={`${asset.name} icon`}
+                      className="h-9 w-9 rounded-full bg-[#141414]"
+                    />
+                    <div>
+                      <div className="font-display text-lg font-medium text-white">
+                        {asset.name}
+                      </div>
+                      <div className="font-mono text-[11px] text-[#9a9a9a]">{asset.symbol}</div>
+                    </div>
+                  </div>
+                  <Sparkline points={asset.sparkline7d} positive={up} />
+                </div>
+
+                <div className="mt-5 flex items-baseline justify-between">
+                  <span className="font-display text-2xl font-semibold text-white">
+                    {formatUsd(asset.currentPrice)}
+                  </span>
+                  {asset.priceChangePercentage24h !== null && (
+                    <span
+                      className={`font-mono text-xs font-semibold ${
+                        up ? 'text-[#d3f372]' : 'text-rose-400'
+                      }`}
+                    >
+                      {up ? '+' : ''}
+                      {asset.priceChangePercentage24h.toFixed(2)}%
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-3 flex justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-[#9a9a9a]">
+                  <span>MCap {formatCompactUsd(asset.marketCap)}</span>
+                  <span>Vol {formatCompactUsd(asset.totalVolume)}</span>
+                </div>
+              </AppLink>
+            );
+          })}
+        </section>
+      )}
+
+      {/* Search & Full Table */}
+      <section className="t-card rounded-2xl p-6 space-y-5">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="relative max-w-sm flex-1">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9a9a9a]" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter top 20 assets..."
+              className="w-full rounded-full border border-white/15 bg-[#141414] py-2 pl-10 pr-4 text-xs text-white focus:border-[#d3f372] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center gap-2 text-xs">
+            <TrendingUp className="h-4 w-4 text-[#d3f372]" />
+            <select
+              value={sortKey}
+              onChange={(e) => setSortKey(e.target.value as 'rank' | 'change' | 'volume')}
+              className="rounded-full border border-white/15 bg-[#141414] px-3.5 py-1.5 text-xs text-white"
+            >
+              <option value="rank">Sort by Market Cap</option>
+              <option value="change">Sort by 24h Change</option>
+              <option value="volume">Sort by 24h Volume</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/10 font-mono text-[10px] uppercase text-[#9a9a9a]">
+                <th className="py-3 pr-3">#</th>
+                <th className="py-3 pr-3">Asset</th>
+                <th className="py-3 pr-3">Price (USD)</th>
+                <th className="py-3 pr-3">24h %</th>
+                <th className="py-3 pr-3">Market Cap</th>
+                <th className="py-3 pr-3">24h Volume</th>
+                <th className="py-3">7d Trend</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {filteredAssets.map((asset) => {
+                const up = (asset.priceChangePercentage24h ?? 0) >= 0;
+                return (
+                  <tr key={asset.id} className="hover:bg-white/[0.02]">
+                    <td className="py-3.5 pr-3 font-mono text-[#9a9a9a]">{asset.marketCapRank}</td>
+                    <td className="py-3.5 pr-3">
+                      <AppLink
+                        href={`/markets/${asset.id}`}
+                        onNavigate={onNavigate}
+                        className="inline-flex items-center gap-2.5 font-medium text-white hover:text-[#d3f372]"
+                      >
+                        <img
+                          src={asset.image}
+                          alt={`${asset.name} logo`}
+                          loading="lazy"
+                          className="h-6 w-6 rounded-full"
+                        />
+                        <span>{asset.name}</span>
+                        <span className="font-mono text-[10px] text-[#9a9a9a]">{asset.symbol}</span>
+                      </AppLink>
+                    </td>
+                    <td className="py-3.5 pr-3 font-mono text-white">
+                      {formatUsd(asset.currentPrice)}
+                    </td>
+                    <td
+                      className={`py-3.5 pr-3 font-mono font-medium ${
+                        up ? 'text-[#d3f372]' : 'text-rose-400'
+                      }`}
+                    >
+                      {asset.priceChangePercentage24h !== null
+                        ? `${up ? '+' : ''}${asset.priceChangePercentage24h.toFixed(2)}%`
+                        : 'N/A'}
+                    </td>
+                    <td className="py-3.5 pr-3 font-mono text-[#cecece]">
+                      {formatCompactUsd(asset.marketCap)}
+                    </td>
+                    <td className="py-3.5 pr-3 font-mono text-[#cecece]">
+                      {formatCompactUsd(asset.totalVolume)}
+                    </td>
+                    <td className="py-3.5">
+                      <Sparkline points={asset.sparkline7d} positive={up} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[11px] text-[#9a9a9a]">
+          <span>
+            Market data provided by{' '}
+            <a
+              href={marketData?.attributionUrl || 'https://www.coingecko.com/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#d3f372] hover:underline"
+            >
+              CoinGecko <ExternalLink className="h-3 w-3" />
+            </a>
+          </span>
+          <span>Informational market data only — no trading or custody services.</span>
+        </div>
+      </section>
+    </main>
+  );
+}

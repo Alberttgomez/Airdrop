@@ -8,7 +8,15 @@ import {
   CRYPTORANK_PROJECTS,
   CRYPTORANK_UPDATES,
 } from '../data/cryptoRankAirdrops';
-import type { AdSenseSettings, AirdropProject, PlatformUpdate } from '../types';
+import { INITIAL_NEWS_ARTICLES } from '../data/newsData';
+import { INITIAL_NEWSLETTER_EDITIONS } from '../data/newsletterData';
+import type {
+  AdSenseSettings,
+  AirdropProject,
+  NewsArticle,
+  NewsletterEdition,
+  PlatformUpdate,
+} from '../types';
 
 function mergeBySlug(primary: AirdropProject[], secondary: AirdropProject[]): AirdropProject[] {
   const seen = new Set<string>();
@@ -28,9 +36,10 @@ const INITIAL_UPDATES: PlatformUpdate[] = [...SAMPLE_UPDATES, ...CRYPTORANK_UPDA
 const KEYS = {
   projects: 'novadrop_projects_v4',
   updates: 'novadrop_updates_v4',
+  articles: 'dropty_news_articles_v1',
+  newsletters: 'dropty_newsletters_v1',
   favorites: 'novadrop_favorites_v1',
   adsense: 'novadrop_adsense_v1',
-  adminSession: 'novadrop_admin_auth_v1',
 } as const;
 
 function readJson<T>(key: string, fallback: T): T {
@@ -50,6 +59,12 @@ export function usePlatformStore() {
   const [updates, setUpdates] = useState<PlatformUpdate[]>(() =>
     readJson<PlatformUpdate[]>(KEYS.updates, INITIAL_UPDATES)
   );
+  const [articles, setArticles] = useState<NewsArticle[]>(() =>
+    readJson<NewsArticle[]>(KEYS.articles, INITIAL_NEWS_ARTICLES)
+  );
+  const [newsletters, setNewsletters] = useState<NewsletterEdition[]>(() =>
+    readJson<NewsletterEdition[]>(KEYS.newsletters, INITIAL_NEWSLETTER_EDITIONS)
+  );
   const [favorites, setFavorites] = useState<string[]>(() =>
     readJson<string[]>(KEYS.favorites, [])
   );
@@ -65,6 +80,14 @@ export function usePlatformStore() {
   useEffect(() => {
     localStorage.setItem(KEYS.updates, JSON.stringify(updates));
   }, [updates]);
+
+  useEffect(() => {
+    localStorage.setItem(KEYS.articles, JSON.stringify(articles));
+  }, [articles]);
+
+  useEffect(() => {
+    localStorage.setItem(KEYS.newsletters, JSON.stringify(newsletters));
+  }, [newsletters]);
 
   useEffect(() => {
     localStorage.setItem(KEYS.favorites, JSON.stringify(favorites));
@@ -93,10 +116,7 @@ export function usePlatformStore() {
   const upsertProject = useCallback((project: AirdropProject) => {
     setProjects((prev) => {
       const exists = prev.some((p) => p.id === project.id);
-      if (exists) {
-        return prev.map((p) => (p.id === project.id ? project : p));
-      }
-      return [project, ...prev];
+      return exists ? prev.map((p) => (p.id === project.id ? project : p)) : [project, ...prev];
     });
   }, []);
 
@@ -104,6 +124,28 @@ export function usePlatformStore() {
     setProjects((prev) => prev.filter((p) => p.id !== projectId));
     setFavorites((prev) => prev.filter((id) => id !== projectId));
     setCompareIds((prev) => prev.filter((id) => id !== projectId));
+  }, []);
+
+  const upsertArticle = useCallback((article: NewsArticle) => {
+    setArticles((prev) => {
+      const exists = prev.some((a) => a.id === article.id);
+      return exists ? prev.map((a) => (a.id === article.id ? article : a)) : [article, ...prev];
+    });
+  }, []);
+
+  const deleteArticle = useCallback((articleId: string) => {
+    setArticles((prev) => prev.filter((a) => a.id !== articleId));
+  }, []);
+
+  const upsertNewsletter = useCallback((edition: NewsletterEdition) => {
+    setNewsletters((prev) => {
+      const exists = prev.some((n) => n.id === edition.id);
+      return exists ? prev.map((n) => (n.id === edition.id ? edition : n)) : [edition, ...prev];
+    });
+  }, []);
+
+  const deleteNewsletter = useCallback((editionId: string) => {
+    setNewsletters((prev) => prev.filter((n) => n.id !== editionId));
   }, []);
 
   const addUpdate = useCallback((update: PlatformUpdate) => {
@@ -117,12 +159,16 @@ export function usePlatformStore() {
   const resetToSampleData = useCallback(() => {
     setProjects(INITIAL_PROJECTS);
     setUpdates(INITIAL_UPDATES);
+    setArticles(INITIAL_NEWS_ARTICLES);
+    setNewsletters(INITIAL_NEWSLETTER_EDITIONS);
     setAdSense(DEFAULT_ADSENSE_SETTINGS);
   }, []);
 
   return {
     projects,
     updates,
+    articles,
+    newsletters,
     favorites,
     compareIds,
     adSense,
@@ -131,10 +177,13 @@ export function usePlatformStore() {
     setCompareIds,
     upsertProject,
     deleteProject,
+    upsertArticle,
+    deleteArticle,
+    upsertNewsletter,
+    deleteNewsletter,
     addUpdate,
     deleteUpdate,
     setAdSense,
     resetToSampleData,
-    adminSessionKey: KEYS.adminSession,
   };
 }

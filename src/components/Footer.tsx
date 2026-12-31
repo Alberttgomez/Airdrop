@@ -47,20 +47,31 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <div>
-              <div className="t-eyebrow">GUIDES</div>
+              <div className="t-eyebrow">PLATFORM</div>
               <ul className="mt-3 space-y-2 text-xs text-[#cecece]">
                 <li>
-                  <AppLink href="/guides" onNavigate={onNavigate} className="hover:text-[#d3f372]">
-                    All Guides
+                  <AppLink href="/news" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    Crypto News
                   </AppLink>
                 </li>
                 <li>
-                  <AppLink
-                    href="/how-airdrops-work"
-                    onNavigate={onNavigate}
-                    className="hover:text-[#d3f372]"
-                  >
-                    How Airdrops Work
+                  <AppLink href="/markets" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    Live Markets
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink href="/airdrops" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    Airdrop Discovery
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink href="/research" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    Research &amp; Guides
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink href="/newsletter" onNavigate={onNavigate} className="hover:text-[#d3f372]">
+                    Newsletter Archive
                   </AppLink>
                 </li>
                 <li>
@@ -70,24 +81,6 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                     className="hover:text-[#d3f372]"
                   >
                     Airdrop Safety Guide
-                  </AppLink>
-                </li>
-                <li>
-                  <AppLink
-                    href="/guides/spot-fake-airdrops-and-drainers"
-                    onNavigate={onNavigate}
-                    className="hover:text-[#d3f372]"
-                  >
-                    Spot Fake Airdrops
-                  </AppLink>
-                </li>
-                <li>
-                  <AppLink
-                    href="/guides/wallet-safety-checklist"
-                    onNavigate={onNavigate}
-                    className="hover:text-[#d3f372]"
-                  >
-                    Wallet Safety Checklist
                   </AppLink>
                 </li>
               </ul>

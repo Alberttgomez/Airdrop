@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { Bookmark, Menu, ShieldCheck, X } from 'lucide-react';
+import { Mail, Menu, ShieldCheck, X } from 'lucide-react';
 import { AppLink } from './AppLink';
 
 interface NavbarProps {
   currentPath: string;
-  favoritesCount: number;
   onNavigate: (path: string) => void;
-  onOpenFavorites?: () => void;
 }
 
 export function StarburstMark({ className = 'h-6 w-6 text-white' }: { className?: string }) {
@@ -23,20 +21,16 @@ export function StarburstMark({ className = 'h-6 w-6 text-white' }: { className?
   );
 }
 
-export function Navbar({
-  currentPath,
-  favoritesCount,
-  onNavigate,
-  onOpenFavorites,
-}: NavbarProps) {
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { path: '/', label: 'Discover' },
-    { path: '/guides', label: 'Guides' },
-    { path: '/how-airdrops-work', label: 'How Airdrops Work' },
-    { path: '/safety-guide', label: 'Safety Guide' },
-    { path: '/about', label: 'About' },
+    { path: '/', label: 'Home' },
+    { path: '/news', label: 'News' },
+    { path: '/markets', label: 'Markets' },
+    { path: '/airdrops', label: 'Airdrops' },
+    { path: '/research', label: 'Research' },
+    { path: '/newsletter', label: 'Newsletter' },
   ];
 
   const handleNav = (path: string) => {
@@ -52,20 +46,19 @@ export function Navbar({
           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#d3f372]" />
           <span>
             <strong className="font-mono uppercase tracking-wider text-[#d3f372]">
-              Informational Platform:
+              Independent Crypto Media:
             </strong>{' '}
-            We never request seed phrases, private keys, or deposits. Always verify official links.
+            Verified news, live market data &amp; airdrop research. Never share seed phrases or private keys.
           </span>
         </span>
       </div>
 
       <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
-        {/* Left: Starburst Emblem + wordmark */}
         <div className="flex items-center gap-8 lg:gap-10">
           <AppLink
             href="/"
             onNavigate={handleNav}
-            className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d3f372] rounded-lg"
+            className="flex items-center gap-2.5 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d3f372]"
           >
             <StarburstMark className="h-6 w-6 text-white" />
             <span className="font-display text-xl font-bold tracking-tight text-white">
@@ -73,12 +66,17 @@ export function Navbar({
             </span>
           </AppLink>
 
-          {/* Center-left Nav Links */}
           <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
             {navItems.map((item) => {
               const isActive =
                 currentPath === item.path ||
-                (item.path === '/guides' && currentPath.startsWith('/guides/'));
+                (item.path !== '/' && currentPath.startsWith(`${item.path}/`)) ||
+                (item.path === '/airdrops' && currentPath.startsWith('/airdrop/')) ||
+                (item.path === '/research' &&
+                  (currentPath === '/guides' ||
+                    currentPath.startsWith('/guides/') ||
+                    currentPath === '/how-airdrops-work' ||
+                    currentPath === '/safety-guide'));
               return (
                 <AppLink
                   key={item.path}
@@ -95,25 +93,22 @@ export function Navbar({
           </nav>
         </div>
 
-        {/* Right: Pill CTAs */}
-        <div className="flex items-center gap-3">
-          {onOpenFavorites && (
-            <button
-              type="button"
-              onClick={onOpenFavorites}
-              className="hidden items-center gap-1.5 rounded-full border border-white/22 bg-transparent px-4 py-2 text-sm font-medium text-white transition hover:border-white/50 sm:inline-flex"
-            >
-              <Bookmark className="h-3.5 w-3.5 text-[#d3f372]" />
-              <span>Saved ({favoritesCount})</span>
-            </button>
-          )}
-
+        <div className="flex items-center gap-2.5">
           <AppLink
             href="/safety-guide"
             onNavigate={handleNav}
-            className="inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#09090a] transition hover:bg-[#e6e6e6]"
+            className="hidden rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white transition hover:border-white/50 sm:inline-flex"
           >
             Safety Guide
+          </AppLink>
+
+          <AppLink
+            href="/newsletter"
+            onNavigate={handleNav}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#d3f372] px-4 py-2 text-xs font-semibold text-[#09090a] transition hover:bg-[#e1f99a] sm:px-5 sm:text-sm"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            <span>Subscribe</span>
           </AppLink>
 
           <button
@@ -127,7 +122,6 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
         <div className="border-t border-white/10 bg-[#0b0c0b] px-5 py-4 md:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
@@ -143,18 +137,13 @@ export function Navbar({
                 {item.label}
               </AppLink>
             ))}
-            {onOpenFavorites && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenFavorites();
-                }}
-                className="text-left text-sm font-medium text-[#cecece]"
-              >
-                Saved Opportunities ({favoritesCount})
-              </button>
-            )}
+            <AppLink
+              href="/safety-guide"
+              onNavigate={handleNav}
+              className="text-left text-sm font-medium text-[#cecece]"
+            >
+              Airdrop Safety Guide
+            </AppLink>
           </nav>
         </div>
       )}

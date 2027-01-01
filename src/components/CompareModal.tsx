@@ -97,7 +97,11 @@ export function CompareBar({
               <tr>
                 <td className="py-3 pr-4 font-mono text-[11px] text-[#9a9a9a]">End Date</td>
                 {projects.map((p) => (
-                  <td key={p.id} className="py-3 px-3 font-mono">{p.endDate}</td>
+                  <td key={p.id} className="py-3 px-3 font-mono">
+                    {p.slug === 'orbinum' || p.slug === 'cancore'
+                      ? `${p.endDate} (phase closed) · Ongoing in January 2027`
+                      : p.endDate}
+                  </td>
                 ))}
               </tr>
             </tbody>

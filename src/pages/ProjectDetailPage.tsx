@@ -295,10 +295,12 @@ export function ProjectDetailPage({
           </div>
           <div>
             <div className="t-eyebrow">CAMPAIGN DATES</div>
-            <div className="mt-1 flex items-center gap-1.5 font-mono text-xs text-[#cecece]">
-              <Calendar className="h-3.5 w-3.5 text-[#9a9a9a]" />
+            <div className="mt-1 flex items-start gap-1.5 font-mono text-xs text-[#cecece]">
+              <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9a9a9a]" />
               <span>
-                {project.startDate} → {project.endDate}
+                {project.slug === 'orbinum' || project.slug === 'cancore'
+                  ? `${project.startDate} → ${project.endDate} (phase closed) · Ongoing in January 2027`
+                  : `${project.startDate} → ${project.endDate}`}
               </span>
             </div>
           </div>

@@ -34,8 +34,8 @@ const INITIAL_PROJECTS: AirdropProject[] = mergeBySlug(SAMPLE_PROJECTS, CRYPTORA
 const INITIAL_UPDATES: PlatformUpdate[] = [...SAMPLE_UPDATES, ...CRYPTORANK_UPDATES];
 
 const KEYS = {
-  projects: 'novadrop_projects_v4',
-  updates: 'novadrop_updates_v5',
+  projects: 'novadrop_projects_v5',
+  updates: 'novadrop_updates_v6',
   articles: 'dropty_news_articles_v6',
   newsletters: 'dropty_newsletters_v4',
   favorites: 'novadrop_favorites_v1',

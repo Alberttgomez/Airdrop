@@ -762,7 +762,7 @@ export function HomePage({
                   isDec31Deadline && !deadlineActive
                     ? upd.projectSlug === 'orbinum'
                       ? 'Orbinum Continues With Monthly Reward Pools (Jan 2027)'
-                      : 'Cancore Genesis Drop Opens 1 Jan 2027 — Season 1 Continues'
+                      : 'Cancore Genesis Drop Opened 1 Jan 2027 — Season 1 Continues'
                     : upd.title.replace(/^URGENT:\s*/i, '');
                 return (
                   <div key={upd.id} className="p-4">

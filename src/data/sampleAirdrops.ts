@@ -12,7 +12,7 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
     name: 'Orbinum (ORB)',
     logoUrl: '/logos/orbinum.svg',
     shortDescription:
-      'Privacy-focused Substrate Layer 1 with EVM compatibility and post-quantum STARK proofs. Season 1 Genesis pool closes Dec 31, 2026.',
+      'Privacy-focused Substrate Layer 1 with EVM compatibility and post-quantum STARK proofs. Genesis pool closed Dec 31, 2026 — monthly reward pools continue in January 2027.',
     fullDescription:
       'Orbinum is building an independent Layer 1 blockchain designed for private payments, allowing balances to enter a shielded pool and transfer without publicly exposing sender, recipient, or amount. Running on a public testnet (Chain ID 2700), Orbinum combines EVM compatibility, Substrate architecture, and post-quantum STARK zero-knowledge proofs. Its Season 1 community program rewards testing the shielded workflow and completing verified social and on-chain quests.',
     blockchain: 'Orbinum Testnet (L1 / EVM)',
@@ -22,9 +22,9 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
     rewardConfirmation: 'Confirmed',
     tokenSymbol: 'ORB (Not yet live)',
     rewardInfo:
-      'Up to 20,000,000 ORB (up to 2% of 1B reference supply) allocated for Season 1 (Genesis pool up to 9.5M ORB; monthly pools up to 1.5M ORB/month starting Jan 2027). Proportional conversion capped at 0.25 ORB/credit. Individual amounts are not guaranteed.',
+      'Up to 20,000,000 ORB (up to 2% of 1B reference supply) allocated for Season 1 (Genesis pool up to 9.5M ORB closed Dec 31, 2026; monthly pools up to 1.5M ORB/month continue in January 2027). Proportional conversion capped at 0.25 ORB/credit. Individual amounts are not guaranteed.',
     vestingInfo: '20% unlocked at TGE, 80% linear vesting over 6 months.',
-    snapshotInfo: 'Genesis pool closes 2026-12-31 23:59 UTC; monthly pools begin 2027-01-01.',
+    snapshotInfo: 'Genesis pool closed 2026-12-31 23:59 UTC; monthly reward pools began 2027-01-01.',
     tgeInfo: 'Not publicly confirmed',
     kycRequirement: 'Not publicly confirmed (requires Google + wallet + Discord, Telegram, and X verification)',
     geoRestrictions: 'Sanctioned individuals and prohibited jurisdictions excluded (no published country list).',
@@ -89,7 +89,7 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
         stepNumber: 5,
         title: 'Reach Minimum Eligibility Threshold',
         description:
-          'Accumulate at least 150 total ORB Credits and keep your account verified before the Genesis pool cutoff (Dec 31, 2026 23:59 UTC) or subsequent monthly pools.',
+          'Accumulate at least 150 total ORB Credits and keep your account verified for each monthly pool cutoff (the Genesis pool cutoff passed Dec 31, 2026 23:59 UTC; monthly pools continue in January 2027).',
       },
     ],
     officialLinks: {
@@ -109,7 +109,7 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
     name: 'Cancore (CNRX)',
     logoUrl: '/logos/cancore.svg',
     shortDescription:
-      'Self-custodial cross-chain trading connecting Canton Network with public chains. Genesis Season 1 allocates 5% supply; 2x Canton Week ends Dec 31, 2026.',
+      'Self-custodial cross-chain trading connecting Canton Network with public chains. Genesis Season 1 allocates 5% supply; 2x Canton Week ended Dec 31, 2026 — Genesis Drop opened Jan 1, 2027.',
     fullDescription:
       'Cancore is a self-custodial trading platform bridging Canton Network institutional tokenized assets with public blockchain liquidity (Ethereum, Arbitrum, BNB Chain, Base, TRON, Robinhood Chain) without wrapping tokens or surrendering custody. Its Genesis Season 1 program distributes weekly points for organic trading, liquidity provision, and community content, backed by a published 50,000,000 CNRX initial pool.',
     blockchain: 'Canton Network / Multi-Chain',
@@ -179,7 +179,7 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
         stepNumber: 4,
         title: 'Optional: Trade or Provide Liquidity',
         description:
-          'Users willing to take market risk can execute organic swaps/P2P cross-chain orders (2x Canton Week runs until Dec 31, 2026 23:59 UTC) or maintain pool liquidity for >=72 hours.',
+          'Users willing to take market risk can execute organic swaps/P2P cross-chain orders (2x Canton Week ran until Dec 31, 2026 23:59 UTC) or maintain pool liquidity for >=72 hours.',
       },
     ],
     officialLinks: {
@@ -1020,9 +1020,9 @@ export const SAMPLE_PROJECTS: AirdropProject[] = [
 export const SAMPLE_UPDATES: PlatformUpdate[] = [
   {
     id: 'upd-orbinum-deadline',
-    title: 'Orbinum Genesis Pool Closes 31 Dec 2026, 23:59 UTC',
+    title: 'Orbinum Continues With Monthly Reward Pools (Jan 2027)',
     summary:
-      'Complete Google, wallet, Discord, Telegram, and X verification plus quests before the Genesis cutoff; monthly pools begin 1 Jan 2027.',
+      'The Season 1 Genesis pool cutoff passed on 31 Dec 2026, 23:59 UTC; monthly reward pools began 1 Jan 2027 for verified community accounts completing social and shielded quests.',
     projectSlug: 'orbinum',
     projectName: 'Orbinum (ORB)',
     tag: 'Snapshot Alert',
@@ -1030,9 +1030,9 @@ export const SAMPLE_UPDATES: PlatformUpdate[] = [
   },
   {
     id: 'upd-cancore-deadline',
-    title: 'Cancore 2x Canton Week Ends 31 Dec 2026, 23:59 UTC',
+    title: 'Cancore Genesis Drop Opened 1 Jan 2027 — Season 1 Continues',
     summary:
-      'Genesis Season 1 (50M CNRX / 5% supply) continues into January with a Genesis Drop on 1 Jan 2027 and weekly Friday point drops; no claim is live yet.',
+      '2x Canton Week ended 31 Dec 2026, 23:59 UTC. Genesis Season 1 (50M CNRX / 5% supply) continues in January 2027 with the Genesis Drop opened 1 Jan 2027 and weekly Friday point drops; no claim is live yet.',
     projectSlug: 'cancore',
     projectName: 'Cancore (CNRX)',
     tag: 'Snapshot Alert',

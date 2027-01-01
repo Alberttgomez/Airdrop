@@ -322,7 +322,7 @@ export function MarketsPage({
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#d8dad6]">
             USD prices, 24-hour moves, market cap, and trading volume for leading networks. Updated
-            every minute via CoinGecko; informational only.
+            every 2 minutes via CoinGecko; informational only.
           </p>
         </div>
 

@@ -130,11 +130,11 @@
   animation: skeletonShimmer 1.8s ease-in-out infinite;
 }
 
-/* Gentle route page transition — content is ALWAYS visible (never opacity: 0 stuck black screen) */
+/* Gentle route page fade-in: capped at 220ms (<= 300ms), always ends at opacity 1 */
 @keyframes pageFadeIn {
   from {
-    opacity: 0.96;
-    transform: translateY(4px);
+    opacity: 0.94;
+    transform: translateY(3px);
   }
   to {
     opacity: 1;
@@ -144,7 +144,7 @@
 
 .animate-fade-slide {
   opacity: 1;
-  animation: pageFadeIn 0.18s ease-out;
+  animation: pageFadeIn 220ms ease-out forwards;
 }
 
 /* Scroll reveal utility */
@@ -402,6 +402,13 @@
   .t-card-lime:hover,
   button:active,
   a:active {
+    transform: none !important;
+  }
+
+  .animate-fade-slide {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
     transform: none !important;
   }
 

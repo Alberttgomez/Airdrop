@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { APP_CONFIG } from './config/env';
 import { getGuideByPath } from './data/guidesData';
 import { useBinanceTicker } from './hooks/useBinanceTicker';
@@ -9,37 +9,55 @@ import {
   getStoredConsent,
   saveStoredConsent,
 } from './utils/consent';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { LiveTickerBar } from './components/LiveTickerBar';
-import { RouteSkeleton } from './components/RouteSkeleton';
+import { RouteErrorBoundary } from './components/RouteErrorBoundary';
+import { RouteSkeleton, type SkeletonVariant } from './components/RouteSkeleton';
 import { HomePage } from './pages/HomePage';
 
-const NewsPage = lazy(() => import('./pages/NewsPage').then((m) => ({ default: m.NewsPage })));
-const AuthorPage = lazy(() => import('./pages/AuthorPage').then((m) => ({ default: m.AuthorPage })));
-const MarketsPage = lazy(() => import('./pages/MarketsPage').then((m) => ({ default: m.MarketsPage })));
-const AirdropsPage = lazy(() => import('./pages/AirdropsPage').then((m) => ({ default: m.AirdropsPage })));
-const NewsletterPage = lazy(() =>
+const NewsPage = lazyWithRetry(() =>
+  import('./pages/NewsPage').then((m) => ({ default: m.NewsPage }))
+);
+const AuthorPage = lazyWithRetry(() =>
+  import('./pages/AuthorPage').then((m) => ({ default: m.AuthorPage }))
+);
+const MarketsPage = lazyWithRetry(() =>
+  import('./pages/MarketsPage').then((m) => ({ default: m.MarketsPage }))
+);
+const AirdropsPage = lazyWithRetry(() =>
+  import('./pages/AirdropsPage').then((m) => ({ default: m.AirdropsPage }))
+);
+const NewsletterPage = lazyWithRetry(() =>
   import('./pages/NewsletterPage').then((m) => ({ default: m.NewsletterPage }))
 );
-const ProjectDetailPage = lazy(() =>
+const ProjectDetailPage = lazyWithRetry(() =>
   import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
 );
-const InfoPage = lazy(() => import('./pages/InfoPages').then((m) => ({ default: m.InfoPage })));
-const LegalPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
-const TrustPage = lazy(() => import('./pages/TrustPages').then((m) => ({ default: m.TrustPage })));
-const GuidesIndexPage = lazy(() =>
+const InfoPage = lazyWithRetry(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.InfoPage }))
+);
+const LegalPage = lazyWithRetry(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.LegalPage }))
+);
+const TrustPage = lazyWithRetry(() =>
+  import('./pages/TrustPages').then((m) => ({ default: m.TrustPage }))
+);
+const GuidesIndexPage = lazyWithRetry(() =>
   import('./pages/GuidesPage').then((m) => ({ default: m.GuidesIndexPage }))
 );
-const GuideDetailPage = lazy(() =>
+const GuideDetailPage = lazyWithRetry(() =>
   import('./pages/GuidesPage').then((m) => ({ default: m.GuideDetailPage }))
 );
-const SafetyGuidePage = lazy(() =>
+const SafetyGuidePage = lazyWithRetry(() =>
   import('./pages/SafetyGuidePage').then((m) => ({ default: m.SafetyGuidePage }))
 );
-const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
-const NotFoundPage = lazy(() =>
+const AdminPage = lazyWithRetry(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
+const NotFoundPage = lazyWithRetry(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
@@ -59,11 +77,42 @@ function getNormalizedPath(): string {
   return LEGACY_NEWS_REDIRECTS[path] || path;
 }
 
+function getSkeletonVariant(path: string): SkeletonVariant {
+  if (path === '/news') return 'news';
+  if (
+    path.startsWith('/news/') ||
+    path.startsWith('/guides/') ||
+    path === '/how-airdrops-work' ||
+    path.startsWith('/newsletter/')
+  ) {
+    return 'article';
+  }
+  if (path.startsWith('/markets')) return 'table';
+  if (
+    path === '/about' ||
+    path === '/contact' ||
+    path === '/privacy' ||
+    path === '/cookies' ||
+    path === '/terms' ||
+    path === '/disclaimer' ||
+    path === '/editorial-policy' ||
+    path === '/listing-criteria' ||
+    path === '/sponsored-content' ||
+    path === '/corrections-policy' ||
+    path === '/affiliate-disclosure'
+  ) {
+    return 'doc';
+  }
+  return 'grid';
+}
+
 export function App() {
   const [currentPath, setCurrentPath] = useState<string>(getNormalizedPath);
+  const [currentSearch, setCurrentSearch] = useState<string>(() => window.location.search || '');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [consent, setConsent] = useState<CookiePreferences | null>(getStoredConsent);
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
+  const contentWrapperRef = useRef<HTMLDivElement | null>(null);
 
   const market = useMarketData();
   const liveTicker = useBinanceTicker(market.data);
@@ -94,10 +143,47 @@ export function App() {
   useEffect(() => {
     const onPopState = () => {
       setCurrentPath(getNormalizedPath());
+      setCurrentSearch(window.location.search || '');
+    };
+    const onPreloadError = () => {
+      const guardKey = 'dropty_vite_preload_reload';
+      try {
+        const currentUrl = window.location.pathname + window.location.search;
+        if (window.sessionStorage.getItem(guardKey) !== currentUrl) {
+          window.sessionStorage.setItem(guardKey, currentUrl);
+          window.location.reload();
+        }
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('vite:preloadError', onPreloadError);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('vite:preloadError', onPreloadError);
+    };
   }, []);
+
+  // Hard 800ms visibility safety timeout on every route change so no CSS animation or
+  // interrupted transition can ever leave page content below opacity 1.
+  useEffect(() => {
+    const forceVisible = () => {
+      const root = contentWrapperRef.current;
+      if (!root) return;
+      root.style.opacity = '1';
+      root.style.visibility = 'visible';
+      const mainEl = root.querySelector('main') as HTMLElement | null;
+      if (mainEl) {
+        mainEl.style.opacity = '1';
+        mainEl.style.visibility = 'visible';
+        mainEl.style.transform = 'none';
+      }
+    };
+
+    const timer = window.setTimeout(forceVisible, 800);
+    return () => window.clearTimeout(timer);
+  }, [currentPath, currentSearch]);
 
   // Load Google-certified CMP script only if configured
   useEffect(() => {
@@ -144,7 +230,8 @@ export function App() {
       document.activeElement.blur();
     }
     window.history.pushState({}, '', path);
-    setCurrentPath(path);
+    setCurrentPath(getNormalizedPath());
+    setCurrentSearch(window.location.search || '');
     // Immediate jump to top on forward navigation; popstate handles Back/Forward restore
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     requestAnimationFrame(() => {
@@ -184,7 +271,15 @@ export function App() {
     }
 
     if (currentPath === '/news') {
-      return <NewsPage articles={articles} adSense={adSense} onNavigate={navigate} />;
+      return (
+        <NewsPage
+          key={currentSearch}
+          searchQueryParam={currentSearch}
+          articles={articles}
+          adSense={adSense}
+          onNavigate={navigate}
+        />
+      );
     }
 
     if (currentPath.startsWith('/news/')) {
@@ -397,24 +492,12 @@ export function App() {
           onNavigate={navigate}
         />
       )}
-      <div className="flex-1" style={{ overflowAnchor: 'none' }}>
-        <Suspense
-          fallback={
-            <RouteSkeleton
-              variant={
-                currentPath.startsWith('/news/') ||
-                currentPath.startsWith('/guides/') ||
-                currentPath === '/how-airdrops-work'
-                  ? 'article'
-                  : currentPath.startsWith('/markets')
-                    ? 'table'
-                    : 'grid'
-              }
-            />
-          }
-        >
-          {renderPage()}
-        </Suspense>
+      <div ref={contentWrapperRef} className="flex-1" style={{ overflowAnchor: 'none' }}>
+        <RouteErrorBoundary key={`${currentPath}${currentSearch}`}>
+          <Suspense fallback={<RouteSkeleton variant={getSkeletonVariant(currentPath)} />}>
+            {renderPage()}
+          </Suspense>
+        </RouteErrorBoundary>
       </div>
       <Footer
         onNavigate={navigate}

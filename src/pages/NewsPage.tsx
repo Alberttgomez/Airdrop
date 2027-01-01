@@ -23,6 +23,7 @@ import { OptimizedImage } from '../components/OptimizedImage';
 
 interface NewsPageProps {
   slug?: string;
+  searchQueryParam?: string;
   articles: NewsArticle[];
   adSense: AdSenseSettings;
   onNavigate: (path: string) => void;
@@ -36,9 +37,9 @@ function estimateReadingTime(article: NewsArticle): string {
   return `${mins} min read`;
 }
 
-export function NewsPage({ slug, articles, adSense, onNavigate }: NewsPageProps) {
+export function NewsPage({ slug, searchQueryParam = '', articles, adSense, onNavigate }: NewsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(() => {
-    const param = new URLSearchParams(window.location.search).get('category');
+    const param = new URLSearchParams(searchQueryParam || window.location.search).get('category');
     return param && NEWS_CATEGORIES.includes(param as (typeof NEWS_CATEGORIES)[number])
       ? param
       : 'All';

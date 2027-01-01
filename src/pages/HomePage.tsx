@@ -392,9 +392,9 @@ export function HomePage({
   }, [nowTs]);
 
   // Editor's Picks: numbered list of 5, labeled explicitly as editorial selection,
-  // excluding the 1 lead + 4 secondary stories already featured at the top.
+  // excluding all 11 stories already shown in Today in Crypto (1 lead + 4 secondary + 6 Latest).
   const editorsPicks = useMemo(() => {
-    const topFiveIds = new Set(publishedArticles.slice(0, 5).map((a) => a.id));
+    const shownTopIds = new Set(publishedArticles.slice(0, 11).map((a) => a.id));
     const preferredSlugs = [
       'ethereum-glamsterdam-upgrade-january-26-2027-what-changes',
       'public-companies-1-28-million-bitcoin-strategy-concentration',
@@ -406,7 +406,7 @@ export function HomePage({
 
     const picks: NewsArticle[] = [];
     for (const slug of preferredSlugs) {
-      const match = publishedArticles.find((a) => a.slug === slug && !topFiveIds.has(a.id));
+      const match = publishedArticles.find((a) => a.slug === slug && !shownTopIds.has(a.id));
       if (match) {
         picks.push(match);
         if (picks.length === 5) break;
@@ -414,7 +414,7 @@ export function HomePage({
     }
 
     if (picks.length < 5) {
-      const used = new Set([...topFiveIds, ...picks.map((p) => p.id)]);
+      const used = new Set([...shownTopIds, ...picks.map((p) => p.id)]);
       for (const art of publishedArticles) {
         if (!used.has(art.id)) {
           picks.push(art);
@@ -451,7 +451,7 @@ export function HomePage({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Col 1 (Desktop 5 cols): 1 Large Lead Story + Today's Briefing Line */}
+          {/* Col 1 (Desktop 5 cols): 1 Large Lead Story */}
           <div className="space-y-3 lg:col-span-5">
             {leadStory && (
               <article className="t-card-lime overflow-hidden rounded-2xl">
@@ -508,31 +508,6 @@ export function HomePage({
                   </div>
                 </div>
               </article>
-            )}
-
-            {/* Single compact line linking today's Dropty Briefing edition */}
-            {latestBriefing && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d3f372]/30 bg-[#11150f] px-4 py-2.5 text-xs">
-                <div className="min-w-0 flex-1">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#d3f372]">
-                    Daily Briefing · 12:00 UTC:
-                  </span>{' '}
-                  <AppLink
-                    href={`/newsletter/${latestBriefing.slug}`}
-                    onNavigate={onNavigate}
-                    className="font-medium text-white underline decoration-[#d3f372]/50 hover:text-[#d3f372]"
-                  >
-                    {latestBriefing.title}
-                  </AppLink>
-                </div>
-                <AppLink
-                  href="/newsletter"
-                  onNavigate={onNavigate}
-                  className="shrink-0 font-mono text-[11px] text-[#d3f372] hover:underline"
-                >
-                  Archive →
-                </AppLink>
-              </div>
             )}
           </div>
 
@@ -609,6 +584,89 @@ export function HomePage({
       </section>
 
       <AdSlot placementId="home-top-discreet" adSense={adSense} className="order-2 min-w-0" />
+
+      {/* 2B. "THE WEEK IN CRYPTO": FEATURED WEEKLY RECAP CARD + INSTAGRAM DAILY BRIEFING LINE */}
+      {latestBriefing && (
+        <section
+          aria-labelledby="week-in-crypto-heading"
+          className="order-2 min-w-0 space-y-3 border-t border-white/10 pt-8"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="t-eyebrow-lime">WEEKLY RECAP</span>
+              <h2
+                id="week-in-crypto-heading"
+                className="mt-1 font-display text-2xl font-medium text-white"
+              >
+                The Week in Crypto
+              </h2>
+            </div>
+            <AppLink
+              href="/newsletter"
+              onNavigate={onNavigate}
+              className="font-mono text-xs font-semibold text-[#d3f372] hover:underline"
+            >
+              All Weekly Recaps →
+            </AppLink>
+          </div>
+
+          <article className="t-card-lime overflow-hidden rounded-2xl">
+            <div className="grid gap-0 md:grid-cols-12">
+              <AppLink
+                href={`/newsletter/${latestBriefing.slug}`}
+                onNavigate={onNavigate}
+                className="block overflow-hidden border-b border-white/10 md:col-span-4 md:border-b-0 md:border-r"
+              >
+                <OptimizedImage
+                  src={
+                    leadStory?.featuredImageUrl ||
+                    '/news/bitcoin-opens-2027-near-49k-after-45-percent-fall-2026.jpg'
+                  }
+                  alt={latestBriefing.title}
+                  className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                />
+              </AppLink>
+              <div className="flex flex-col justify-between gap-3 p-5 md:col-span-8">
+                <div className="space-y-2">
+                  <div className="font-mono text-xs text-[#b0b5ae]">
+                    {formatUtcDateTime(latestBriefing.publishedAt)}
+                  </div>
+                  <h3 className="font-display text-xl font-medium leading-snug text-white">
+                    <AppLink
+                      href={`/newsletter/${latestBriefing.slug}`}
+                      onNavigate={onNavigate}
+                      className="hover:text-[#d3f372]"
+                    >
+                      {latestBriefing.title}
+                    </AppLink>
+                  </h3>
+                  <p className="line-clamp-2 text-sm leading-relaxed text-[#d8dad6]">
+                    {latestBriefing.summary}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs">
+                  <AppLink
+                    href={`/newsletter/${latestBriefing.slug}`}
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-1 font-semibold text-[#d3f372] hover:underline"
+                  >
+                    <span>Read weekly recap</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </AppLink>
+                  <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[#b0b5ae] hover:text-[#d3f372] hover:underline"
+                  >
+                    Daily briefing on Instagram →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      )}
 
       {/* 3. "DEADLINES & AIRDROPS": MAX 4 COMPACT ROWS SORTED BY DEADLINE (NO COMPARE/SAVE) */}
       <section
@@ -715,7 +773,7 @@ export function HomePage({
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-xl space-y-1.5">
-            <span className="t-eyebrow-lime">DAILY BRIEFING · 12:00 UTC</span>
+            <span className="t-eyebrow-lime">WEEKLY RECAP</span>
             <h2
               id="homepage-newsletter-heading"
               className="font-display text-xl font-medium text-white sm:text-2xl"
@@ -723,7 +781,7 @@ export function HomePage({
               Dropty Briefings — the verified summary, by Albert Gomez
             </h2>
             <p className="text-xs leading-relaxed text-[#d8dad6] sm:text-sm">
-              Concise morning briefings covering verified crypto news, market context, and
+              Concise weekly recaps covering verified crypto news, market context, and
               upcoming deadlines. No spam, no return promises.{' '}
               <AppLink
                 href="/newsletter"
@@ -1015,10 +1073,11 @@ export function HomePage({
       </section>
 
       {/* 7. "EDITOR'S PICKS": NUMBERED LIST OF 5, LABELED AS EDITORIAL SELECTION */}
-      <section
-        aria-labelledby="editors-picks-heading"
-        className="order-7 min-w-0 space-y-4 border-t border-white/10 pt-8 pb-4"
-      >
+      {editorsPicks.length === 5 && (
+        <section
+          aria-labelledby="editors-picks-heading"
+          className="order-7 min-w-0 space-y-4 border-t border-white/10 pt-8 pb-4"
+        >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="t-eyebrow">EDITORIAL SELECTION</span>
@@ -1064,6 +1123,7 @@ export function HomePage({
           ))}
         </ol>
       </section>
+      )}
     </main>
   );
 }

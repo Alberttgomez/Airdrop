@@ -288,7 +288,7 @@ export function MarketsPage({
 
             <p className="text-xs text-[#b0b5ae]">
               {liveMatch && wsConnected ? 'Live spot price via Binance · ' : ''}
-              Updated every minute · Market data via{' '}
+              Updated every 2 minutes · Market data via{' '}
               <a
                 href={marketData?.attributionUrl || 'https://www.coingecko.com/'}
                 target="_blank"
@@ -329,7 +329,7 @@ export function MarketsPage({
         <div className="flex items-center gap-3 text-xs text-[#b0b5ae]">
           {marketData && (
             <span className="font-mono text-xs">
-              Updated every minute · Market data via CoinGecko · {formatUtcTime(marketData.lastUpdated)}
+              Updated every 2 minutes · Market data via CoinGecko · {formatUtcTime(marketData.lastUpdated)}
             </span>
           )}
           <button
@@ -374,7 +374,7 @@ export function MarketsPage({
             <div>
               <div className="t-eyebrow">SOURCE &amp; CACHE</div>
               <div className="mt-1 font-mono text-xs text-[#d8dad6]">
-                CoinGecko · Updated every minute
+                CoinGecko · Updated every 2 minutes
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-[#b0b5ae]">
                 Updated {formatUtcTime(marketData.lastUpdated)}
@@ -499,10 +499,10 @@ export function MarketsPage({
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#b0b5ae]">
           <span className="font-mono">
-            Updated every minute · Market data via CoinGecko
+            Updated every 2 minutes · Market data via CoinGecko
             {marketData?.lastUpdated ? ` · ${formatUtcTime(marketData.lastUpdated)}` : ''}
           </span>
-          <span className="font-mono text-[11px]">Auto-refreshes every 30s while tab is active</span>
+          <span className="font-mono text-[11px]">Updates automatically while tab is active</span>
         </div>
 
         <div className="overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
@@ -578,7 +578,7 @@ export function MarketsPage({
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-[#b0b5ae]">
           <span>
-            Updated every minute · Market data via{' '}
+            Updated every 2 minutes · Market data via{' '}
             <a
               href={marketData?.attributionUrl || 'https://www.coingecko.com/'}
               target="_blank"

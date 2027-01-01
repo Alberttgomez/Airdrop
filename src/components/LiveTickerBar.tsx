@@ -148,7 +148,7 @@ export function LiveTickerBar({
               <span>BTC/ETH/SOL live via Binance</span>
             </span>
           ) : (
-            <span>Updated every minute</span>
+            <span>Updated every 2 minutes</span>
           )}
           <span aria-hidden="true">·</span>
           <span>

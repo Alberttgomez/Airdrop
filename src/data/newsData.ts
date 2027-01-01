@@ -1,4 +1,5 @@
 import type { NewsArticle, NewsCategory } from '../types';
+import { JANUARY_1_2027_ARTICLES } from './january2027News';
 import { ETHEREUM_NEWS_ARTICLES } from './ethereumNews';
 import { DEFI_NEWS_ARTICLES } from './defiNews';
 import { SECURITY_NEWS_ARTICLES } from './securityNews';
@@ -27,6 +28,7 @@ export const NEWS_CATEGORIES: NewsCategory[] = [
  * (zero invented quotes, prices, or statistics).
  */
 export const INITIAL_NEWS_ARTICLES: NewsArticle[] = [
+  ...JANUARY_1_2027_ARTICLES,
   ...ETHEREUM_NEWS_ARTICLES,
   ...DEFI_NEWS_ARTICLES,
   ...SECURITY_NEWS_ARTICLES,

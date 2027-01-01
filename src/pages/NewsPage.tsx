@@ -401,11 +401,11 @@ export function NewsPage({ slug, searchQueryParam = '', articles, adSense, onNav
               );
             })()}
 
-            {/* Related Research Guides */}
+            {/* Related Dropty Guides & Internal Links */}
             {article.relatedGuides && article.relatedGuides.length > 0 && (
               <section className="border-t border-white/10 pt-5">
                 <h2 className="font-mono text-xs uppercase tracking-wider text-[#d3f372]">
-                  Related Dropty Safety &amp; Research Guides
+                  Related on Dropty
                 </h2>
                 <div className="mt-2.5 flex flex-wrap gap-2.5">
                   {article.relatedGuides.map((g) => (

@@ -2,6 +2,80 @@ import type { NewsletterEdition } from '../types';
 
 export const INITIAL_NEWSLETTER_EDITIONS: NewsletterEdition[] = [
   {
+    id: 'nl-briefing-2027-01-01',
+    slug: 'dropty-briefing-2027-01-01',
+    format: 'Dropty Daily',
+    title: 'Bitcoin opens 2027 near $49K',
+    summary:
+      '1 January 2027 briefing: Bitcoin opens the year near $49K after a 45% drop in 2026, U.S. spot Bitcoin ETFs close their first outflow year, five U.S. agencies list crypto algorithms to replace, Bittensor’s $36M RISC Zero patch gap, and January’s policy calendar. Not financial advice.',
+    publishedAt: '2027-01-01T14:54:00Z',
+    status: 'published',
+    author: 'Albert Gomez',
+    sections: [
+      {
+        heading: 'Markets Snapshot (1 Jan 2027)',
+        content:
+          'Bitcoin (BTC): ~$49,000–$49,534 (after touching $51,636 intraday on 31 Dec; 2026 return ~-45% per Anadolu Agency) · Ether (ETH): ~$1,607–$1,615 ($1,612 spot) · Solana (SOL): ~$60.55 · Alternative.me Crypto Fear & Greed Index: 19 (Extreme Fear). U.S. equity and ETF desks are closed today for New Year’s Day; ETF trading and flow data resume 2 January. Informational only — Not financial advice.',
+        links: [{ label: 'Open Live Markets Dashboard', url: '/markets' }],
+      },
+      {
+        heading: '1. Bitcoin Opens 2027 Near $49K After a 45% Fall in 2026',
+        content:
+          'Bitcoin touched $51,636 (+5.8% intraday) on 31 December alongside ~$306M in 24h short liquidations, post-quantum developer progress, and late ETF inflows, before slipping below $50K on hawkish December Fed minutes and Iran geopolitical risk. Bitcoin closed 2026 down about 45% (versus ~17% down for gold) and opens 1 January near $49.5K–$49K with Fear & Greed at 19.',
+        links: [
+          {
+            label: 'Read: Bitcoin Opens 2027 Near $49K',
+            url: '/news/bitcoin-opens-2027-near-49k-after-45-percent-fall-2026',
+          },
+        ],
+      },
+      {
+        heading: '2. Bitcoin ETFs Close Their First Year of Net Outflows',
+        content:
+          'U.S. spot Bitcoin ETFs recorded roughly $7.4 billion in net outflows across 2026—their first negative calendar year since launch—despite adding +$53.2M on 30 December (Fidelity FBTC +$56.7M, BlackRock IBIT -$8.7M, per Farside Investors). Spot Ether ETFs added +$21.9M on 30 December (ETHA +$56.4M, ETHB -$41.8M); U.S. markets reopen 2 January.',
+        links: [
+          {
+            label: 'Read: Bitcoin ETFs Close First Year of Net Outflows',
+            url: '/news/bitcoin-etfs-close-first-year-net-outflows-2026',
+          },
+        ],
+      },
+      {
+        heading: '3. Five US Agencies Name the Crypto Algorithms to Replace Now',
+        content:
+          'NSA, NIST, CISA, ODNI, and ONCD flagged pairing-based cryptography, DSA, and deprecated Diffie-Hellman for immediate mitigation and elliptic curves under 384 bits (P-256, Ed25519, secp256k1) for accelerated transition. No break of Bitcoin or Ethereum has occurred; on 30 December Vitalik Buterin detailed EIP-8141 Frames to let wallets migrate to leanSPHINCS keys in one transaction without changing addresses.',
+        links: [
+          {
+            label: 'Read: Five US Agencies Name Crypto Algorithms to Replace',
+            url: '/news/five-us-agencies-name-crypto-algorithms-replace-now',
+          },
+        ],
+      },
+      {
+        heading: '4. Bittensor Hack Drains $36M. The Patch Existed for 15 Days',
+        content:
+          'An attacker replaced signing keys on six Bittensor wallets without owner signatures on 30 December and drained five of ~229,157 TAO ($36M–$39M), halting the chain ~11 hours. Forged proofs exploited a RISC Zero verifier bug whose critical fix had been published 15 December; Opentensor Foundation pledged TAO restitution with nearly half repaid on 30 December.',
+        links: [
+          {
+            label: 'Read: Bittensor Hack Drains $36M',
+            url: '/news/bittensor-hack-drains-36m-patch-existed-15-days',
+          },
+        ],
+      },
+      {
+        heading: "5. January Decides Crypto's Rules: CLARITY Lapses, GENIUS Begins",
+        content:
+          'The CLARITY Act lapses at noon on 3 January when Congress ends, forcing any successor market-structure bill to restart from scratch, while the GENIUS Act stablecoin law takes effect 18 January backed by OCC, FDIC (two-day redemption), Treasury, and NYDFS rules. Also on January’s calendar: EU MiCA stablecoin checkpoints around 8 January, Ethereum Glamsterdam on 26 January, and FOMC on 26–27 January. Not financial advice.',
+        links: [
+          {
+            label: "Read: January Decides Crypto's Rules",
+            url: '/news/january-decides-crypto-rules-clarity-lapses-genius-begins',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'nl-briefing-2026-12-31',
     slug: 'dropty-briefing-2026-12-31',
     format: 'Dropty Daily',

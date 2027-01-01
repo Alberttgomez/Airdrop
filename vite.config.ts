@@ -22,6 +22,7 @@ export default defineConfig({
             return 'data-airdrops';
           }
           if (
+            id.includes('src/data/january2027News') ||
             id.includes('src/data/ethereumNews') ||
             id.includes('src/data/defiNews') ||
             id.includes('src/data/securityNews') ||

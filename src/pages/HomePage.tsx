@@ -162,38 +162,6 @@ export function HomePage({
   }, [publishedArticles, query]);
 
   // Round-robin newest articles across categories so the homepage showcases every active desk
-  const crossCategoryNewest = useMemo(() => {
-    const order = [
-      'Ethereum',
-      'Bitcoin',
-      'DeFi',
-      'Security',
-      'Funding and Investments',
-      'Blockchain Technology',
-    ];
-    const buckets = new Map<string, NewsArticle[]>();
-    for (const cat of order) buckets.set(cat, []);
-    for (const art of publishedArticles) {
-      const list = buckets.get(art.category);
-      if (list) list.push(art);
-      else buckets.set(art.category, [art]);
-    }
-    const result: NewsArticle[] = [];
-    let round = 0;
-    while (result.length < publishedArticles.length && round < 20) {
-      let added = false;
-      for (const [, list] of buckets) {
-        if (list[round]) {
-          result.push(list[round]);
-          added = true;
-        }
-      }
-      if (!added) break;
-      round += 1;
-    }
-    return result;
-  }, [publishedArticles]);
-
   const matchingProjects = useMemo(() => {
     if (!query) return activeProjects.filter((p) => p.status !== 'ENDED').slice(0, 6);
     return activeProjects
@@ -205,9 +173,10 @@ export function HomePage({
       .slice(0, 6);
   }, [activeProjects, query]);
 
-  const featuredLead = !query ? crossCategoryNewest[0] : matchingArticles[0];
+  // Strictly ordered by publish time (newest first): Article 1 as lead, Article 3 second
+  const featuredLead = !query ? publishedArticles[0] : matchingArticles[0];
   const latestStories = !query
-    ? crossCategoryNewest.slice(1, 5)
+    ? publishedArticles.slice(1, 5)
     : matchingArticles.filter((a) => a.id !== featuredLead?.id).slice(0, 4);
   const shownHeroIds = new Set(
     [featuredLead?.id, ...latestStories.map((a) => a.id)].filter((id): id is string => Boolean(id))

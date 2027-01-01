@@ -14,6 +14,115 @@ export interface ArticleSourceEntry {
 }
 
 export const ARTICLE_SOURCE_MAP: Record<string, ArticleSourceEntry> = {
+  "bitcoin-opens-2027-near-49k-after-45-percent-fall-2026": {
+    "sectionLabel": "Primary Sources & Further Reading",
+    "sources": [
+      {
+        "label": "Alternative.me — Crypto Fear & Greed Index",
+        "url": "https://alternative.me/crypto/fear-and-greed-index/",
+        "isPrimary": true,
+        "summary": "Alternative.me Crypto Fear & Greed Index reading of 19 (Extreme Fear) on 1 January 2027."
+      },
+      {
+        "label": "Cointelegraph — Year-end Bitcoin market coverage (31 Dec 2026)",
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026",
+        "isPrimary": false,
+        "summary": "Cointelegraph market coverage of 31 December 2026 covering the $51,636 bounce, ~$306M short liquidations, and ETF inflows."
+      },
+      {
+        "label": "Anadolu Agency — Economy & 2026 annual market coverage",
+        "url": "https://www.aa.com.tr/en/economy",
+        "isPrimary": false,
+        "summary": "Anadolu Agency 31 December 2026 annual market review citing Bitcoin's ~45% 2026 decline and gold's ~17% pullback."
+      }
+    ]
+  },
+  "bitcoin-etfs-close-first-year-net-outflows-2026": {
+    "sectionLabel": "Primary Sources & Further Reading",
+    "sources": [
+      {
+        "label": "Farside Investors — U.S. Spot Bitcoin ETF Flow Table",
+        "url": "https://farside.co.uk/btc/",
+        "isPrimary": true,
+        "summary": "Farside Investors daily ETF flow dataset showing +$53.2M BTC ETF net inflows (FBTC +$56.7M, IBIT -$8.7M) on 30 Dec and ~$7.4B 2026 net outflows."
+      },
+      {
+        "label": "Cointelegraph — Spot Bitcoin & Ether ETF year-end flow report",
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026",
+        "isPrimary": false,
+        "summary": "31 December 2026 market summary reporting Farside Investors' 30 Dec Bitcoin and Ether ETF flows and 2026 annual totals."
+      }
+    ]
+  },
+  "five-us-agencies-name-crypto-algorithms-replace-now": {
+    "sectionLabel": "Primary Sources & Further Reading",
+    "sources": [
+      {
+        "label": "ethereum.org — Official Ethereum Protocol & Security Roadmap",
+        "url": "https://ethereum.org/en/roadmap/",
+        "isPrimary": true,
+        "summary": "Official ethereum.org roadmap outlining Ethereum's protocol upgrades and post-quantum security transition."
+      },
+      {
+        "label": "Cointelegraph — Reporting on the joint NSA, NIST, CISA, ODNI & ONCD statement",
+        "url": "https://cointelegraph.com/tags/quantum-computing",
+        "isPrimary": false,
+        "summary": "Cointelegraph reporting on the five-agency cryptographic migration list covering pairing crypto, DSA, P-256, Ed25519, and secp256k1."
+      },
+      {
+        "label": "CryptoSlate — Coverage of Vitalik Buterin's 30 Dec EIP-8141 & leanSPHINCS plan",
+        "url": "https://cryptoslate.com/ethereum/",
+        "isPrimary": false,
+        "summary": "30–31 December 2026 coverage of EIP-8141 Frame Transactions enabling single-transaction migration to leanSPHINCS keys without changing addresses."
+      }
+    ]
+  },
+  "bittensor-hack-drains-36m-patch-existed-15-days": {
+    "sectionLabel": "Primary Sources & Further Reading",
+    "sources": [
+      {
+        "label": "RISC Zero — GitHub Security Advisories",
+        "url": "https://github.com/risc0/risc0/security/advisories",
+        "isPrimary": true,
+        "summary": "Official RISC Zero security advisory repository documenting the 15 December 2026 critical proof-verification fix."
+      },
+      {
+        "label": "Cointelegraph — Security & exploit desk coverage citing Opentensor Foundation statements",
+        "url": "https://cointelegraph.com/tags/hacks",
+        "isPrimary": false,
+        "summary": "30–31 December 2026 coverage citing Opentensor Foundation statements on the ~229,157 TAO drain, 11-hour halt, and TAO restitution."
+      },
+      {
+        "label": "Unchained — Coverage of Bittensor's 11-hour halt & RISC Zero patch gap",
+        "url": "https://unchainedcrypto.com/",
+        "isPrimary": false,
+        "summary": "Secondary reporting on the six compromised Bittensor wallets, ~159K bridged TAO, ~70K secured TAO, and restitution timeline."
+      }
+    ]
+  },
+  "january-decides-crypto-rules-clarity-lapses-genius-begins": {
+    "sectionLabel": "Primary Sources & Further Reading",
+    "sources": [
+      {
+        "label": "Congress.gov — S.1582 / Public Law 119-27 (GENIUS Act)",
+        "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582/actions",
+        "isPrimary": true,
+        "summary": "Official Congressional legislative record for the GENIUS Act taking effect 18 January 2027."
+      },
+      {
+        "label": "The Block — Policy coverage on NYDFS 30 Dec stablecoin framework alignment",
+        "url": "https://www.theblock.co/category/policy",
+        "isPrimary": false,
+        "summary": "The Block policy reporting on NYDFS's 30 December stablecoin rule alignment and Q4 OCC, FDIC, and Treasury GENIUS Act rules."
+      },
+      {
+        "label": "VASP Tracker — NYDFS Adopts Final Stablecoin Rule Aligned With GENIUS Act",
+        "url": "https://vasptracker.com/en/news/2026-12-30-nydfs-adopts-23-nycrr-part-202-stablecoin-regulation-genius-act-coin-listing-guidance/",
+        "isPrimary": false,
+        "summary": "Detailed summary of NYDFS 23 NYCRR Part 202 adoption on 30 December 2026 taking effect alongside GENIUS on 18 January 2027."
+      }
+    ]
+  },
   "bitcoin-developers-compromise-quantum-resistant-signatures-waystone": {
     "sectionLabel": "Sources & Further Reading",
     "sources": [

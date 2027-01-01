@@ -345,10 +345,10 @@ export function MarketsPage({
             </div>
             <div>
               <div className="t-eyebrow">SOURCE &amp; CACHE</div>
-              <div className="mt-1 font-mono text-xs text-[#cecece]">
-                CoinGecko · Cached for {marketData.cacheTtlSeconds ?? 90}s
+              <div className="mt-1 font-mono text-xs text-[#d8dad6]">
+                CoinGecko · Updated every minute
               </div>
-              <div className="mt-0.5 font-mono text-[11px] text-[#9a9a9a]">
+              <div className="mt-0.5 font-mono text-[11px] text-[#b0b5ae]">
                 Updated {formatUtcTime(marketData.lastUpdated)}
               </div>
             </div>

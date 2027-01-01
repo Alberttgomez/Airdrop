@@ -1,21 +1,18 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowRight,
-  ArrowUpRight,
   Bell,
   BookOpen,
   Newspaper,
   Search,
   Sparkles,
-  TrendingUp,
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/env';
 import { EDITORIAL_GUIDES } from '../data/guidesData';
+import type { LiveTickerItem } from '../hooks/useBinanceTicker';
 import type {
   AdSenseSettings,
   AirdropProject,
-  MarketAsset,
   MarketOverviewData,
   NewsArticle,
   PlatformUpdate,
@@ -33,7 +30,7 @@ interface HomePageProps {
   articles: NewsArticle[];
   updates: PlatformUpdate[];
   marketData: MarketOverviewData | null;
-  marketLoading: boolean;
+  liveTickerItems: LiveTickerItem[];
   favorites: string[];
   compareIds: string[];
   adSense: AdSenseSettings;
@@ -43,12 +40,15 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
+const USD_2_DEC = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 function formatPrice(val: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: val >= 100 ? 2 : 3,
-  }).format(val);
+  return USD_2_DEC.format(val);
 }
 
 export function HomePage({
@@ -56,7 +56,7 @@ export function HomePage({
   articles,
   updates,
   marketData,
-  marketLoading,
+  liveTickerItems,
   favorites,
   compareIds,
   adSense,
@@ -150,14 +150,6 @@ export function HomePage({
   );
   const endedCount = activeProjects.length - nonEndedCount;
 
-  const keyMarkets: MarketAsset[] = useMemo(() => {
-    if (!marketData) return [];
-    const ids = ['bitcoin', 'ethereum', 'solana'];
-    return ids
-      .map((id) => marketData.assets.find((a) => a.id === id))
-      .filter((a): a is MarketAsset => Boolean(a));
-  }, [marketData]);
-
   const query = globalQuery.trim().toLowerCase();
 
   const matchingArticles = useMemo(() => {
@@ -226,74 +218,7 @@ export function HomePage({
 
   return (
     <main className="relative overflow-hidden">
-      {/* 1. LIVE MARKET OVERVIEW TICKER STRIP (BTC / ETH / SOL) */}
-      <div className="border-b border-white/10 bg-[#0f100f] py-3">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-center gap-5">
-            <span className="t-eyebrow-lime inline-flex items-center gap-1.5">
-              <TrendingUp className="h-3.5 w-3.5" />
-              LIVE MARKETS (USD)
-            </span>
-
-            {keyMarkets.length > 0 ? (
-              keyMarkets.map((m) => {
-                const up = (m.priceChangePercentage24h ?? 0) >= 0;
-                return (
-                  <AppLink
-                    key={m.id}
-                    href={`/markets/${m.id}`}
-                    onNavigate={onNavigate}
-                    className="inline-flex items-center gap-2 text-xs hover:opacity-85"
-                  >
-                    <span className="font-mono font-semibold text-white">{m.symbol}</span>
-                    <span className="font-mono text-[#cecece]">{formatPrice(m.currentPrice)}</span>
-                    {m.priceChangePercentage24h !== null && (
-                      <span
-                        className={`inline-flex items-center font-mono text-[11px] ${
-                          up ? 'text-[#d3f372]' : 'text-rose-400'
-                        }`}
-                      >
-                        {up ? (
-                          <ArrowUpRight className="h-3 w-3" />
-                        ) : (
-                          <ArrowDownRight className="h-3 w-3" />
-                        )}
-                        {Math.abs(m.priceChangePercentage24h).toFixed(2)}%
-                      </span>
-                    )}
-                  </AppLink>
-                );
-              })
-            ) : marketLoading ? (
-              <div className="flex items-center gap-4" aria-hidden="true">
-                {[0, 1, 2].map((i) => (
-                  <span
-                    key={i}
-                    className="inline-block h-3.5 w-24 animate-pulse rounded bg-white/10"
-                  />
-                ))}
-              </div>
-            ) : (
-              <span className="font-mono text-[11px] text-[#9a9a9a]">
-                Live feed temporarily unavailable
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3 font-mono text-[10px] text-[#9a9a9a]">
-            {marketData && (
-              <span>
-                via CoinGecko · Updated {formatUtcTime(marketData.lastUpdated)}
-              </span>
-            )}
-            <AppLink href="/markets" onNavigate={onNavigate} className="text-[#d3f372] hover:underline">
-              All Markets →
-            </AppLink>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. TWO-COLUMN EDITORIAL MEDIA HERO */}
+      {/* 1. TWO-COLUMN EDITORIAL MEDIA HERO */}
       <section className="relative mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div
           className="pointer-events-none absolute inset-0 -z-10"
@@ -501,48 +426,54 @@ export function HomePage({
                 <span className="font-mono uppercase tracking-wider text-[#d3f372]">
                   Market Snapshot
                 </span>
-                <span className="font-mono text-[#9a9a9a]">
-                  {marketData ? `Updated ${formatUtcTime(marketData.lastUpdated)}` : 'CoinGecko USD'}
+                <span className="font-mono text-[#b0b5ae]">
+                  {marketData
+                    ? `Market data · ${formatUtcTime(marketData.lastUpdated)}`
+                    : 'Live USD'}
                 </span>
               </div>
-              {keyMarkets.length > 0 ? (
-                <div className="grid grid-cols-3 gap-2.5">
-                  {keyMarkets.map((m) => {
-                    const up = (m.priceChangePercentage24h ?? 0) >= 0;
-                    return (
-                      <AppLink
-                        key={m.id}
-                        href={`/markets/${m.id}`}
-                        onNavigate={onNavigate}
-                        className="rounded-xl border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#d3f372]/40"
-                      >
-                        <div className="font-mono text-[11px] font-semibold text-white">
-                          {m.symbol}
+              <div className="grid grid-cols-3 gap-2.5">
+                {liveTickerItems.map((m) => {
+                  const up = (m.changePct24h ?? 0) >= 0;
+                  const flashClass =
+                    m.flash === 'up'
+                      ? 'ticker-flash-up'
+                      : m.flash === 'down'
+                        ? 'ticker-flash-down'
+                        : '';
+                  return (
+                    <AppLink
+                      key={m.id}
+                      href={`/markets/${m.id}`}
+                      onNavigate={onNavigate}
+                      className="rounded-xl border border-white/10 bg-[#141414] p-2.5 transition hover:border-[#d3f372]/40"
+                    >
+                      <div className="font-mono text-[11px] font-semibold text-white">
+                        {m.symbol}
+                      </div>
+                      {m.price !== null ? (
+                        <div
+                          className={`mt-0.5 inline-block rounded px-1 -mx-1 font-mono text-xs tabular-nums text-white ${flashClass}`}
+                        >
+                          {formatPrice(m.price)}
                         </div>
-                        <div className="mt-0.5 font-mono text-xs text-[#cecece]">
-                          {formatPrice(m.currentPrice)}
+                      ) : (
+                        <div className="mt-1 h-4 w-20 rounded skeleton-shimmer" />
+                      )}
+                      {m.changePct24h !== null && (
+                        <div
+                          className={`mt-0.5 font-mono text-[11px] tabular-nums ${
+                            up ? 'text-emerald-400' : 'text-rose-400'
+                          }`}
+                        >
+                          {up ? '+' : ''}
+                          {m.changePct24h.toFixed(2)}%
                         </div>
-                        {m.priceChangePercentage24h !== null && (
-                          <div
-                            className={`mt-0.5 font-mono text-[10px] ${
-                              up ? 'text-[#d3f372]' : 'text-rose-400'
-                            }`}
-                          >
-                            {up ? '+' : ''}
-                            {m.priceChangePercentage24h.toFixed(2)}%
-                          </div>
-                        )}
-                      </AppLink>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="grid grid-cols-3 gap-2.5" aria-hidden="true">
-                  {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-16 animate-pulse rounded-xl bg-white/5" />
-                  ))}
-                </div>
-              )}
+                      )}
+                    </AppLink>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

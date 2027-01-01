@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { APP_CONFIG } from './config/env';
 import { getGuideByPath } from './data/guidesData';
+import { useBinanceTicker } from './hooks/useBinanceTicker';
 import { useMarketData } from './hooks/useMarketData';
 import { usePlatformStore } from './store/platformStore';
 import {
@@ -11,6 +12,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
+import { LiveTickerBar } from './components/LiveTickerBar';
 import { RouteSkeleton } from './components/RouteSkeleton';
 import { HomePage } from './pages/HomePage';
 
@@ -64,6 +66,7 @@ export function App() {
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
 
   const market = useMarketData();
+  const liveTicker = useBinanceTicker(market.data);
 
   const {
     projects,
@@ -168,7 +171,7 @@ export function App() {
           articles={articles}
           updates={updates}
           marketData={market.data}
-          marketLoading={market.loading}
+          liveTickerItems={liveTicker.items}
           favorites={favorites}
           compareIds={compareIds}
           adSense={adSense}
@@ -379,6 +382,9 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
+      {currentPath !== '/admin' && (
+        <LiveTickerBar items={liveTicker.items} onNavigate={navigate} />
+      )}
       <div className="flex-1" style={{ overflowAnchor: 'none' }}>
         <Suspense
           fallback={

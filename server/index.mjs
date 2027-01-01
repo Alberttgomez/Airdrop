@@ -47,9 +47,9 @@ const SESSION_SECRET =
   process.env.ADMIN_SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const SESSION_COOKIE_NAME = 'nd_admin_session';
 
-// Market data cache (90s TTL to protect rate limits & avoid repeated live calls)
+// Market data cache (60s TTL to protect rate limits & match CDN s-maxage=60)
 let marketCache = { data: null, expiresAt: 0 };
-const MARKET_TTL_MS = 90 * 1000;
+const MARKET_TTL_MS = 60 * 1000;
 
 // Simple in-memory rate limiter for newsletter endpoints
 const subscribeRateMap = new Map();
@@ -314,8 +314,9 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true });
   }
 
-  // PUBLIC: Cached live market data (never fabricated)
+  // PUBLIC: Cached market data via CoinGecko (server-side only, 60s CDN cache)
   if (req.method === 'GET' && pathname === '/api/markets') {
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     try {
       const data = await fetchLiveMarkets();
       return sendJson(res, 200, data);

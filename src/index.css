@@ -183,11 +183,42 @@
 }
 
 .price-pulse-up {
-  animation: pulseGreen 0.65s ease-out;
+  animation: pulseGreen 0.6s ease-out;
 }
 
 .price-pulse-down {
-  animation: pulseRed 0.65s ease-out;
+  animation: pulseRed 0.6s ease-out;
+}
+
+/* Live ticker 600ms flash (subtle green up / red down, zero layout shift) */
+@keyframes tickerFlashUp {
+  0% {
+    background-color: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+  }
+  100% {
+    background-color: transparent;
+    color: #ffffff;
+  }
+}
+
+@keyframes tickerFlashDown {
+  0% {
+    background-color: rgba(244, 63, 94, 0.22);
+    color: #fda4af;
+  }
+  100% {
+    background-color: transparent;
+    color: #ffffff;
+  }
+}
+
+.ticker-flash-up {
+  animation: tickerFlashUp 600ms ease-out;
+}
+
+.ticker-flash-down {
+  animation: tickerFlashDown 600ms ease-out;
 }
 
 /* Mobile menu smooth reveal */
@@ -347,5 +378,13 @@
   .reveal-pending {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .ticker-flash-up,
+  .ticker-flash-down,
+  .price-pulse-up,
+  .price-pulse-down {
+    animation: none !important;
+    background-color: transparent !important;
   }
 }

@@ -3,13 +3,18 @@ let memoryCache = { data: null, expiresAt: 0 };
 let inFlightPromise = null;
 
 async function fetchCoinGeckoData() {
-  const apiKey = process.env.COINGECKO_API_KEY || '';
+  const proKey = process.env.COINGECKO_PRO_API_KEY || '';
+  const demoKey = process.env.COINGECKO_API_KEY || '';
   const headers = { Accept: 'application/json' };
-  if (apiKey) headers['x-cg-demo-api-key'] = apiKey;
+  const baseHost = proKey ? 'https://pro-api.coingecko.com' : 'https://api.coingecko.com';
+  if (proKey) {
+    headers['x-cg-pro-api-key'] = proKey;
+  } else if (demoKey) {
+    headers['x-cg-demo-api-key'] = demoKey;
+  }
 
-  const marketsUrl =
-    'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h';
-  const globalUrl = 'https://api.coingecko.com/api/v3/global';
+  const marketsUrl = `${baseHost}/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h`;
+  const globalUrl = `${baseHost}/api/v3/global`;
 
   const [marketsResult, globalResult] = await Promise.allSettled([
     fetch(marketsUrl, { headers, signal: AbortSignal.timeout(5000) }),
@@ -96,6 +101,7 @@ export default async function handler(req, res) {
     memoryCache = { data: payload, expiresAt: Date.now() + TTL_MS };
     return res.status(200).json(payload);
   } catch (err) {
+    // Serve last cached response instead of an error whenever available
     if (memoryCache.data) {
       return res.status(200).json({ ...memoryCache.data, cached: true });
     }

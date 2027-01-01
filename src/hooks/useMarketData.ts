@@ -1,124 +1,60 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { MarketAsset, MarketOverviewData } from '../types';
+import type { MarketOverviewData } from '../types';
+
+const STORAGE_KEY = 'dropty_markets_cache_v1';
+const CLIENT_TTL_MS = 60 * 1000;
+
+function readPersistedCache(): MarketOverviewData | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as MarketOverviewData;
+    if (Array.isArray(parsed?.assets) && parsed.assets.length > 0) {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage read errors (private browsing / quota)
+  }
+  return null;
+}
+
+function writePersistedCache(payload: MarketOverviewData): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage write errors
+  }
+}
 
 let clientCache: { data: MarketOverviewData | null; expiresAt: number } = {
-  data: null,
+  data: readPersistedCache(),
   expiresAt: 0,
 };
 let inFlightClientRequest: Promise<MarketOverviewData> | null = null;
 
-const CLIENT_TTL_MS = 60 * 1000;
-
-interface CoinGeckoRawCoin {
-  id?: string;
-  symbol?: string;
-  name?: string;
-  image?: string;
-  current_price?: number;
-  market_cap?: number;
-  market_cap_rank?: number;
-  total_volume?: number;
-  price_change_percentage_24h?: number | null;
-  high_24h?: number | null;
-  low_24h?: number | null;
-  circulating_supply?: number | null;
-  sparkline_in_7d?: { price?: number[] };
-}
-
-async function fetchDirectCoinGecko(): Promise<MarketOverviewData> {
-  const url =
-    'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h';
-  const globalUrl = 'https://api.coingecko.com/api/v3/global';
-
-  const [marketsResult, globalResult] = await Promise.allSettled([
-    fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) }),
-    fetch(globalUrl, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) }),
-  ]);
-
-  if (marketsResult.status !== 'fulfilled' || !marketsResult.value.ok) {
-    const status = marketsResult.status === 'fulfilled' ? marketsResult.value.status : 'timeout';
-    throw new Error(`CoinGecko returned HTTP ${status}`);
-  }
-  const raw = (await marketsResult.value.json()) as CoinGeckoRawCoin[];
-
-  let globalMarketCapUsd: number | undefined;
-  let btcDominancePct: number | undefined;
-  let totalVolume24hUsd: number | undefined;
-  if (globalResult.status === 'fulfilled' && globalResult.value.ok) {
-    try {
-      const globalJson = (await globalResult.value.json()) as {
-        data?: {
-          total_market_cap?: { usd?: number };
-          market_cap_percentage?: { btc?: number };
-          total_volume?: { usd?: number };
-        };
-      };
-      if (globalJson.data?.total_market_cap?.usd) {
-        globalMarketCapUsd = Number(globalJson.data.total_market_cap.usd);
-      }
-      if (globalJson.data?.market_cap_percentage?.btc) {
-        btcDominancePct = Number(globalJson.data.market_cap_percentage.btc);
-      }
-      if (globalJson.data?.total_volume?.usd) {
-        totalVolume24hUsd = Number(globalJson.data.total_volume.usd);
-      }
-    } catch {
-      // Optional global metrics
-    }
-  }
-
-  const assets: MarketAsset[] = (Array.isArray(raw) ? raw : []).map((c) => ({
-    id: String(c.id || ''),
-    symbol: String(c.symbol || '').toUpperCase(),
-    name: String(c.name || ''),
-    image: String(c.image || ''),
-    currentPrice: Number(c.current_price ?? 0),
-    marketCap: Number(c.market_cap ?? 0),
-    marketCapRank: Number(c.market_cap_rank ?? 0),
-    totalVolume: Number(c.total_volume ?? 0),
-    priceChangePercentage24h:
-      typeof c.price_change_percentage_24h === 'number'
-        ? c.price_change_percentage_24h
-        : null,
-    high24h: typeof c.high_24h === 'number' ? c.high_24h : null,
-    low24h: typeof c.low_24h === 'number' ? c.low_24h : null,
-    circulatingSupply:
-      typeof c.circulating_supply === 'number' ? c.circulating_supply : null,
-    sparkline7d: Array.isArray(c.sparkline_in_7d?.price)
-      ? c.sparkline_in_7d.price.filter((_, idx) => idx % 4 === 0)
-      : [],
-  }));
-
-  return {
-    currency: 'USD',
-    provider: 'CoinGecko',
-    attributionUrl: 'https://www.coingecko.com/',
-    lastUpdated: new Date().toISOString(),
-    cached: false,
-    cacheTtlSeconds: 60,
-    globalMarketCapUsd,
-    btcDominancePct,
-    totalVolume24hUsd,
-    assets,
-  };
-}
-
-async function fetchSharedMarkets(): Promise<MarketOverviewData> {
+/**
+ * Fetches Top 20 CoinGecko market data strictly through Dropty's server-side
+ * /api/markets route (CDN-cached s-maxage=60, shared by all visitors).
+ * Never calls CoinGecko directly from the visitor's browser.
+ */
+async function fetchServerMarkets(): Promise<MarketOverviewData> {
   if (inFlightClientRequest) return inFlightClientRequest;
 
   inFlightClientRequest = (async () => {
-    try {
-      const apiRes = await fetch('/api/markets', { signal: AbortSignal.timeout(5000) });
-      if (apiRes.ok) {
-        const json = (await apiRes.json()) as MarketOverviewData;
-        if (Array.isArray(json.assets) && json.assets.length > 0) {
-          return json;
-        }
-      }
-      throw new Error('Proxy unavailable');
-    } catch {
-      return fetchDirectCoinGecko();
+    const apiRes = await fetch('/api/markets', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!apiRes.ok) {
+      throw new Error(`Markets route returned HTTP ${apiRes.status}`);
     }
+    const json = (await apiRes.json()) as MarketOverviewData;
+    if (!Array.isArray(json.assets) || json.assets.length === 0) {
+      throw new Error('Empty markets payload');
+    }
+    return json;
   })().finally(() => {
     inFlightClientRequest = null;
   });
@@ -126,15 +62,9 @@ async function fetchSharedMarkets(): Promise<MarketOverviewData> {
   return inFlightClientRequest;
 }
 
-/**
- * Fetches real cryptocurrency market data via Dropty's CDN-cached /api/markets endpoint,
- * with request deduplication, 5s timeout, visibility-aware 60s refresh, and stale fallback.
- */
 export function useMarketData() {
-  const [data, setData] = useState<MarketOverviewData | null>(() =>
-    clientCache.data && Date.now() < clientCache.expiresAt ? clientCache.data : null
-  );
-  const [loading, setLoading] = useState<boolean>(!data);
+  const [data, setData] = useState<MarketOverviewData | null>(() => clientCache.data);
+  const [loading, setLoading] = useState<boolean>(() => !clientCache.data);
   const [error, setError] = useState<string>('');
 
   const load = useCallback(async (force = false) => {
@@ -145,20 +75,20 @@ export function useMarketData() {
       return;
     }
 
-    setLoading(true);
-    setError('');
+    if (!clientCache.data) setLoading(true);
     try {
-      const result = await fetchSharedMarkets();
+      const result = await fetchServerMarkets();
       clientCache = { data: result, expiresAt: Date.now() + CLIENT_TTL_MS };
+      writePersistedCache(result);
       setData(result);
       setError('');
     } catch {
+      // Silently serve last cached response instead of an error whenever available
       if (clientCache.data) {
         setData({ ...clientCache.data, cached: true });
+        setError('');
       } else {
-        setError(
-          'Live market data is temporarily unavailable due to provider rate limits. Please refresh shortly.'
-        );
+        setError('Market data is temporarily unavailable. Please try again shortly.');
       }
     } finally {
       setLoading(false);
@@ -169,10 +99,11 @@ export function useMarketData() {
     let cancelled = false;
 
     if (!clientCache.data || Date.now() >= clientCache.expiresAt) {
-      fetchSharedMarkets()
+      fetchServerMarkets()
         .then((result) => {
           if (cancelled) return;
           clientCache = { data: result, expiresAt: Date.now() + CLIENT_TTL_MS };
+          writePersistedCache(result);
           setData(result);
           setError('');
         })
@@ -180,10 +111,9 @@ export function useMarketData() {
           if (cancelled) return;
           if (clientCache.data) {
             setData({ ...clientCache.data, cached: true });
+            setError('');
           } else {
-            setError(
-              'Live market data is temporarily unavailable due to provider rate limits. Please refresh shortly.'
-            );
+            setError('Market data is temporarily unavailable. Please try again shortly.');
           }
         })
         .finally(() => {
@@ -191,7 +121,7 @@ export function useMarketData() {
         });
     }
 
-    // Pause background refresh when tab is hidden; max once per 60s
+    // Refresh CoinGecko cached data every 60s while tab is visible
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         void load(true);

@@ -256,15 +256,10 @@ export function App() {
         <HomePage
           projects={projects}
           articles={articles}
+          newsletters={newsletters}
           updates={updates}
           marketData={market.data}
-          liveTickerItems={liveTicker.items}
-          favorites={favorites}
-          compareIds={compareIds}
           adSense={adSense}
-          onToggleFavorite={toggleFavorite}
-          onToggleCompare={toggleCompare}
-          onOpenProject={openProject}
           onNavigate={navigate}
         />
       );
@@ -484,10 +479,16 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
+      <Navbar
+        currentPath={currentPath}
+        articles={articles}
+        projects={projects}
+        onNavigate={navigate}
+      />
       {currentPath !== '/admin' && (
         <LiveTickerBar
           items={liveTicker.items}
+          marketData={market.data}
           wsConnected={liveTicker.wsConnected}
           onNavigate={navigate}
         />

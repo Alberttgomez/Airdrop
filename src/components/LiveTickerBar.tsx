@@ -1,37 +1,55 @@
+import { useMemo } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { getFlashClassName, type LiveTickerItem } from '../hooks/useBinanceTicker';
+import type { MarketOverviewData } from '../types';
+import { formatUtcTime } from '../utils/date';
+import { getSecondaryStripAssets } from '../utils/marketStrip';
 import { AppLink } from './AppLink';
 
 interface LiveTickerBarProps {
   items: LiveTickerItem[];
+  marketData: MarketOverviewData | null;
   wsConnected: boolean;
   onNavigate: (path: string) => void;
 }
 
-const USD_FORMATTER = new Intl.NumberFormat('en-US', {
+const USD_2_DEC = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-function formatUsdFixed2(val: number): string {
-  return USD_FORMATTER.format(val);
+const USD_4_DEC = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 4,
+});
+
+function formatStripPrice(val: number): string {
+  return val < 1 ? USD_4_DEC.format(val) : USD_2_DEC.format(val);
 }
 
-export function LiveTickerBar({ items, wsConnected, onNavigate }: LiveTickerBarProps) {
+export function LiveTickerBar({
+  items,
+  marketData,
+  wsConnected,
+  onNavigate,
+}: LiveTickerBarProps) {
   const anyBinance = wsConnected || items.some((i) => i.source === 'binance');
+  const extraAssets = useMemo(() => getSecondaryStripAssets(marketData, 6), [marketData]);
 
   return (
     <div
       role="region"
-      aria-label="Live cryptocurrency ticker"
-      className="h-[78px] overflow-hidden border-b border-white/10 bg-[#0f100f] sm:h-[58px]"
+      aria-label="Live cryptocurrency market strip"
+      className="border-b border-white/10 bg-[#0f100f]"
     >
-      <div className="mx-auto flex h-full max-w-[1280px] flex-col justify-center px-3.5 sm:px-8 lg:px-12">
-        {/* Top Row: BTC, ETH, SOL prices + All Markets link */}
+      <div className="mx-auto max-w-[1280px] px-4 py-2 sm:px-8 lg:px-12">
+        {/* Scrollable single-row strip: BTC, ETH, SOL + 6 Top-20 coins */}
         <div className="flex items-center justify-between gap-3">
-          <div className="grid flex-1 grid-cols-3 gap-2 sm:flex sm:flex-initial sm:items-center sm:gap-6">
+          <div className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5">
             {items.map((coin) => {
               const change = coin.changePct24h;
               const isPositive = (change ?? 0) >= 0;
@@ -42,44 +60,26 @@ export function LiveTickerBar({ items, wsConnected, onNavigate }: LiveTickerBarP
                   key={coin.id}
                   href={`/markets/${coin.id}`}
                   onNavigate={onNavigate}
-                  className="flex min-w-0 flex-col rounded-md py-0.5 transition-opacity hover:opacity-85 sm:inline-flex sm:flex-row sm:items-center sm:gap-2"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md py-0.5 text-xs transition-opacity hover:opacity-85"
                 >
-                  {/* Mobile top sub-row: Symbol + 24h %; Desktop: inline Symbol */}
-                  <div className="flex items-center justify-between gap-1 sm:contents">
-                    <span className="shrink-0 font-mono text-[11px] font-semibold text-white sm:text-xs">
-                      {coin.symbol}
-                    </span>
+                  <span className="font-mono font-semibold text-white">{coin.symbol}</span>
 
-                    {change !== null && (
-                      <span
-                        className={`shrink-0 font-mono text-[10.5px] tabular-nums sm:hidden ${
-                          isPositive ? 'text-emerald-400' : 'text-rose-400'
-                        }`}
-                      >
-                        {isPositive ? '+' : '-'}
-                        {Math.abs(change).toFixed(2)}%
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Full 2-decimal USD price (never truncated at 390px) */}
                   {coin.price !== null ? (
                     <span
-                      className={`inline-block w-fit rounded px-1 -ml-1 font-mono text-xs tabular-nums text-white sm:ml-0 ${flashClass}`}
+                      className={`rounded px-1 font-mono tabular-nums text-white ${flashClass}`}
                     >
-                      {formatUsdFixed2(coin.price)}
+                      {USD_2_DEC.format(coin.price)}
                     </span>
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 inline-block h-3.5 w-16 rounded skeleton-shimmer sm:mt-0 sm:w-20"
+                      className="inline-block h-3.5 w-16 rounded skeleton-shimmer"
                     />
                   )}
 
-                  {/* Desktop 24h % badge */}
                   {change !== null && (
                     <span
-                      className={`hidden shrink-0 items-center font-mono text-[11px] tabular-nums sm:inline-flex ${
+                      className={`inline-flex items-center font-mono text-[11px] tabular-nums ${
                         isPositive ? 'text-emerald-400' : 'text-rose-400'
                       }`}
                     >
@@ -94,30 +94,67 @@ export function LiveTickerBar({ items, wsConnected, onNavigate }: LiveTickerBarP
                 </AppLink>
               );
             })}
+
+            {extraAssets.length > 0 && (
+              <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-white/15" />
+            )}
+
+            {extraAssets.map((asset) => {
+              const change = asset.priceChangePercentage24h;
+              const isPositive = (change ?? 0) >= 0;
+              return (
+                <AppLink
+                  key={asset.id}
+                  href={`/markets/${asset.id}`}
+                  onNavigate={onNavigate}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md py-0.5 text-xs transition-opacity hover:opacity-85"
+                >
+                  <span className="font-mono font-semibold text-[#d8dad6]">{asset.symbol}</span>
+                  <span className="font-mono tabular-nums text-white">
+                    {formatStripPrice(asset.currentPrice)}
+                  </span>
+                  {change !== null && (
+                    <span
+                      className={`inline-flex items-center font-mono text-[11px] tabular-nums ${
+                        isPositive ? 'text-emerald-400' : 'text-rose-400'
+                      }`}
+                    >
+                      {isPositive ? '+' : ''}
+                      {change.toFixed(2)}%
+                    </span>
+                  )}
+                </AppLink>
+              );
+            })}
           </div>
 
           <AppLink
             href="/markets"
             onNavigate={onNavigate}
-            className="hidden shrink-0 font-mono text-xs text-[#d3f372] hover:underline md:inline-block"
+            className="shrink-0 font-mono text-xs font-medium text-[#d3f372] hover:underline"
           >
             All Markets →
           </AppLink>
         </div>
 
-        {/* Honest attribution line directly under the ticker */}
-        <div className="mt-1 flex items-center gap-1.5 text-[10.5px] leading-tight text-[#b0b5ae] sm:mt-0.5 sm:text-[11px]">
+        {/* Honest attribution + update timestamp */}
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] leading-tight text-[#b0b5ae] sm:text-[11px]">
           {anyBinance ? (
-            <>
+            <span className="inline-flex items-center gap-1.5">
               <span
                 aria-hidden="true"
                 className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
               />
-              <span>Live via Binance</span>
-            </>
+              <span>BTC/ETH/SOL live via Binance</span>
+            </span>
           ) : (
-            <span>Updated every minute · Market data via CoinGecko</span>
+            <span>Updated every minute</span>
           )}
+          <span aria-hidden="true">·</span>
+          <span>
+            Market data via CoinGecko
+            {marketData?.lastUpdated ? ` · Updated ${formatUtcTime(marketData.lastUpdated)}` : ''}
+          </span>
         </div>
       </div>
     </div>

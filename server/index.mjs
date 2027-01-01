@@ -316,7 +316,7 @@ const server = http.createServer(async (req, res) => {
 
   // PUBLIC: Cached market data via CoinGecko (server-side only, 60s CDN cache)
   if (req.method === 'GET' && pathname === '/api/markets') {
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=30');
     try {
       const data = await fetchLiveMarkets();
       return sendJson(res, 200, data);

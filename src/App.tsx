@@ -225,7 +225,11 @@ export function App() {
       return (
         <MarketsPage
           marketData={market.data}
+          liveTickerItems={liveTicker.items}
+          wsConnected={liveTicker.wsConnected}
+          flashes={market.flashes}
           loading={market.loading}
+          refreshing={market.refreshing}
           error={market.error}
           onRefresh={market.refresh}
           onNavigate={navigate}
@@ -238,7 +242,11 @@ export function App() {
         <MarketsPage
           assetId={currentPath.replace('/markets/', '')}
           marketData={market.data}
+          liveTickerItems={liveTicker.items}
+          wsConnected={liveTicker.wsConnected}
+          flashes={market.flashes}
           loading={market.loading}
+          refreshing={market.refreshing}
           error={market.error}
           onRefresh={market.refresh}
           onNavigate={navigate}
@@ -383,7 +391,11 @@ export function App() {
     <div className="flex min-h-screen flex-col bg-[#0b0c0b] text-white">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       {currentPath !== '/admin' && (
-        <LiveTickerBar items={liveTicker.items} onNavigate={navigate} />
+        <LiveTickerBar
+          items={liveTicker.items}
+          wsConnected={liveTicker.wsConnected}
+          onNavigate={navigate}
+        />
       )}
       <div className="flex-1" style={{ overflowAnchor: 'none' }}>
         <Suspense

@@ -14,6 +14,7 @@ export interface LiveTickerItem {
   price: number | null;
   changePct24h: number | null;
   flash: PriceFlash;
+  flashSeq: number;
   source: 'binance' | 'coingecko' | 'seed';
 }
 
@@ -36,6 +37,12 @@ const CONNECT_TIMEOUT_MS = 5000;
 const THROTTLE_MS = 500; // Max 2 DOM updates per second per coin
 const FLASH_DURATION_MS = 600;
 
+export function getFlashClassName(flash: PriceFlash, seq: number): string {
+  if (!flash) return '';
+  if (flash === 'up') return seq % 2 === 0 ? 'ticker-flash-up' : 'ticker-flash-up-alt';
+  return seq % 2 === 0 ? 'ticker-flash-down' : 'ticker-flash-down-alt';
+}
+
 function buildInitialMap(marketData: MarketOverviewData | null): TickerMap {
   const next = {} as TickerMap;
   for (const c of COINS) {
@@ -47,6 +54,7 @@ function buildInitialMap(marketData: MarketOverviewData | null): TickerMap {
       price: cg ? cg.currentPrice : null,
       changePct24h: cg ? cg.priceChangePercentage24h : null,
       flash: null,
+      flashSeq: 0,
       source: cg ? 'coingecko' : 'seed',
     };
   }
@@ -91,27 +99,43 @@ export function useBinanceTicker(
   const flashTimersRef = useRef<Partial<Record<TickerSymbol, number>>>({});
 
   // Sync CoinGecko cached prices into any coin not yet receiving live Binance ticks,
-  // or whenever the WebSocket is disconnected/blocked (silent 60s CoinGecko fallback).
+  // or whenever the WebSocket is disconnected/blocked (silent CoinGecko fallback).
   useEffect(() => {
     if (!marketData) return;
     setTickers((prev) => {
       let changed = false;
       const copy: TickerMap = { ...prev };
+      const reducedMotion = prefersReducedMotion();
       for (const c of COINS) {
         const cg = marketData.assets.find((a) => a.id === c.id);
         if (!cg) continue;
         const cur = prev[c.symbol];
-        // Update from CoinGecko if not yet seeded OR if WebSocket is offline
         if (cur.price === null || !wsConnectedRef.current) {
           if (
             cur.price !== cg.currentPrice ||
             cur.changePct24h !== cg.priceChangePercentage24h ||
             cur.source === 'seed'
           ) {
+            let flash: PriceFlash = cur.flash;
+            let flashSeq = cur.flashSeq;
+            if (!reducedMotion && cur.price !== null && cg.currentPrice !== cur.price) {
+              flash = cg.currentPrice > cur.price ? 'up' : 'down';
+              flashSeq += 1;
+              const existingTimer = flashTimersRef.current[c.symbol];
+              if (existingTimer) window.clearTimeout(existingTimer);
+              flashTimersRef.current[c.symbol] = window.setTimeout(() => {
+                setTickers((latest) => ({
+                  ...latest,
+                  [c.symbol]: { ...latest[c.symbol], flash: null },
+                }));
+              }, FLASH_DURATION_MS);
+            }
             copy[c.symbol] = {
               ...cur,
               price: cg.currentPrice,
               changePct24h: cg.priceChangePercentage24h,
+              flash,
+              flashSeq,
               source: 'coingecko',
             };
             changed = true;
@@ -145,9 +169,11 @@ export function useBinanceTicker(
         const current = prev[sym];
         const prevPrice = current.price;
         let flash: PriceFlash = current.flash;
+        let flashSeq = current.flashSeq;
 
         if (!reducedMotion && prevPrice !== null && update.price !== prevPrice) {
           flash = update.price > prevPrice ? 'up' : 'down';
+          flashSeq += 1;
           const existingFlashTimer = flashTimersRef.current[sym];
           if (existingFlashTimer) window.clearTimeout(existingFlashTimer);
           flashTimersRef.current[sym] = window.setTimeout(() => {
@@ -168,6 +194,7 @@ export function useBinanceTicker(
             price: update.price,
             changePct24h: update.changePct24h,
             flash,
+            flashSeq,
             source: 'binance',
           },
         };

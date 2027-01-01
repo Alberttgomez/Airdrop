@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/env';
 import { EDITORIAL_GUIDES } from '../data/guidesData';
-import type { LiveTickerItem } from '../hooks/useBinanceTicker';
+import { getFlashClassName, type LiveTickerItem } from '../hooks/useBinanceTicker';
 import type {
   AdSenseSettings,
   AirdropProject,
@@ -435,12 +435,7 @@ export function HomePage({
               <div className="grid grid-cols-3 gap-2.5">
                 {liveTickerItems.map((m) => {
                   const up = (m.changePct24h ?? 0) >= 0;
-                  const flashClass =
-                    m.flash === 'up'
-                      ? 'ticker-flash-up'
-                      : m.flash === 'down'
-                        ? 'ticker-flash-down'
-                        : '';
+                  const flashClass = getFlashClassName(m.flash, m.flashSeq);
                   return (
                     <AppLink
                       key={m.id}

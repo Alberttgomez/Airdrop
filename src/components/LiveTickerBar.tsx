@@ -1,9 +1,10 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import type { LiveTickerItem } from '../hooks/useBinanceTicker';
+import { getFlashClassName, type LiveTickerItem } from '../hooks/useBinanceTicker';
 import { AppLink } from './AppLink';
 
 interface LiveTickerBarProps {
   items: LiveTickerItem[];
+  wsConnected: boolean;
   onNavigate: (path: string) => void;
 }
 
@@ -18,12 +19,14 @@ function formatUsdFixed2(val: number): string {
   return USD_FORMATTER.format(val);
 }
 
-export function LiveTickerBar({ items, onNavigate }: LiveTickerBarProps) {
+export function LiveTickerBar({ items, wsConnected, onNavigate }: LiveTickerBarProps) {
+  const anyBinance = wsConnected || items.some((i) => i.source === 'binance');
+
   return (
     <div
       role="region"
       aria-label="Live cryptocurrency ticker"
-      className="h-[80px] overflow-hidden border-b border-white/10 bg-[#0f100f] sm:h-[58px]"
+      className="h-[78px] overflow-hidden border-b border-white/10 bg-[#0f100f] sm:h-[58px]"
     >
       <div className="mx-auto flex h-full max-w-[1280px] flex-col justify-center px-3.5 sm:px-8 lg:px-12">
         {/* Top Row: BTC, ETH, SOL prices + All Markets link */}
@@ -32,12 +35,7 @@ export function LiveTickerBar({ items, onNavigate }: LiveTickerBarProps) {
             {items.map((coin) => {
               const change = coin.changePct24h;
               const isPositive = (change ?? 0) >= 0;
-              const flashClass =
-                coin.flash === 'up'
-                  ? 'ticker-flash-up'
-                  : coin.flash === 'down'
-                    ? 'ticker-flash-down'
-                    : '';
+              const flashClass = getFlashClassName(coin.flash, coin.flashSeq);
 
               return (
                 <AppLink
@@ -108,9 +106,19 @@ export function LiveTickerBar({ items, onNavigate }: LiveTickerBarProps) {
         </div>
 
         {/* Honest attribution line directly under the ticker */}
-        <p className="mt-1 text-[10px] leading-tight text-[#b0b5ae] sm:mt-0.5 sm:text-[11px]">
-          Live via Binance · Market data via CoinGecko · Updated every minute
-        </p>
+        <div className="mt-1 flex items-center gap-1.5 text-[10.5px] leading-tight text-[#b0b5ae] sm:mt-0.5 sm:text-[11px]">
+          {anyBinance ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+              />
+              <span>Live via Binance</span>
+            </>
+          ) : (
+            <span>Updated every minute · Market data via CoinGecko</span>
+          )}
+        </div>
       </div>
     </div>
   );

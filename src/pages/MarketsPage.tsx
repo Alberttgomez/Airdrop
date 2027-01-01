@@ -9,6 +9,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { MarketAsset, MarketOverviewData } from '../types';
+import { getFlashClassName, type LiveTickerItem } from '../hooks/useBinanceTicker';
+import type { AssetFlashState } from '../hooks/useMarketData';
 import { usePageMeta } from '../utils/seo';
 import { formatUtcTime } from '../utils/date';
 import { AppLink } from '../components/AppLink';
@@ -60,7 +62,11 @@ function CoinIcon({ src, name, symbol, size = 'md' }: { src: string; name: strin
 interface MarketsPageProps {
   assetId?: string;
   marketData: MarketOverviewData | null;
+  liveTickerItems?: LiveTickerItem[];
+  wsConnected?: boolean;
+  flashes?: Record<string, AssetFlashState>;
   loading: boolean;
+  refreshing?: boolean;
   error: string;
   onRefresh: () => void;
   onNavigate: (path: string) => void;
@@ -123,7 +129,11 @@ function Sparkline({ points, positive }: { points: number[]; positive: boolean }
 export function MarketsPage({
   assetId,
   marketData,
+  liveTickerItems = [],
+  wsConnected = false,
+  flashes = {},
   loading,
+  refreshing = false,
   error,
   onRefresh,
   onNavigate,
@@ -186,7 +196,22 @@ export function MarketsPage({
           <span>Back to Markets</span>
         </AppLink>
 
-        {selectedAsset ? (
+        {selectedAsset ? (() => {
+          const liveMatch = liveTickerItems.find(
+            (i) => i.id === selectedAsset.id && i.source === 'binance' && i.price !== null
+          );
+          const displayPrice = liveMatch?.price ?? selectedAsset.currentPrice;
+          const displayChange =
+            liveMatch?.changePct24h ?? selectedAsset.priceChangePercentage24h;
+          const cgFlash = flashes[selectedAsset.id];
+          const flashClass = liveMatch
+            ? getFlashClassName(liveMatch.flash, liveMatch.flashSeq)
+            : cgFlash
+              ? getFlashClassName(cgFlash.dir, cgFlash.seq)
+              : '';
+          const isUp = (displayChange ?? 0) >= 0;
+
+          return (
           <section className="t-card-lime rounded-2xl p-7 sm:p-10 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -197,8 +222,9 @@ export function MarketsPage({
                   size="lg"
                 />
                 <div>
-                  <span className="font-mono text-xs text-[#9a9a9a]">
+                  <span className="font-mono text-xs text-[#b0b5ae]">
                     Rank #{selectedAsset.marketCapRank} • {selectedAsset.symbol}
+                    {liveMatch && wsConnected ? ' • Live via Binance' : ''}
                   </span>
                   <h1 className="font-display text-3xl font-medium text-white">
                     {selectedAsset.name}
@@ -207,23 +233,23 @@ export function MarketsPage({
               </div>
 
               <div className="text-right">
-                <div className="font-display text-3xl font-semibold text-white">
-                  {formatUsd(selectedAsset.currentPrice)}
+                <div
+                  className={`inline-block rounded px-1.5 font-display text-3xl font-semibold tabular-nums text-white ${flashClass}`}
+                >
+                  {formatUsd(displayPrice)}
                 </div>
-                {selectedAsset.priceChangePercentage24h !== null && (
+                {displayChange !== null && (
                   <div
-                    className={`mt-1 inline-flex items-center gap-1 font-mono text-sm ${
-                      selectedAsset.priceChangePercentage24h >= 0
-                        ? 'text-[#d3f372]'
-                        : 'text-rose-400'
+                    className={`mt-1 flex items-center justify-end gap-1 font-mono text-sm tabular-nums ${
+                      isUp ? 'text-emerald-400' : 'text-rose-400'
                     }`}
                   >
-                    {selectedAsset.priceChangePercentage24h >= 0 ? (
+                    {isUp ? (
                       <ArrowUpRight className="h-4 w-4" />
                     ) : (
                       <ArrowDownRight className="h-4 w-4" />
                     )}
-                    <span>{selectedAsset.priceChangePercentage24h.toFixed(2)}% (24h)</span>
+                    <span>{displayChange.toFixed(2)}% (24h)</span>
                   </div>
                 )}
               </div>
@@ -260,8 +286,9 @@ export function MarketsPage({
               </div>
             </div>
 
-            <p className="text-xs text-[#9a9a9a]">
-              Informational market data in USD via{' '}
+            <p className="text-xs text-[#b0b5ae]">
+              {liveMatch && wsConnected ? 'Live spot price via Binance · ' : ''}
+              Updated every minute · Market data via{' '}
               <a
                 href={marketData?.attributionUrl || 'https://www.coingecko.com/'}
                 target="_blank"
@@ -275,7 +302,8 @@ export function MarketsPage({
               does not offer trading, custody, or investment advice.
             </p>
           </section>
-        ) : (
+          );
+        })() : (
           <div className="t-card rounded-2xl p-8 text-center text-sm text-[#9a9a9a]">
             {loading ? 'Loading live asset data...' : error || 'Asset not found in top 20 list.'}
           </div>
@@ -301,16 +329,16 @@ export function MarketsPage({
         <div className="flex items-center gap-3 text-xs text-[#b0b5ae]">
           {marketData && (
             <span className="font-mono text-xs">
-              Updated every minute · via CoinGecko · {formatUtcTime(marketData.lastUpdated)} · USD
+              Updated every minute · Market data via CoinGecko · {formatUtcTime(marketData.lastUpdated)}
             </span>
           )}
           <button
             type="button"
             onClick={onRefresh}
-            disabled={loading}
+            disabled={loading || refreshing}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs text-white hover:border-[#d3f372] disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading || refreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
         </div>
@@ -363,7 +391,20 @@ export function MarketsPage({
       {priorityAssets.length > 0 && (
         <section className="grid gap-5 md:grid-cols-3">
           {priorityAssets.map((asset) => {
-            const up = (asset.priceChangePercentage24h ?? 0) >= 0;
+            const liveMatch = liveTickerItems.find(
+              (i) => i.id === asset.id && i.source === 'binance' && i.price !== null
+            );
+            const displayPrice = liveMatch?.price ?? asset.currentPrice;
+            const displayChange =
+              liveMatch?.changePct24h ?? asset.priceChangePercentage24h;
+            const up = (displayChange ?? 0) >= 0;
+            const cgFlash = flashes[asset.id];
+            const flashClass = liveMatch
+              ? getFlashClassName(liveMatch.flash, liveMatch.flashSeq)
+              : cgFlash
+                ? getFlashClassName(cgFlash.dir, cgFlash.seq)
+                : '';
+
             return (
               <AppLink
                 key={asset.id}
@@ -383,29 +424,42 @@ export function MarketsPage({
                       <div className="font-display text-lg font-medium text-white">
                         {asset.name}
                       </div>
-                      <div className="font-mono text-[11px] text-[#9a9a9a]">{asset.symbol}</div>
+                      <div className="flex h-4 items-center gap-1.5 font-mono text-[11px] leading-4 text-[#b0b5ae]">
+                        <span>{asset.symbol}</span>
+                        {liveMatch && wsConnected && (
+                          <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400">
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"
+                            />
+                            Live via Binance
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <Sparkline points={asset.sparkline7d} positive={up} />
                 </div>
 
                 <div className="mt-5 flex items-baseline justify-between">
-                  <span className="font-display text-2xl font-semibold text-white">
-                    {formatUsd(asset.currentPrice)}
+                  <span
+                    className={`rounded px-1 -ml-1 font-display text-2xl font-semibold tabular-nums text-white ${flashClass}`}
+                  >
+                    {formatUsd(displayPrice)}
                   </span>
-                  {asset.priceChangePercentage24h !== null && (
+                  {displayChange !== null && (
                     <span
-                      className={`font-mono text-xs font-semibold ${
-                        up ? 'text-[#d3f372]' : 'text-rose-400'
+                      className={`font-mono text-xs font-semibold tabular-nums ${
+                        up ? 'text-emerald-400' : 'text-rose-400'
                       }`}
                     >
                       {up ? '+' : ''}
-                      {asset.priceChangePercentage24h.toFixed(2)}%
+                      {displayChange.toFixed(2)}%
                     </span>
                   )}
                 </div>
 
-                <div className="mt-3 flex justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-[#9a9a9a]">
+                <div className="mt-3 flex justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-[#b0b5ae]">
                   <span>MCap {formatCompactUsd(asset.marketCap)}</span>
                   <span>Vol {formatCompactUsd(asset.totalVolume)}</span>
                 </div>
@@ -443,6 +497,14 @@ export function MarketsPage({
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#b0b5ae]">
+          <span className="font-mono">
+            Updated every minute · Market data via CoinGecko
+            {marketData?.lastUpdated ? ` · ${formatUtcTime(marketData.lastUpdated)}` : ''}
+          </span>
+          <span className="font-mono text-[11px]">Auto-refreshes every 30s while tab is active</span>
+        </div>
+
         <div className="overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
           <table className="w-full min-w-[660px] text-left text-[13px]">
             <thead>
@@ -459,9 +521,15 @@ export function MarketsPage({
             <tbody className="divide-y divide-white/10">
               {filteredAssets.map((asset) => {
                 const up = (asset.priceChangePercentage24h ?? 0) >= 0;
+                const rowFlash = flashes[asset.id];
+                const priceFlashClass = rowFlash
+                  ? getFlashClassName(rowFlash.dir, rowFlash.seq)
+                  : '';
                 return (
                   <tr key={asset.id} className="hover:bg-white/[0.025]">
-                    <td className="py-3.5 pr-3 font-mono text-[#b0b5ae]">{asset.marketCapRank}</td>
+                    <td className="py-3.5 pr-3 font-mono tabular-nums text-[#b0b5ae]">
+                      {asset.marketCapRank}
+                    </td>
                     <td className="sticky left-0 z-10 bg-[#0f100f] py-3.5 pr-4">
                       <AppLink
                         href={`/markets/${asset.id}`}
@@ -478,22 +546,24 @@ export function MarketsPage({
                         <span className="font-mono text-[11px] text-[#b0b5ae]">{asset.symbol}</span>
                       </AppLink>
                     </td>
-                    <td className="py-3.5 pr-3 font-mono text-white">
-                      {formatUsd(asset.currentPrice)}
+                    <td className="py-3.5 pr-3 font-mono tabular-nums text-white">
+                      <span className={`inline-block rounded px-1 -ml-1 ${priceFlashClass}`}>
+                        {formatUsd(asset.currentPrice)}
+                      </span>
                     </td>
                     <td
-                      className={`py-3.5 pr-3 font-mono font-medium ${
-                        up ? 'text-[#d3f372]' : 'text-rose-400'
+                      className={`py-3.5 pr-3 font-mono font-medium tabular-nums ${
+                        up ? 'text-emerald-400' : 'text-rose-400'
                       }`}
                     >
                       {asset.priceChangePercentage24h !== null
                         ? `${up ? '+' : ''}${asset.priceChangePercentage24h.toFixed(2)}%`
                         : 'N/A'}
                     </td>
-                    <td className="py-3.5 pr-3 font-mono text-[#d8dad6]">
+                    <td className="py-3.5 pr-3 font-mono tabular-nums text-[#d8dad6]">
                       {formatCompactUsd(asset.marketCap)}
                     </td>
-                    <td className="py-3.5 pr-3 font-mono text-[#d8dad6]">
+                    <td className="py-3.5 pr-3 font-mono tabular-nums text-[#d8dad6]">
                       {formatCompactUsd(asset.totalVolume)}
                     </td>
                     <td className="py-3.5">
@@ -506,9 +576,9 @@ export function MarketsPage({
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[11px] text-[#9a9a9a]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-[#b0b5ae]">
           <span>
-            Market data provided by{' '}
+            Updated every minute · Market data via{' '}
             <a
               href={marketData?.attributionUrl || 'https://www.coingecko.com/'}
               target="_blank"
